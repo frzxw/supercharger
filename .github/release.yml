@@ -1,0 +1,17 @@
+changelog:
+  exclude:
+    labels: [skip-changelog]
+    authors: [dependabot, github-actions]
+  categories:
+    - title: New skills and plugins
+      labels: [skill, plugin]
+    - title: Evals
+      labels: [evals]
+    - title: Sources and licenses
+      labels: [provenance, vendored]
+    - title: Tooling and CI
+      labels: [ci]
+    - title: Documentation
+      labels: [documentation]
+    - title: Other changes
+      labels: ["*"]

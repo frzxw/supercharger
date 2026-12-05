@@ -1,0 +1,28 @@
+name: Skill request
+description: Propose a new skill or a gap in a plugin.
+labels: [enhancement]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin
+      description: Which field it belongs to, or "new plugin".
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: The job
+      description: What a practitioner is trying to do and where the agent goes wrong today.
+    validations:
+      required: true
+  - type: textarea
+    id: prompts
+    attributes:
+      label: Example prompts
+      description: Two or three requests that should trigger it, and one that should not.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Upstream project, licence and link, if the skill would be adapted from one.

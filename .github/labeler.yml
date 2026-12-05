@@ -1,0 +1,59 @@
+"plugin: 3d-scenes":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/3d-scenes/**"
+
+"plugin: animation":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/animation/**"
+
+"plugin: cinematography":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/cinematography/**"
+
+"plugin: editorial":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/editorial/**"
+
+"plugin: engineering-workflow":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/engineering-workflow/**"
+
+"plugin: infographics":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/infographics/**"
+
+"plugin: research-and-writing":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/research-and-writing/**"
+
+"plugin: scriptwriting":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/scriptwriting/**"
+
+"plugin: skill-authoring":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/skill-authoring/**"
+
+"plugin: sound-design":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/sound-design/**"
+
+"plugin: ui-design":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/ui-design/**"
+
+"plugin: visual-effects":
+  - changed-files:
+      - any-glob-to-any-file: "plugins/visual-effects/**"
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["docs/**", "*.md", "catalog/**"]
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "biome.json", "lefthook.yml", "commitlint.config.js", "ruff.toml", "package*.json"]
+
+evals:
+  - changed-files:
+      - any-glob-to-any-file: ["plugins/*/evals/**", "plugins/*/skills/*/evals/**", "schemas/**"]

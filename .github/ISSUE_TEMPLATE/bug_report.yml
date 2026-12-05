@@ -1,0 +1,30 @@
+name: Skill bug
+description: A skill misfires, gives wrong output, or fails validation.
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Plugin and skill name, for example `editorial/cut-types`.
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt
+      description: The request you gave the agent, word for word.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual
+      description: What you wanted, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      description: For example Claude Code 2.x, or another agent that reads SKILL.md.

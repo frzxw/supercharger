@@ -1,0 +1,42 @@
+name: Links
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "**/*.md"
+      - ".github/workflows/docs.yml"
+  schedule:
+    - cron: "17 5 * * 1"
+
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: lychee link check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v6
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # Original and curated Markdown only. Vendored skills keep upstream links that
+          # point at upstream layouts, so they are not checked.
+          args: >-
+            --no-progress --cache
+            "*.md" "docs/**/*.md" "template/**/*.md" "catalog/**/*.md"
+            "plugins/*/README.md" "plugins/*/THIRD_PARTY.md"
+          fail: true
