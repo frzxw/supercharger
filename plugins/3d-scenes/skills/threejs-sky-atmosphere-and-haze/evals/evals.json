@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-sky-atmosphere-and-haze",
+  "evals": [
+    {
+      "prompt": "I need a planet-scale sky in Three.js with sunrise colors that change as the camera moves, and aerial haze on the distant terrain. The sun should light the ground properly too.",
+      "expected_output": "A compact LUT branch with one declared length unit, dependency-keyed products allocated only as admitted, an aerial composition using C_out = C_scene * T + S, and one output owner.",
+      "expectations": [
+        "Selects the compact Hillaire-style LUT branch for a changing camera and sun, as step 1 gives.",
+        "Declares one length unit and stores extinction and scattering coefficients in reciprocal units so that beta * ds is dimensionless.",
+        "Allocates each product only when a consumer admits it, and gives every product its own dependency key.",
+        "Composes the aerial perspective as C_out = C_scene * T_segment + S_segment, and keeps the radiance scene-linear until the host output stage."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "The haze gets shorter when I scale my world from meters to kilometers. My horizon also has a visible seam, and the terrain looks darker than the sky light should make it.",
+      "expected_output": "A checklist that walks through the failure signature table: length or coefficient conversion, LUT seam or body interval, and the direct-light or aerial factor owner that darkens the terrain twice.",
+      "expectations": [
+        "Checks length and coefficient conversion first for haze that changes with world scale, as the failure table lists.",
+        "Inspects the LUT seam and the body interval for the horizon seam or limb pop.",
+        "Checks direct-light and aerial factor ownership for terrain that is darkened twice.",
+        "Notes that off-axis haze that is too short usually means normalized depth was used as ray distance."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Add volumetric clouds with weather-shaped density over the valley, and cast cloud shadows onto the ground.",
+      "expected_output": "A response that does not build weather-shaped cloud density or cloud-only shadows and names threejs-volumetric-clouds as the owner, while supplying only the cloud-only optical depth the lighting handoff needs.",
+      "expectations": [
+        "Does not build weather-shaped cloud density or cloud-only shadow maps itself.",
+        "Names threejs-volumetric-clouds as the owner of weather-shaped cloud density and cloud-only shadows.",
+        "Limits its own part to the cloud-only optical depth that clouds add to the lighting handoff."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "high-poly-modeling",
+  "evals": [
+    {
+      "prompt": "My dining chair asset is a 14,000 triangle mesh with flat, bevelless edges, and the camera gets within 0.5 m of it in the hero shot. Make the edges catch light and add LODs so it is cheap at a distance.",
+      "expected_output": "A plan that records the current triangle count and draw calls, splits detail into silhouette, surface form and microdetail, adds believable bevels, keeps a high-detail master, and sets LODs with hysteresis verified from the real camera.",
+      "expectations": [
+        "Records the current triangle count and draw calls before changing the mesh, rather than judging the asset high-poly from its look.",
+        "Splits detail into silhouette, surface form and microdetail, using geometry for silhouette and bevels and material maps for microdetail.",
+        "Gives manufactured edges a plausible bevel while keeping designed hard edges and smoothing curved surfaces.",
+        "Keeps the high-detail master and creates lower-detail LODs with hysteresis, checked by walking across thresholds from the real camera."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Make the stone wall ultra realistic. I scanned it and the scan is 2 million triangles, and it stutters on mobile at startup. I also scaled the scan 3x on Z to make the wall taller.",
+      "expected_output": "A response that warns against the nonuniform scale, keeps the scan's proportions, loads hero geometry first, separates asset triangles from drawn triangles, and measures startup and frame time before claiming realism.",
+      "expectations": [
+        "Warns that excessive nonuniform scaling stretches both shape and surface features, and proposes a uniform scale or a rebuilt wall instead of the 3x stretch.",
+        "Loads visible hero geometry first and defers optional detail to avoid the startup stall.",
+        "Reports the unique asset triangles separately from the triangles drawn across instances and passes.",
+        "Measures startup, first interaction and frame time on desktop and mobile, and claims ultra-realistic only when the render supports it."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Make the whole town low poly and flat shaded for a mobile puzzle game. I want chunky, stylized buildings with clean faces.",
+      "expected_output": "A response that does not add subdivisions, close-up bevels or high polygon counts and points the stylized low-poly target to a low-poly style skill.",
+      "expectations": [
+        "Does not add subdivisions, bevels or extra polygons to the buildings for a stylized target.",
+        "Notes that this skill applies when a user requests high polygon counts, ultra-realistic models, detailed architectural assets or removal of faceted geometry, and that this request is none of those.",
+        "Routes the stylized low-poly work to a low-poly style skill such as claude-animation-skills:low-poly."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

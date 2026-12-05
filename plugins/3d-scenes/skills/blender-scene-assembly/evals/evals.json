@@ -1,0 +1,40 @@
+{
+  "skill_name": "blender-scene-assembly",
+  "evals": [
+    {
+      "prompt": "My Blender level file has about 300 wall pieces dumped in the Scene Collection and several duplicated hero meshes that are full copies. I need to rebuild the outliner for a team of four and link our shared kit library from another file. Where do I start, and how do I deal with the duplicates?",
+      "expected_output": "A collection hierarchy with role names, linked or instanced modular pieces, duplicated heroes replaced by instances, and an outliner that no longer holds everything in the Scene Collection.",
+      "expectations": [
+        "Sets up a collection hierarchy along the lines of COL_Layout, COL_Modular_Geo, COL_SetDressing, COL_Lights, COL_Cameras, COL_FX, COL_Collision and COL_Trash or COL_Ref.",
+        "Uses collection instances for repeated modular pieces and library link plus override for shared hero assets, as its linking table gives.",
+        "Replaces duplicated hero meshes with instances and not copies.",
+        "Names the cameras and light groups."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "We are making a 60 m corridor level in Blender for an engine export. I want to apply library overrides to everything so the artists can tweak it. The layout is still built from cube placeholders. Also turn on streaming for the basement wing.",
+      "expected_output": "A response that finishes the greybox navigation first, declines blanket overrides until a need is shown, and separates streaming volumes for the basement only as a game-oriented choice.",
+      "expectations": [
+        "Keeps the greybox first: the layout is blocked out and navigable before any final dressing.",
+        "Does not apply library overrides casually and asks what each override is needed for, citing the MUST NOT rule.",
+        "Snaps modular kits to a grid and keeps the world origin meaningful.",
+        "Separates streaming volumes for a game-oriented level, and does not assume a film or offline scene needs them."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "The layout of this finished interior is locked. Can you tune the three-point lighting and warm up the mood so it feels like late evening?",
+      "expected_output": "A response that leaves the collections and linking alone and hands the lighting and mood work to blender-lighting with a style skill.",
+      "expectations": [
+        "Does not restructure collections, linking or overrides for a lighting request.",
+        "Hands the mood and lighting work to blender-lighting, as the skill's Handoff section says.",
+        "Does not give its own key, fill and rim light values for the scene."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

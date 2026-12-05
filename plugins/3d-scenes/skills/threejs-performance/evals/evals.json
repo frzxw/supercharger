@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-performance",
+  "evals": [
+    {
+      "prompt": "My Three.js app drops to about 20 fps when I add 3,000 trees. Each tree is its own Mesh with a shared material but a separate geometry copy, and I never dispose anything when I remove a tree. Review the code and tell me what to change.",
+      "expected_output": "A review that moves the identical trees to InstancedMesh, keeps the draw calls under about 100, reuses shared geometry and material, and disposes resources on removal.",
+      "expectations": [
+        "Recommends InstancedMesh for identical trees, as geometry-instanced-mesh gives, or BatchedMesh where the trees have varied geometry with the same material.",
+        "Sets the frame target to under 100 draw calls per frame, as draw-call-optimization gives.",
+        "Reuses one shared geometry and material, and calls geometry.dispose() when a removed tree no longer needs it.",
+        "Limits the pixel ratio to 2 at most, as render-pixel-ratio gives."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Port my Three.js project to the WebGPU renderer. It uses onBeforeCompile shader patches and I want compute-driven particles. The project still loads three from old CDN script tags pinned to r150.",
+      "expected_output": "A migration plan that switches to an import map, moves shader work to TSL on WebGPURenderer with a backend check, uses renderAsync for compute-heavy frames, and flags the version gap against the 0.182 target.",
+      "expectations": [
+        "Recommends an import map in place of the old CDN script tags, as setup-use-import-maps gives.",
+        "Recommends TSL in place of onBeforeCompile and a WebGPURenderer that confirms renderer.backend.isWebGPUBackend before use.",
+        "Uses renderAsync for compute-heavy scenes, as webgpu-render-async gives.",
+        "Points to the migration checklist for breaking changes, and flags that r150 is well behind the 0.182.0 or later version the skill targets."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Our Node.js REST API takes 3 seconds on the product list endpoint. Help me profile the database queries and find the slow joins.",
+      "expected_output": "A response that does not apply Three.js rules and gives backend or database profiling steps or routes to a database skill.",
+      "expectations": [
+        "Does not mention draw calls, InstancedMesh, dispose() or any other Three.js rule from this skill.",
+        "Does not treat the endpoint as a rendering problem.",
+        "Routes the query work to a database or backend performance approach, such as supabase:supabase-postgres-best-practices where the stack is Postgres."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

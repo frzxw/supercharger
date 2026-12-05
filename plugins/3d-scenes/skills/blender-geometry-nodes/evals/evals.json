@@ -1,0 +1,41 @@
+{
+  "skill_name": "blender-geometry-nodes",
+  "evals": [
+    {
+      "prompt": "I need to scatter about 4,000 rocks across a 200 by 200 m hillside in Blender for a game export. The rocks should vary in size and rotation and the layout must be reproducible. Build it so I can change density and the seed later without retouching the scene.",
+      "expected_output": "A reusable GN_ node group with exposed seed, density and scale inputs, tested at parameter extremes, plus a note on whether to realize instances or keep them for the target engine.",
+      "expectations": [
+        "Names the node group with the GN_ prefix and a version suffix, for example GN_Scatter_Rocks_v01.",
+        "Exposes seed, density and scale range as group inputs and does not hardcode any of them.",
+        "Randomizes scale in about 0.8 to 1.2 and rotation Z over 0 to 360 degrees, as the randomization table gives.",
+        "Realizes instances or applies the modifier before game export, and documents which approach it chose for the target engine.",
+        "Tests the group at minimum and maximum parameter values before handing it over."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "My tree generator node group is slow. The viewport chugs at about 1.5 million instances, and I nested three Realize nodes in the chain. The target is Unreal and I am not sure whether it supports instancing for this, so tell me what to do.",
+      "expected_output": "A list of fixes that removes nested realize operations, caps viewport instance count, adds an LOD or culling plan for the million-instance scatter, and records the Unreal export choice.",
+      "expectations": [
+        "Flags the nested Realize operations as a performance killer and removes or avoids them.",
+        "Limits the viewport preview with an instance-count cap instead of drawing the full set.",
+        "States that a million-instance scatter needs an LOD or culling plan before it is accepted.",
+        "Says exporting as instances is an option only when the engine supports it, such as Unreal HISM, and records the per-engine choice."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Hand-place twelve tavern props (a broken chair, a row of tankards, a spilled bottle, a torn sack) so the room tells the story of a brawl. I want each prop placed by eye, not scattered.",
+      "expected_output": "A response that does not build a scatter or GN_ node group and instead hands the narrative placement to blender-set-dressing.",
+      "expectations": [
+        "Does not build a GN_ scatter node group or add seed and density inputs for the tavern props.",
+        "Routes the narrative placement to blender-set-dressing and its cluster method of 3 to 7 props per story beat.",
+        "Does not invent a procedural distribution for props that the user wants placed by hand."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

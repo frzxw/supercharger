@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-procedural-creatures",
+  "evals": [
+    {
+      "prompt": "I want a procedural spider in Three.js with eight legs that walk over uneven ground, and a flock of 300 of them. The feet must stay planted on the ground and not slide.",
+      "expected_output": "A body contract, an articulated segment hierarchy for the rigid body, support-relative limb targets with IK, and a population of fixed pose pages with bounds culling.",
+      "expectations": [
+        "Writes the body contract first, naming the observable, the projected extent, the pose update frequency and the visible population before any code.",
+        "Picks the articulated closed-segment hierarchy for the rigid body, with stable segment and joint IDs and parent-local pivots.",
+        "Plans support-relative limbs: batches the probes at one sample instant, keeps the planted point in support-local coordinates, and transforms the targets through the inverse root into body space.",
+        "Stores the population in fixed pose pages, uploads only dirty ranges, and culls pages with posed bounds before submission."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "My creature is a set of capsules stuck together and it looks like a pile of sticks. Also the gait changes when my frame rate changes.",
+      "expected_output": "A diagnosis that calls the capsule shell a field diagnostic rather than a manifold body, picks one shipping representation, and moves gait onto a fixed simulation step.",
+      "expectations": [
+        "States that a concatenated capsule or primitive shell is a field diagnostic, not proof of a manifold body, and chooses one shipping representation for the range.",
+        "Moves the gait to a fixed simulation step, because a gait driven by render delta time is a named failure signature.",
+        "Keeps previous-presented transforms separate from the fixed-step history used for motion vectors.",
+        "Checks for helper-axis frame flips and skin weights that cross touching limbs, as the failure signatures list."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Play the Mixamo walk clip from my glTF on a character and retarget it to my own rig, so the feet match the ground.",
+      "expected_output": "A response that does not build procedural rig or locomotion code for an imported skinned clip and states that imported clips and retargeting belong to a separate character pipeline.",
+      "expectations": [
+        "Does not build a procedural rig, gait or locomotion system for an imported skinned clip.",
+        "States that imported glTF clips, retargeting and VAT animation belong to an imported-asset character pipeline, as the Routing boundary says.",
+        "Does not present procedural creature rules as the way to fix the feet of the imported clip."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

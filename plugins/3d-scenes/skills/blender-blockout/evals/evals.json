@@ -1,0 +1,43 @@
+{
+  "skill_name": "blender-blockout",
+  "evals": [
+    {
+      "prompt": "I have a 10 second, 24 fps brief: a courier on a bicycle rides through a rain-soaked market street at dusk, and a dog runs out across the road at second 4. I want to send the result to Seedance as a reference clip so the video model copies the camera and motion. Build the Blender blockout with a handheld 35 mm shot, and tell me what to check before I pay for the render.",
+      "expected_output": "A headless or plugin build plan with metric dimensions, a locked 24 fps timeline of frames 1 to 240, one camera per shot bound to a CUT marker, a playblast, a hand-off sheet, and a stop at the price quote for user approval.",
+      "expectations": [
+        "Restates the brief as a build plan with every dimension in meters and gives the format as 24 fps with frames 1 to 240 (fps x seconds).",
+        "Calls B.lock_format before any geometry and binds the camera to a CUT_ marker with B.bind_cuts.",
+        "Chooses a cast style for the courier and the dog from the cast reference, says which style it chose and what control it costs, and suggests A/B testing the other styles on a short window.",
+        "Builds handheld shake as NOISE F-curve modifiers and checks it with B.audit_handheld, not as keyed jitter.",
+        "Stops at estimate_cost or dry_run and asks the user to approve the exact Scenario price before any generate call."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Brief is vague: 'a fight in a warehouse, a few guys, some camera moves'. No dimensions, no frame rate, no lens. The file I have open already holds my own sci-fi kit and props. Make a blockout I can send to a video model and do not ask me a hundred questions first.",
+      "expected_output": "A new scene built beside the existing file, with each undefined value recorded as a stated decision, default density and fidelity declared, and no paid generation started.",
+      "expectations": [
+        "Records each undefined value (frame rate, lens, dimensions, density) as a stated decision instead of stopping to ask the user.",
+        "Builds in a new scene with B.make_scene and does not modify the existing kit objects, because the file already holds other work.",
+        "Sets density to advanced, fidelity to shaped and color to category colors where the brief is silent, and says it has done so.",
+        "Starts every stage script with B.guard(expected_file=..., scene=...) before changing anything.",
+        "Does not start any paid Scenario job without the user's approved price."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "I need a storyboard and a rough animatic so my director can approve the edit of our commercial before we shoot. She wants to see shot order, timing and framing on screen this week.",
+      "expected_output": "A response that does not run the blockout build order and names scenario-blender-previs-storyboard as the right skill for an animatic that a director and editor judge.",
+      "expectations": [
+        "Does not run the blockout build order, the B.rail_camera setup or the playblast steps for a director-approval animatic.",
+        "Names scenario-blender-previs-storyboard as the skill for story previs and animatics judged by a director and an editor.",
+        "Does not describe the output as a guide clip for a video model.",
+        "Notes that an approved animatic which must later guide a video model is rebuilt with blender-blockout."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

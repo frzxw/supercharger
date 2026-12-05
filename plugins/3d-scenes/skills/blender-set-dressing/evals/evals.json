@@ -1,0 +1,40 @@
+{
+  "skill_name": "blender-set-dressing",
+  "evals": [
+    {
+      "prompt": "The warehouse layout is locked and the modular walls are done. I need to dress the break room with a story of someone who left in a hurry in the middle of lunch. Keep the door and the walkway clear for the camera.",
+      "expected_output": "One story beat with three to seven props, one or two wear cues, clear traversal, instanced repeats, and the passes run in the order the skill gives.",
+      "expectations": [
+        "Picks one story beat (for example a meal abandoned) and places 3 to 7 props that sell it.",
+        "Adds one or two wear or decal cues and stops instead of filling every surface.",
+        "Keeps the door and the walkway clear for player or camera paths.",
+        "Runs the passes in order: hero narrative props, secondary clusters, background filler, decals, lighting check, QA."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Dress this horror corridor. It feels empty but I don't want clutter. The greybox doors are not finished yet and the navigation mesh is still broken, so I can't walk through it properly.",
+      "expected_output": "A response that says dressing waits until greybox navigation works, then proposes a sparse horror treatment with intentional negative space and points to a horror style skill for the mood rules.",
+      "expectations": [
+        "States that the set must be dressed only after the greybox navigation works, and asks for the navigation fix first.",
+        "Uses the horror or sparse approach: fewer props, more meaning, intentional negative space.",
+        "Coordinates with horror-style or psx-horror-style for the mood rules instead of inventing them.",
+        "Keeps background zones sparse, with silhouette only."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Scatter 50,000 grass and rock instances across the valley floor in Blender, with random rotation and scale so it looks natural.",
+      "expected_output": "A response that does not place the 50,000 instances by hand and routes the procedural scatter to blender-geometry-nodes.",
+      "expectations": [
+        "Does not place or scatter 50,000 instances itself or describe a hand-placement pass for them.",
+        "Routes the procedural scatter to blender-geometry-nodes and its GN_ node group with a seed input.",
+        "Does not use its own cluster method, which covers narrative clusters, not bulk scatter."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

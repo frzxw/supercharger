@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-procedural-vegetation",
+  "evals": [
+    {
+      "prompt": "I need dense grass across a 500 m terrain in Three.js, with wind, and the same grass for the same seed. Cull the patches that are off screen, and keep the grass cheap enough for a laptop.",
+      "expected_output": "A dense-population plan with deterministic chunks and global IDs, a shared strip or clump geometry, immutable placement, wind as the only dynamic field, and spatial-page culling with expanded bounds.",
+      "expectations": [
+        "Classifies the request as the dense population branch and picks shared strip or clump geometry with implicit or storage placement, from the representation table.",
+        "Partitions the terrain into deterministic chunks with global IDs, fixed seeds and half-open ownership.",
+        "Keeps placement and species identity immutable after spawn and updates only wind as the dynamic field.",
+        "Culls by spatial page before draw submission, and notes that a mask which still submits every vertex is an appearance mask, not culling."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "I want trees that grow over time, with roots that move in the wind, placed only where the soil is wet and the slope is shallow. They also have to be fast on phones.",
+      "expected_output": "Two branches handled separately: a structured tree growth compile with rotation-minimizing frames and validated junctions, and a terrain ecology placement with hard eligibility applied before suitability, plus per-range LOD gates.",
+      "expectations": [
+        "Splits the request into the tree growth branch and the terrain ecology branch, and reads the matching reference for each.",
+        "For the trees, uses an iterative growth hierarchy with rotation-minimizing frames, explicit twist and validated junctions.",
+        "For the placement, applies hard eligibility before suitability, then names either Matern-II or priority-greedy semantics explicitly.",
+        "Keeps each root at its support anchor and keeps leaf and child roots on the moving parent, and records a transition error, hysteresis and memory budget for every near, mid and far range."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Make the lake surface ripple, with waves that wash up onto the shore and push the reeds around.",
+      "expected_output": "A response that does not author the water surface and treats water as an external owner whose versioned samples the vegetation consumes.",
+      "expectations": [
+        "Does not author the water surface, its ripples or its wave motion.",
+        "States that water, weather and contact remain with their routed owners, and vegetation consumes versioned samples from them.",
+        "Limits its work to how the reeds respond to the water samples, with the handoff defining units, sample time and staleness."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

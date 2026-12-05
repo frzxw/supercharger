@@ -1,0 +1,40 @@
+{
+  "skill_name": "environment-art",
+  "evals": [
+    {
+      "prompt": "I'm blocking out a forest village for a Unity game. The chapel is supposed to be the landmark, but from the player spawn it looks like every other house. What's wrong with the composition and how do I fix it?",
+      "expected_output": "A diagnosis using the squint test and the 50-meter hero rule, a fix that gives the chapel a distinct silhouette and value, and references to patterns.md and sharp_edges.md as the skill directs.",
+      "expectations": [
+        "Applies the squint test: it asks whether the focal point, here the chapel, can be identified when squinting, and calls the composition failed if not.",
+        "Applies the hero rule that a hero prop must read from 50 meters, and asks for the chapel to read at that distance.",
+        "Says it consults references/patterns.md for how to build the fix and references/sharp_edges.md to explain the risk, as the Reference System Usage section directs.",
+        "Puts the clear silhouette ahead of surface detail, as the readability-over-detail principle gives."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "My modular walls show seams and the textures are 1000 by 1000 px. The same kit also uses about 30 unique materials. Can you check it against your validation rules and tell me which ones fail?",
+      "expected_output": "A rule-by-rule review that names each failing validation with its id, its severity and the fix, including the texture size and the material count.",
+      "expectations": [
+        "Checks the texture size against the non-power-of-2 rule in references/validations.md and reports 1000 px as a failure.",
+        "Checks the 30 materials against the draw call explosion rule in references/sharp_edges.md and reports the risk.",
+        "Lists each failing rule by its id and severity instead of giving a general opinion.",
+        "Suggests trim sheets or a shared material set to cut the number of materials."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Write me a fragment shader that makes the water at the shoreline look refracted, with a foam line and a wobble on the surface.",
+      "expected_output": "A response that does not write shader code and routes the shader work to a shader skill, while limiting itself to what the shoreline should read as in composition.",
+      "expectations": [
+        "Does not write GLSL or TSL water shader code.",
+        "Routes the shader work to a shader skill such as visual-effects:glsl-shaders.",
+        "Limits any comment to the shoreline's readability or composition, not the shader math."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

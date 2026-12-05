@@ -1,0 +1,40 @@
+{
+  "skill_name": "3d-scenes-guide",
+  "evals": [
+    {
+      "prompt": "I'm building a stylized Three.js city for a web game. I need buildings, trees and a sky, and it has to run at 60 fps on phones. Where do I start and what order should I build the pieces in?",
+      "expected_output": "A sequenced plan that starts with threejs-scene, then the building plan, vegetation, sky and image pipeline with one output owner, and ends with performance rules and visual validation of the 60 fps claim.",
+      "expectations": [
+        "Sequences threejs-scene first, then threejs-procedural-buildings-and-cities for the buildings, in the order of the Procedural Three.js town workflow.",
+        "Routes the trees to threejs-procedural-vegetation and the sky to threejs-sky-atmosphere-and-haze, with threejs-image-pipeline giving the single output conversion.",
+        "Names threejs-performance for the under-100 draw-call target and the mobile rules, and threejs-visual-validation for the 60 fps claim with GPU timing evidence.",
+        "Gives each step the input it needs and the output it hands on, and does not add a step the skills do not support."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "I need a Blender scene for an AI video pass. The brief: a rainy night alley, a hero in a yellow raincoat walks past a scooter, and there are eight background people. Make it.",
+      "expected_output": "A plan that routes the work to blender-blockout, starts from its build plan, uses identity colors and a stand-in cast for the hero, and holds the video pass until the price is approved.",
+      "expectations": [
+        "Routes the work to blender-blockout as the owning skill and does not make set dressing the primary path.",
+        "Uses the yellow identity color for the raincoat hero by taking the nearest palette color, and gives the background people mid-gray extras.",
+        "Chooses a cast style for the hero and says its cost in control, as the blockout cast guidance requires.",
+        "Holds the video pass until the user approves the exact Scenario price."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Write a story treatment and a shot-by-shot storyboard for my short film so my director can approve the edit before we shoot.",
+      "expected_output": "A response that states this plugin is not the place for story previs and names the skill the blockout skill points to for director-approved animatics, without building a Blender blockout.",
+      "expectations": [
+        "States that this plugin does not cover story treatments or director-approved storyboards.",
+        "Names scenario-blender-previs-storyboard as the skill for story previs judged by a director and an editor.",
+        "Does not run a blockout build order, a playblast or a hand-off sheet for this request."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

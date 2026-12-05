@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-scene",
+  "evals": [
+    {
+      "prompt": "My GLB car model is cut off at the top of the canvas in a portrait phone layout, and when I resize the window the canvas stretches out of shape. Fix the camera framing and the resize handling.",
+      "expected_output": "A framing fix that fits the camera to the bounds using both horizontal and vertical field of view, plus a ResizeObserver-based sizing path that keeps CSS size separate from the drawing buffer.",
+      "expectations": [
+        "Fits the perspective camera against the object bounds using both horizontal and vertical field of view, not height alone.",
+        "Sizes the renderer from the canvas container with ResizeObserver, skips zero dimensions, and keeps CSS size separate from the drawing-buffer size.",
+        "Updates the camera, renderer and size-dependent render targets together, and updates the projection matrix after any projection change.",
+        "Verifies a non-square container and a mobile orientation change before reporting the fix."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "My React component creates a new Three renderer on every render and the console says too many contexts. My model also sits in the wrong place, because I rotate the imported model directly and its pivot is off-center.",
+      "expected_output": "A teardown and ownership fix with one renderer and one loop owner, plus a group that separates the model's imported transform from the interaction pivot.",
+      "expectations": [
+        "Keeps one renderer and one render-loop owner, and stops the loop, disconnects observers and removes listeners on teardown.",
+        "Separates the imported model transform from the interaction pivot by putting the model inside a group.",
+        "States that renderer disposal alone does not dispose scene resources, so geometries and materials are released separately.",
+        "Updates world matrices before any synchronous bounds or coordinate query when the transform has just changed."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Make the scene glow with bloom, add film grain and give it a warm cinematic grade, all in my Three.js scene file.",
+      "expected_output": "A response that does not add bloom, MRT or post-processing passes itself and routes the glow and grade work to the image pipeline and its atomic owners.",
+      "expectations": [
+        "Does not add a bloom pass, MRT setup or any post-processing chain in the scene code.",
+        "Routes the glow to threejs-bloom and the grade to threejs-exposure-color-grading, as the threejs-image-pipeline skill names its owners.",
+        "Keeps its own role to scene hierarchy, camera or lifecycle work if any of that is needed."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-procedural-buildings-and-cities",
+  "evals": [
+    {
+      "prompt": "I want a procedural town block in Three.js: L-shaped footprints, 3 to 6 floors each, facades with window bays, and a bridge connector between two buildings. The same seed must give the same town every time.",
+      "expected_output": "A serializable building plan built by the mass-operator rail with stable IDs, validated at each step, followed by a choice of runtime package and a material-slot compile.",
+      "expectations": [
+        "Applies the mass-operator rail in order: footprint pieces, then union or court subtraction, then extrude or stack, then inset or split, then an optional connector.",
+        "Gives every operator result a stable ID and validates it before the next operator runs.",
+        "Resolves exposed boundaries before facade placement, so no facade region sits inside occupied mass at its height.",
+        "Chooses the runtime package from the table, for example a merged indexed BufferGeometry per material slot for a static chunk, and gives the mutability reason."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Place 200 ruins, docks, rocks and boats around my city. They overlap the buildings, and the ones near chunk borders change when I load the chunks in a different order. Make placement deterministic.",
+      "expected_output": "A placement plan that gives every object a stable ID, owner and clearance volume, uses the placement key helper with validateWinnerKeys, and includes halo reach across chunk borders.",
+      "expectations": [
+        "Registers each ruin, dock, boat and rock with a stable placement ID, an owner, a transform and support and clearance volumes.",
+        "Imports deterministic-placement-key.mjs for candidate identity and calls validateWinnerKeys() before using its comparator.",
+        "States that the helper does not own support, clearance, conflict detection or phase admission, and that strict local winners are not a maximal packing algorithm.",
+        "Includes halo reach from both candidate extents for placements near chunk borders, and places the landmark first."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Model a single detailed house in Blender for my game and export it as a glTF so I can drop it into the Three.js scene.",
+      "expected_output": "A response that does not compile the house in Three.js and routes the Blender modeling to a Blender skill, such as a Geometry Nodes building generator.",
+      "expectations": [
+        "Does not write a Three.js building plan or emit TSL geometry for the house.",
+        "Routes the Blender modeling to blender-geometry-nodes, using its Building Generator pattern if the user wants a parametric house.",
+        "Does not claim that this skill produces Blender assets or glTF exports."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

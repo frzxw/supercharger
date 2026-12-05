@@ -1,0 +1,41 @@
+{
+  "skill_name": "procedural-generation",
+  "evals": [
+    {
+      "prompt": "I'm writing a dungeon generator in Python for a Godot game. I want one seed to give the same map every time, I want rooms and corridors, and I want to check that every room is reachable from the spawn. How should I structure it?",
+      "expected_output": "A seeded generator that emits plain grid data, uses one RNG instance with child seeds per system, validates connectivity by flood fill, and passes a seed sweep over at least 200 seeds.",
+      "expectations": [
+        "Creates one dedicated seeded RNG instance and passes it into every function that makes a choice, with no module-level random calls.",
+        "Derives child seeds per system (layout, loot, decoration) so one decoration roll does not reshuffle the rooms.",
+        "Generates plain data, such as a grid of ints or a list of rooms, separate from rendering.",
+        "Runs a flood fill from the spawn and rejects or repairs unreachable rooms, then runs a seed sweep over at least 200 seeds with zero failures and reports distinct_maps.",
+        "Gives the Godot equivalent, a RandomNumberGenerator with rng.seed set, when the generator lives in Godot."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Make me noise terrain with biomes for my game. When I sample noise at whole tile coordinates every tile shows the same height, and the biomes line up in stripes. Also, seeds from last month do not produce the same world after I updated Python. Can you fix all of that?",
+      "expected_output": "An explanation of the flat-noise and correlated-field causes, a non-integer frequency and offset fix, and a recommendation to ship a PRNG the project owns or save the generated result.",
+      "expectations": [
+        "Explains that Perlin noise is 0 at lattice points, so raw noise at whole tile coordinates is constant, and scales by a non-integer frequency.",
+        "Reseeds or offsets the elevation and moisture fields so the biomes do not line up in bands.",
+        "States that Python guarantees only random() to repeat across versions, and recommends a custom PRNG such as SplitMix64 or saving the generated result instead of the seed.",
+        "Checks the octave sum against the library's output range, such as about -1 to 1 for FastNoiseLite."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Design the run structure for my roguelike: permadeath, meta progression between runs, unlocks, and a reward screen after each boss.",
+      "expected_output": "A response that does not design permadeath, meta progression or unlocks, and names the roguelike skill as the owner of run structure.",
+      "expectations": [
+        "Does not design permadeath, meta progression, unlocks or the reward screen.",
+        "Names the roguelike skill as the owner of run structure, as the skill's Not this skill line says.",
+        "Limits its role to the level generation it is asked for, if any, and does not describe the run flow."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

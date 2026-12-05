@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-visual-validation",
+  "evals": [
+    {
+      "prompt": "I changed my TAA reprojection and I want to confirm it is right. Can you check the screenshot and tell me it looks good?",
+      "expected_output": "A predeclared claims table with one class per claim, temporal checks for reset, first response, steady state and recovery, and a claim-scoped verdict instead of a verdict from the screenshot alone.",
+      "expectations": [
+        "Predeclares each claim with its class, invariant, truth source and an acceptance gate fixed before inspecting the candidate.",
+        "Exercises reset, first response, steady state, invalidation or disocclusion, and recovery under deterministic camera changes.",
+        "Does not accept the screenshot as proof, and states that the final image alone cannot support a mechanism or temporal claim.",
+        "Assigns each claim exactly one verdict from PASS, FAIL or INSUFFICIENT_EVIDENCE, and reads any padded WebGPU readback with the aligned-readback helper using the integer bytesPerRow."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Our particle system costs about 4 ms per frame. I called renderer.computeAsync and it returned at once, so I think the GPU cost is zero. Please verify that and give me the real GPU cost.",
+      "expected_output": "A response that states computeAsync is submission rather than completion, requires timestamp evidence for a GPU-cost claim, and returns INSUFFICIENT_EVIDENCE if the timestamps are missing.",
+      "expectations": [
+        "States that renderer.computeAsync() submits work and is not proof of GPU completion.",
+        "Requires GPU timestamp evidence for a GPU-cost claim, built with trackTimestamp set before renderer.init().",
+        "Returns INSUFFICIENT_EVIDENCE for the GPU-cost claim when timestamps are missing, and does not treat CPU frame time as GPU timing.",
+        "Reports whole-frame and paired-marginal CPU and GPU p50 and p95 for the named target browser and GPU."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Make my shadows softer and the whole scene look more cinematic, then tell me which version is best.",
+      "expected_output": "A response that does not issue verdicts for a request to improve the look and routes the shadow and look work to the owning subject skill, without picking a best-looking frame as evidence.",
+      "expectations": [
+        "Does not assign PASS, FAIL or INSUFFICIENT_EVIDENCE verdicts for a request to improve the look.",
+        "Routes the shadow work to its owning subject skill, such as threejs-scalable-real-time-shadows for custom shadow systems, as the routing sections name.",
+        "Does not select a best-looking frame as evidence, because the skill validates claims rather than polished frames."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-image-pipeline",
+  "evals": [
+    {
+      "prompt": "My Three.js WebGPU scene has bloom, TAA and a LUT. Each effect currently does its own tone mapping and output conversion, and the colors look different in each pass. Set up a single graph where it is correct.",
+      "expected_output": "One RenderPipeline with a single scene pass owning scene-linear HDR and depth, a signal inventory, and one tone map and one output conversion in the default order, with outputColorTransform set off when renderOutput owns presentation.",
+      "expectations": [
+        "Builds one RenderPipeline in which one pass(scene, camera) owns scene-linear HDR plus its depth texture, and confirms renderer.backend.isWebGPUBackend.",
+        "Inventories each signal as writer, readers, domain, format, first write to last read and disable path.",
+        "Orders the chain as the default composition: HDR scene pass, temporal resolve, meter tap, bloom, exposure, tone map, LUT, one output conversion, then display-domain AA and UI.",
+        "Sets renderPipeline.outputColorTransform to false when renderOutput() owns presentation, and sets needsUpdate after any output-node change."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "TAA smears when the camera cuts to a new shot, and my GPU memory grows each time I resize the window. I also want a normal buffer MRT for SSAO, but I am not sure it is needed.",
+      "expected_output": "A fix plan with an executable reset for every discontinuity (cut, resize or DPR change, scene load), a rebuild or bypass policy for the stock TRAANode, pass rebuilds to reclaim targets, and an MRT decision that compares the costs.",
+      "expectations": [
+        "Lists the resets a cut, resize or DPR change, scene load and teleport require, and says each one must fire an executable reset.",
+        "Notes that stock TRAANode has no general public reset or reactive mask, so the cut needs an evidenced rebuild or a bypass or reseed policy, and points to the rebuild example.",
+        "Requests an MRT signal only if it has a real reader, and compares costMRT against costAlt before keeping the attachment.",
+        "States that a logical toggle does not reclaim a target requested with getTextureNode(), so the pass must be rebuilt, and updates every explicit extent on resize."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Tune the exposure curve and the LUT so my night scene reads as moody, with auto exposure that adapts when the camera looks at a lamp.",
+      "expected_output": "A response that leaves metering, adaptation and LUT domains to threejs-exposure-color-grading and limits the pipeline work to where the meter tap and LUT sit in the chain.",
+      "expectations": [
+        "Does not design the metering, the adaptation curve or the LUT domain itself.",
+        "Routes exposure, tone mapping and LUT domains to threejs-exposure-color-grading as the atomic owner.",
+        "Keeps its own contribution to placing the meter tap from resolved pre-bloom HDR and the LUT in its declared domain in the chain."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}
