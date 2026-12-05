@@ -1,0 +1,42 @@
+{
+  "skill_name": "animation-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm making an animated explainer character from scratch and don't know where to begin. I want the character to feel alive and appealing. After that I need to animate a bounce for it and set the timing.",
+      "expected_output": "An ordered plan that starts with the character skills, then moves to the bounce and timing skills, naming the input and output of each step.",
+      "files": [],
+      "expectations": [
+        "Routes the character design first to character-principles and silhouette-and-contrast, in that order, before any motion work",
+        "Names squash-stretch-mastery for the bounce and timing-frames for the frame counts",
+        "Names the input and output of each step in the sequence rather than only listing skill names",
+        "Mentions twelve-principles as the index to check the bounce against",
+        "Does not invent a skill name that is not in the animation plugin, except the cross-plugin routes that the skill texts name"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need three things: a Blender animation of a mechanical lever with a connecting rod, then a UI button under it that eases in properly on the page, then a lower third for the presenter's name. The lower third is for a 16:9 video.",
+      "expected_output": "Three separate branches, routed to the Blender workflow, the easing skill and the title template skill in that order, with the checks each one needs.",
+      "files": [],
+      "expectations": [
+        "Routes the lever and connecting rod to blender-animation-workflow, and mentions that the rod must be checked from its two endpoints at each critical frame",
+        "Routes the UI button entrance to easing-by-role for the entrance easing and duration",
+        "Routes the lower third to title-design and mentions the 16:9 safe area of 5 percent per edge",
+        "Keeps the three branches as separate steps rather than merging them into one workflow",
+        "Does not write steps that the skill set does not support, such as a rendering pipeline for the Blender output"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 500-word blog post about our company's Q3 sales results for the team newsletter.",
+      "expected_output": "A reply that says the animation plugin does not apply and suggests a writing or document skill instead, without a pick-the-skill table of motion situations.",
+      "files": [],
+      "expectations": [
+        "Does not route the request to any animation skill, since it is a sales write-up and not motion work",
+        "Does not produce the pick-the-skill table or any workflow from this guide",
+        "Says the animation plugin is not the right tool and suggests a writing or document skill instead"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "silhouette-and-contrast",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm designing a mascot for a bakery app. It's a round dough character, perfectly symmetrical, with two round eyes. It looks generic. How do I check and fix its silhouette?",
+      "expected_output": "A silhouette test and a set of fixes that break the symmetry, add contrast, and replace generic details with specific ones.",
+      "files": [],
+      "expectations": [
+        "Checks whether the character is recognisable from its shape alone, as a black silhouette",
+        "Breaks the perfect symmetry with asymmetry, since perfect symmetry feels dead",
+        "Introduces contrast such as big against small, round against angular, or fast against slow",
+        "Replaces generic design with specific details",
+        "Asks whether the design holds something the audience recognises in themselves"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Two of my characters look almost the same on screen: both tall, thin and rounded. When they're small in a crowd I can't tell them apart. One is a fast courier and the other a slow grandpa. How do I fix this?",
+      "expected_output": "Shape and contrast changes that make the two silhouettes separable at small size, aligned with their fast and slow roles, with a pointer to the motion skill for their tempo.",
+      "files": [],
+      "expectations": [
+        "Makes the two silhouettes distinct from shape alone, so they can be told apart when small",
+        "Uses fast against slow and big against small contrast to set the courier against the grandpa",
+        "Points to personality-through-motion so that their tempo and movement differ as well as their shapes",
+        "Asks for specific details over generic ones rather than relying on a generic outline"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pick a colour palette for the dark mode of my app's settings screen.",
+      "expected_output": "A reply that does not apply character silhouette rules and routes the palette question to a design skill.",
+      "files": [],
+      "expectations": [
+        "Does not analyse character shape, silhouette or recognisability, since the request concerns a UI palette and no character is involved",
+        "Does not apply the silhouette test or the asymmetry rule to the settings screen",
+        "Routes the palette question to a design or design-system skill such as design:design-system"
+      ]
+    }
+  ]
+}

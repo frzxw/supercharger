@@ -1,0 +1,42 @@
+{
+  "skill_name": "threejs-procedural-motion-systems",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My three.js rocket launch uses WebGPU. The rocket's position is set in the render loop by frame count, so it jumps when the tab stalls. I need the motion to be deterministic at 30, 60 and 120 Hz presentation. Fix the time model.",
+      "expected_output": "A rewrite that samples the launch from authoritative elapsed seconds, declares a finite duration with a terminal pose, and verifies direct seek against replay at the three presentation rates.",
+      "files": [],
+      "expectations": [
+        "Samples the analytic launch motion directly from authoritative elapsed seconds rather than from the render callback or frame count",
+        "Declares the duration contract as finite, with a terminal pose and a velocity or hand-off rule",
+        "Verifies that direct seek matches replay at 30, 60, 120 and 240 Hz presentation",
+        "Assigns one writer to the position channel and states that writer",
+        "Initializes the renderer from three/webgpu with await renderer.init() and checks renderer.backend.isWebGPUBackend"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My spring-driven banner in three.js uses a fixed step, but I also have a camera follow and a water-driven boat. The boat's position is set by both the physics and my animation clip. When a debris chunk breaks off and I reparent it to the boat, it jumps. Advise me on the fix.",
+      "expected_output": "A plan that gives the boat position one writer with an explicit layering order, keeps previous and current states with a bounded accumulator, preserves world pose during reparenting, and includes transport terms on release.",
+      "files": [],
+      "expectations": [
+        "Assigns exactly one writer to the boat's position channel and asks for an explicit layering order between the clip and the physics",
+        "Keeps immutable previous and current states and presents with alpha equal to the accumulator divided by the fixed step, with the accumulator bounded below the step",
+        "Preserves the debris world pose during reparenting with M_local_new = inverse(M_world_newParent) * M_world_old",
+        "On release, adds the moving-frame transport terms, including omega cross r for the rotating parent and the transformed relative velocity",
+        "Routes the camera follow to threejs-camera-controls-and-rigs rather than handling it inside the motion system"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make the lights in my three.js scene look warmer, and add bloom to the sun.",
+      "expected_output": "A reply that routes the lighting and bloom work to the lighting and bloom skills, without motion state, fixed-step or replay checks.",
+      "files": [],
+      "expectations": [
+        "Does not declare state writers, fixed-step accumulators or replay checks, since the request concerns light colour and post-processing",
+        "Does not apply the 30, 60, 120 Hz verification from this skill",
+        "Routes the light colour to a lighting skill such as cinematography:threejs-lighting and the bloom to visual-effects:threejs-bloom"
+      ]
+    }
+  ]
+}

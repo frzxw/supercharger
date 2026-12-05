@@ -1,0 +1,42 @@
+{
+  "skill_name": "twelve-principles",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm reviewing a 4-second animation of a coin flip for my game. It looks mechanical. Which principles should I check first, and where do I go for the detail?",
+      "expected_output": "A short list of the principles most likely to fix a mechanical coin flip, each with the skill named for its detail.",
+      "files": [],
+      "expectations": [
+        "Names the principles by number and points to squash-stretch-mastery, anticipation-follow-through and timing-frames for the detail",
+        "Points to arcs for the coin flip, since it moves under gravity",
+        "Points to slow in and slow out and to easing-by-role, and notes the collision exception that eases only outward",
+        "Names timing as the principle that sets weight and mood",
+        "Loads only the detail that the shot needs rather than all twelve skills"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want a principle-by-principle checklist for a 60-second character animation. I also need to know whether straight-ahead or pose-to-pose is right for the particles in a fire effect.",
+      "expected_output": "A checklist of the twelve principles for the character piece, and a clear answer that straight-ahead suits the particles while pose-to-pose is the default for code-driven character motion.",
+      "files": [],
+      "expectations": [
+        "States that pose-to-pose is the default for code-driven motion, with each yield as a pose",
+        "States that straight-ahead is for particles, liquids and noise, so it fits the fire particles",
+        "Notes that exaggeration needs to be more for quick motions",
+        "Notes that solid drawing avoids parallel lines except in charts and data graphics",
+        "Points to character-principles for appeal in the character piece"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a press release announcing our animation studio's new feature, a sprite editor that exports to Lottie.",
+      "expected_output": "A press release written as prose for a news audience, with no principle numbers, timing values or easing rules.",
+      "files": [],
+      "expectations": [
+        "Does not run the twelve-principle index or assign principle numbers to the press release",
+        "Does not give timing frames, easing values or deformation amounts",
+        "Routes the press release to a writing or document skill rather than to this animation theory skill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "skill_name": "anticipation-follow-through",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm animating a 320 px product card in a mobile prototype that snaps open when tapped. Right now it feels limp, with no weight. The open takes 0.4 s. The title and thumbnail should trail the card body. Add impact to this motion and tell me the timing for each part.",
+      "expected_output": "A timing plan for the card that adds a visible wind-up before the snap, gives the body and the trailing thumbnail and title different easing and timing, and ends the move with an instant squash at impact.",
+      "files": [],
+      "expectations": [
+        "Adds an anticipation wind-up before the snap and holds it longer than feels comfortable, so the snap comes from a long wind-up followed by instant action",
+        "Makes the card body the leading part and lets the thumbnail and title follow on their own timing, with different easing for the leading and trailing parts",
+        "Gives the thumbnail or title a secondary action that lands slightly after the primary beat of the open",
+        "Eases only the outward motion and uses no ease at the moment of impact",
+        "Sets deformation by speed, with more stretch during the fast part and an instant squash on impact, while conserving volume"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need a 1-second logo hit on a dark background that should feel heavy, like a metal plate dropping onto a table. The client wants a long, visible wind-up, but the total budget is one second and I can't add time. I also need to choose whether to use a speed ramp on the hit. What do I change?",
+      "expected_output": "A revised 1-second hit that keeps a visible wind-up, makes the impact instant to keep the contrast, and points to a paired skill for the emphasis moment rather than inventing a new method.",
+      "files": [],
+      "expectations": [
+        "Keeps a visible wind-up and explains that long anticipation followed by instant action is what produces the snap",
+        "Makes the impact instant with no ease at contact and eases only the outward motion",
+        "Names speed-ramp as the paired skill for the emphasis moment rather than giving a separate ramp method",
+        "Uses a squash at impact that conserves volume, with the deformation sized to the speed of the drop",
+        "Does not drop the wind-up entirely to fit the budget, and states the trade-off in one clear sentence"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 5-second opening voiceover script for a product explainer that starts with a question about lost keys. Keep it under 15 words so it fits in the time, and make the hook strong.",
+      "expected_output": "A short spoken opening of under 15 words with a hook, with no motion, timing or deformation instructions.",
+      "files": [],
+      "expectations": [
+        "Does not add a wind-up, follow-through, overlap or squash-and-stretch instruction, since the request is spoken copy and not motion",
+        "Does not give frame counts, easing curves or deformation percentages",
+        "Keeps the opening script under 15 words as the user asked",
+        "Points the user to a hook or opening-script skill such as hook-first-3s for the opening rather than to a motion skill"
+      ]
+    }
+  ]
+}

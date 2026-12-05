@@ -1,0 +1,42 @@
+{
+  "skill_name": "easing-by-role",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a React toast notification. It enters, sits on screen, and exits. What easing and duration should I use for the entrance and the exit? Also give me a stagger for three list items that appear together.",
+      "expected_output": "Code-ready easing and duration values for the toast entrance and exit, plus a stagger offset for the three list items, with a transform paired with the entrance fade.",
+      "files": [],
+      "expectations": [
+        "Uses ease-out (easeOutCubic) for the entrance with a duration of 0.3 to 0.5 s",
+        "Uses ease-in (easeInCubic) with a duration of 0.2 to 0.3 s for the exit",
+        "Staggers the three list items 100 to 150 ms apart per element, using the element stagger rather than the per-word value",
+        "Pairs the entrance fade with a transform such as rise or scale rather than fading opacity alone",
+        "Keeps the entrance under about 0.8 s"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need a logo to move across a dashboard header from left to right in 1.2 s. Its icon has to swap in the middle of the move without looking like a glitch. On click, the badge gets an emphasis bounce. Also, a 3D object dropping into place under gravity needs a path. What values do I use?",
+      "expected_output": "Values for each role, flagging that the 1.2 s move is outside the in-place range, placing the icon swap at the 50 percent mark, and using an arc for the falling object.",
+      "files": [],
+      "expectations": [
+        "Flags that a 1.2 s move is longer than the 0.3 to 0.8 s range for an in-place change, and proposes a shorter duration or splits the move",
+        "Places the icon swap at the 50 percent mark of the ease-in-out, where the motion is fastest and the change is least visible",
+        "Uses ease-out with overshoot (easeOutBack) at 0.2 to 0.3 s for the emphasis bounce on click",
+        "Uses an arc for the falling object under gravity",
+        "Does not fade opacity alone for any entrance"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the keyframes for a 2-second Blender walk cycle for a character, including the contact poses and where each foot plants.",
+      "expected_output": "A pointer to the Blender workflow for contacts and pivots, without the UI entrance and exit values from this skill.",
+      "files": [],
+      "expectations": [
+        "Does not output the entrance, exit and stagger value table, since the request is a character walk cycle and not a UI or object move",
+        "Does not recommend the 40 to 80 ms per word stagger, which applies to text",
+        "Routes contact poses and foot planting to blender-animation-workflow, which handles contacts, pivots and humanoid locomotion"
+      ]
+    }
+  ]
+}

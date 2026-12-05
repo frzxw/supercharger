@@ -1,0 +1,41 @@
+{
+  "skill_name": "squash-stretch-mastery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm adding a squash on landing to a 2D bouncing ball in a web game. It falls 400 px and hits the floor. How much squash should I use, and how do I keep it from looking like the ball is growing?",
+      "expected_output": "A squash amount for the ball, a volume-preserving rule that widens on squash and narrows on stretch, and an eased deformation that does not snap.",
+      "files": [],
+      "expectations": [
+        "States that the ball must widen when it squashes and narrow when it stretches, so that its volume stays constant",
+        "Gives about 10 percent deformation as the starting point for an energetic motion, with 2 to 3 percent for subtle polish",
+        "Squashes on collision and stretches with velocity during the fall",
+        "Eases the deformation in and out and does not let it snap",
+        "Says the squash should be felt rather than consciously noticed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a rubber duck toy that needs a bouncy squash, and a rigid tin robot that needs a small impact response. The robot is metal. What squash percentages should I use for each, and where should the deformation sit?",
+      "expected_output": "A high-elasticity amount for the rubber duck and a small micro-deformation for the metal robot, with deformation placed where the force lands.",
+      "files": [],
+      "expectations": [
+        "Uses a high-elasticity amount for the rubber duck and matches the amount to the impact velocity",
+        "Uses low-elasticity treatment for the metal robot, with only about 1 to 2 percent micro-deformation",
+        "Makes the deformation uneven, so the part that takes the force deforms more than the rest",
+        "Warns against over-application and says subtle contexts need about 1 to 5 percent rather than cartoon amounts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up the timing for a camera dolly move through a 3D scene that lasts 8 seconds, with the camera gliding toward a building.",
+      "expected_output": "A reply that does not apply object deformation rules to a camera move and routes the dolly move to a camera-movement skill.",
+      "files": [],
+      "expectations": [
+        "Does not give squash or stretch percentages or any deformation rule for a camera move, since no object deforms",
+        "Does not apply the volume-preservation rule, which concerns the shape of an object",
+        "Routes the camera dolly move to cinematography:camera-movement, which covers the vocabulary and intent of camera moves"
+      ]
+    }
+  ]
+}

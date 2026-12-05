@@ -1,0 +1,41 @@
+{
+  "skill_name": "timing-frames",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My button press animation feels sluggish. The whole thing takes 40 frames at 30 fps. What should the frame count be for a tap, and what is the breakdown for the tap?",
+      "expected_output": "A frame count for a tap taken from the reference chart, with the fixes for sluggish motion applied to the breakdown.",
+      "files": [],
+      "expectations": [
+        "Asks first how many frames the action deserves before changing anything",
+        "Uses the quick gesture reference of 6 to 8 frames as the starting point for a tap",
+        "Applies the sluggish fixes: shortens the anticipation, cuts in-betweens, and raises the contrast between fast and slow parts",
+        "States that the reference chart is calibrated for about 24 to 30 fps",
+        "States that timing is relative and that fast only reads against slow, so contrast must be built"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My character's heavy landing feels rushed, and it has 14 frames in total at 24 fps, including the settle. Her surprise reaction is 3 frames long. The motion will also run at 60 fps in a mobile UI. Which frame numbers should I use?",
+      "expected_output": "A frame breakdown for the heavy landing and the surprise reaction using the chart values, plus a note that the chart is calibrated for about 24 to 30 fps, with the frame counts converted for 60 fps rather than assumed.",
+      "files": [],
+      "expectations": [
+        "States that heavy impact needs about 2 frames of contact and 12 or more frames of settle, so 14 frames in total is short for a heavy landing",
+        "States that an emotional reaction takes 8 to 12 frames plus a hold, so a 3-frame surprise reaction is too quick",
+        "Applies the rushed fixes: adds frames to the anticipation and holds key poses 2 to 4 frames longer",
+        "Notes that the chart is about 24 to 30 fps and converts the timing to seconds before setting the 60 fps frame counts, instead of copying the frame numbers"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I set up a 60 fps render in Blender with motion blur turned on, for a product turntable?",
+      "expected_output": "A reply that does not give frame-count chart values or timing fixes and routes the render setup to the lighting and render skill.",
+      "files": [],
+      "expectations": [
+        "Does not give frame-count reference values for blinks, gestures or walk steps, since the request is a render setup",
+        "Does not recommend adding frames to anticipation or cutting in-betweens, since no motion reads wrong",
+        "Routes the Blender render settings to cinematography:blender-light-and-render, which covers EEVEE and Cycles settings and render passes"
+      ]
+    }
+  ]
+}

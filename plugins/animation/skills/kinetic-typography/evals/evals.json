@@ -1,0 +1,42 @@
+{
+  "skill_name": "kinetic-typography",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a single HTML file that animates the headline 'Designed for motion' with a line-by-line mask reveal. The total reveal should be about 800 ms, and it has to respect reduced motion settings. Include a way to screenshot any moment.",
+      "expected_output": "One standalone HTML file with a line mask reveal in one animation driver, an aria-label on the container, a freeze harness reading the t parameter, and a reduced-motion fallback.",
+      "files": [],
+      "expectations": [
+        "Ships one HTML file that opens in a browser with no build step",
+        "Wraps each line in an overflow hidden container and animates the child from translateY(110%) to 0",
+        "Sets aria-label on the container with the full string and aria-hidden on the split fragments",
+        "Includes the freeze harness that reads the t query parameter and sets window.__ready",
+        "Honors prefers-reduced-motion by showing the final text state with no motion, and uses one animation driver rather than both CSS keyframes and GSAP"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm making a lyric video. Each word should pop in per character with a blur, and the weight should move from 200 to 800. The lyric lines are long paragraphs of about 40 words each. Can this be done in Remotion? My font is Inter var.",
+      "expected_output": "A reply that warns the per-character split is for short strings, moves the long copy to word or line granularity, uses a Remotion per-character recipe for the render, and checks the variable font axis before animating weight.",
+      "files": [],
+      "expectations": [
+        "Warns that per-character splitting is reserved for short strings and moves long paragraph copy to word or line granularity",
+        "Keeps the total reveal near 800 ms, reducing the per-character offset or switching granularity when the string is long",
+        "Uses Remotion per-character interpolation as the recipe for the video render",
+        "Animates font-variation-settings for the wght axis rather than font-weight, and checks that the loaded font is a variable font and that its axis range covers 200 to 800",
+        "Keeps the blur radius modest and the duration short, since blur is costlier to render"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Create a 30-second explainer with a voiceover and background music, using my existing chart images. It should cut between the charts and end with a call to action.",
+      "expected_output": "A reply that does not produce text reveal code and routes the explainer to a video script or editing skill.",
+      "files": [],
+      "expectations": [
+        "Does not output split-text, mask-reveal or character-stagger code, since the request is a multi-scene explainer and not a headline",
+        "Does not run the freeze harness or the reveal checklist from this skill",
+        "Routes the explainer to a video scripting or editing skill such as scriptwriting:video-script rather than to this skill"
+      ]
+    }
+  ]
+}

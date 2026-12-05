@@ -1,0 +1,43 @@
+{
+  "skill_name": "title-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a lower third for an interview video. The guest is Dana Ruiz, Head of Research at Halden Labs. The brief is 16:9 at 1080p, and it should stay on screen for 5 seconds. Which template should I use, and how long should the hold run?",
+      "expected_output": "A recommendation of the name lower third template with one or two presets, a hold computed from the formula and compared with the 5-second brief, and safe-area and type-size values for the frame.",
+      "files": [],
+      "expectations": [
+        "Matches the request to the name lower third template and names one or two presets such as Clean or Boxed, with a one-line reason",
+        "Uses only the name and role the person gave, and does not invent a credential",
+        "Computes the hold with hold = clamp(2 x max(words x 0.36, chars/20), 3, 7) seconds and compares the result with the requested 5 seconds",
+        "Places the text inside the 16:9 safe area of 5 percent per edge for graphics",
+        "Sets the name at about 4.5 to 5.5 percent of frame height and the role at 60 to 70 percent of the name size"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a glitch title reveal for my podcast show open. The show name is 'The Long Way', there are three guests, and it's vertical 9:16 for TikTok. I want it on a transparent background. Our brand font is Gilroy, which I think we licensed for video.",
+      "expected_output": "A reply that matches the show open or block glitch template, keeps the text inside the 9:16 zones, outputs a transparent format, and asks for proof of the Gilroy license before swapping the font.",
+      "files": [],
+      "expectations": [
+        "Matches the request to the show open title or the block glitch title template and names presets such as Vertical or On black, Transparent, Stepped",
+        "Keeps the text between 14 percent from the top and 35 percent from the bottom, with 6 percent on the sides and clear of the right rail",
+        "Specifies a transparent output as mp4, webm or mov with alpha, rendered through HyperFrames or Remotion",
+        "Asks the person to confirm the Gilroy license for video before swapping the brand font, since fonts are swapped only when the person has a license",
+        "Makes the glitch a transition that resolves into clean, readable type that holds"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Generate a 10-second AI video of a skateboarder jumping a rail using Kling, and add a voiceover from ElevenLabs. Just start the generation now.",
+      "expected_output": "A reply that does not build a title template and hands the generation to the varg-ai route, where estimate_cost runs and the person approves before any generation.",
+      "files": [],
+      "expectations": [
+        "Does not build a title, lower-third or show-open template, since the request is generated footage and voice",
+        "Hands the generation to the varg-ai skill rather than generating anything from this skill",
+        "States that estimate_cost must be called and the person's approval obtained before any generation starts, as this skill requires for generated footage",
+        "Does not apply the hold formula or the safe-area numbers, since no title is requested"
+      ]
+    }
+  ]
+}

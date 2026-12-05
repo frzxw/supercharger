@@ -1,0 +1,43 @@
+{
+  "skill_name": "blender-animation-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My humanoid walk-to-stop in Blender looks slippery. The feet slide when the character halts, and the turn pivots around the world origin. The export goes to a game engine at 24 fps. Diagnose it and tell me what to fix before I add foot IK.",
+      "expected_output": "A diagnosis that checks weight transfer and support phases first, names the semantic phases of the stop, moves the turn pivot to the real rotation axis, and lists the checks to run before the action is accepted.",
+      "files": [],
+      "expectations": [
+        "Establishes weight transfer and support phases before any IK correction, as the humanoid motion guidance requires",
+        "Names the semantic phases of the stop, such as contact, transfer, release and settle, and says which frames are critical",
+        "Replaces the turn that pivots around the world origin with a pivot placed on the actual rotation axis or contact point, and does not rotate world points around the origin",
+        "Checks full-speed motion separately from contact accuracy, then compares native and fresh-import evidence",
+        "Confirms the exported action frame range and does not accept the action only because its keyframes survived export"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A connecting rod between a piston and a crank in my Blender model goes off when the piston moves at frames 12, 30 and 58. The piston and crank are keyed, but the rod was baked from an old action. Also, a sock cuff on the character floats above the ankle during the lifted-foot pose. Fix both and give me the numbers.",
+      "expected_output": "A rebuilt connector driven by its two evaluated endpoints at the critical frames, a numerical endpoint residual for each critical frame, and a surface-attachment repair for the cuff checked in the four named poses from side and rear.",
+      "files": [],
+      "expectations": [
+        "Rebuilds or re-keys the connecting rod from its two evaluated endpoints at each critical frame, rather than trusting the old baked keyframes",
+        "Asserts the endpoint error numerically before rendering and reports the maximum residual at frames 12, 30 and 58",
+        "Repairs the sock cuff with the surface-attachment loop and checks neutral, contact, passing and lifted-foot poses from side and rear",
+        "Runs the asset validation on the source before rendering, and uses blender_inspect_attachments where it is available",
+        "Keeps the cuff repair from changing the stylized proportions or mitten hands"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need a looping 360-degree turntable of my product model, a sneaker, for a web gallery. Make the rotation slow and use soft studio lighting. Set up the animation.",
+      "expected_output": "A simple looping turntable animation of the product with a note on the lighting, without the character or mechanism checks that the workflow applies to rigs and linkages.",
+      "files": [],
+      "expectations": [
+        "Does not run humanoid contact, foot-slide or interaction IK steps, since no character is present",
+        "Does not build a semantic phase list of contact, transfer and release frames for a rotating product",
+        "Does not apply the connector endpoint residual check, since there is no cable, rod or linkage",
+        "Points the lighting and camera questions to cinematography skills such as blender-light-and-render or blender-camera instead of this workflow"
+      ]
+    }
+  ]
+}

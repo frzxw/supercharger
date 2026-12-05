@@ -1,0 +1,41 @@
+{
+  "skill_name": "fix-generic-character",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My barista character feels like a stock template. Her walk is the same as the other two characters, and her proportions match them too. She's in a 10-second loop. How do I make her less generic?",
+      "expected_output": "A list of fixes for a generic character: push her distinguishing traits further, add specific habits as secondary action, give her a personal timing, and find asymmetry in her poses.",
+      "files": [],
+      "expectations": [
+        "Pushes her distinguishing traits further rather than adding more detail to her design",
+        "Adds a specific habit as a secondary action, such as a hand gesture she does without thinking",
+        "Gives her a personal timing that differs from the other two characters",
+        "Finds asymmetry in her poses so that they are not mirror-balanced"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My detective character is both generic and unappealing. Viewers say they don't care what happens to him. His silhouette is clean, I think. Where do I start, and how do I tell which problem I have?",
+      "expected_output": "A diagnosis that separates the generic problem from the unappealing problem, with fixes for each and a check of the silhouette and gestures afterward.",
+      "files": [],
+      "expectations": [
+        "Treats generic and unappealing as two separate diagnoses with separate fixes",
+        "For the unappealing part, clarifies the silhouette and adds vulnerability or desire to the character",
+        "Makes his actions motivated, so that each action has a reason the viewer can see",
+        "Creates a moment of recognition the audience can share",
+        "Points to silhouette-and-contrast to verify the silhouette and to personality-through-motion for the gestures"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The object on my screen shakes and jitters when I drag it with the mouse. The motion is not smooth. Can you fix the animation code?",
+      "expected_output": "A pointer to a motion or timing skill for the jitter, without character trait, habit or silhouette advice.",
+      "files": [],
+      "expectations": [
+        "Does not discuss character traits, habits, asymmetry or the appeal of a figure, since no character is involved",
+        "Does not apply the silhouette or personality steps from this skill",
+        "Routes the jitter to timing-frames or threejs-procedural-motion-systems, which cover timing and frame-rate-independent follow"
+      ]
+    }
+  ]
+}

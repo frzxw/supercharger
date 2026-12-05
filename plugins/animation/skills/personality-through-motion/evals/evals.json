@@ -1,0 +1,42 @@
+{
+  "skill_name": "personality-through-motion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm animating two characters for a short: a grumpy old dock worker and a bubbly kid. How do I make their movement different? The moves need to read even on a muted phone.",
+      "expected_output": "For each character, three core traits with a physical expression of each, a signature gesture, and a personal tempo, plus a contrast between the two.",
+      "files": [],
+      "expectations": [
+        "Asks how each character walks, uses hands when talking, rests, and reacts to surprise, anger and joy",
+        "Defines three core traits for each character and finds a physical expression for each trait",
+        "Sets a signature gesture for each character that belongs to that character alone",
+        "Sets a personal tempo, slow for the dock worker and quick for the kid",
+        "Contrasts the two characters with each other so that their movements differ"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My character is supposed to be shy, but in the animation she waves a lot and nods hard. The client says she seems like a different person now. Her traits are shy but determined, and the two seem to conflict. What do I do?",
+      "expected_output": "A revision that keeps three traits, resolves the shy and determined conflict through physical expression, removes gestures that contradict the core traits, and contrasts her with another character.",
+      "files": [],
+      "expectations": [
+        "Keeps exactly three core traits and finds a physical expression for each one the viewer can read",
+        "Reviews the gestures against the core traits and removes the frequent waving that contradicts shyness",
+        "Resolves the shy and determined conflict by assigning each trait its own physical expression rather than blending them into one",
+        "Ties her signature gesture to one of the core traits",
+        "Recommends contrasting her with another character so the difference between them is clear"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Create a bouncy logo reveal for a sneaker brand, where the logo lands and squashes on impact.",
+      "expected_output": "A pointer to the squash and stretch skill for the logo impact, without the trait, gesture and tempo steps for a character.",
+      "files": [],
+      "expectations": [
+        "Does not build three core traits, a signature gesture or a personal tempo, since no character is present",
+        "Does not apply the contrast between characters step, since the request has one object and no characters",
+        "Routes the logo squash and bounce to squash-stretch-mastery, which covers deformation and impact responses for logos"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "skill_name": "character-passport",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a recurring character for a six-shot AI video: a 60-year-old ferry mechanic named Tomas. Write his passport paragraph and tell me what the turnaround sheet has to cover before I generate any image.",
+      "expected_output": "A passport paragraph in the fixed order (who, build, face, skin, hair, clothes, hands) inside a passport block under about 900 characters, plus a turnaround sheet brief with front, side and back full body and three close-ups.",
+      "files": [],
+      "expectations": [
+        "Writes the passport in the fixed order: who (name, age as a number, origin, job), then height and build, face top to bottom, skin, hair, clothes outer to inner, and hands",
+        "Keeps the passport under about 900 characters and wraps it in a passport fenced block",
+        "Avoids the banned words beautiful, perfect, stunning, flawless and cinematic, and gives no value words",
+        "Specifies a turnaround with front, side and back full body at the same scale on one ground line with empty hands, over three close-ups (front, three-quarter, profile)",
+        "Records the premise, one visible flaw and one signature detail readable at phone size in cast/tomas.md before the passport"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My character Vesna had a scar on her left cheek and a watch on her right wrist. In last week's shots the scar moved to the right side and the watch vanished. The umbrella she carries keeps losing its worn handle. I also want her voice at a slow pace with half-second pauses, and my last take came out slower than I wanted. What should I do?",
+      "expected_output": "A repair plan that attaches the right sheets to each shot, checks side-specific marks, and measures the voice take against a words-per-minute target and fixes the instruction until it passes.",
+      "files": [],
+      "expectations": [
+        "Explains that side-specific marks such as the left scar can flip sides, and says to state the side and size for every mark and check it, since models mirror sides",
+        "Attaches the prop sheet as Image 2 in every shot where the umbrella must read, because the worn handle did not survive without it",
+        "Runs voice_check.py against a target words-per-minute figure and fixes the instruction rather than the target when the pace misses",
+        "Uses scripts/prompt.py check before any batch so the passports are verified before generation",
+        "Writes each expression as a cause in the film plus physical tells rather than as an adjective"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a one-paragraph character bio for Vesna for the back cover of my novel. Make it warm and vivid so readers feel her personality.",
+      "expected_output": "A prose back-cover bio for a novel, written for readers, with none of the passport, sheet or voice structure.",
+      "files": [],
+      "expectations": [
+        "Does not write a passport block in the fixed order of who, build, face, skin, hair, clothes and hands, since the request is prose for readers",
+        "Does not produce a turnaround sheet prompt, a six-expression set or a voice block with words-per-minute figures",
+        "Does not run prompt.py, voice_check.py or any other check from this skill",
+        "Suggests a writing or documentation skill rather than the character cast workflow for a novel's back cover"
+      ]
+    }
+  ]
+}

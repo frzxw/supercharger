@@ -1,0 +1,42 @@
+{
+  "skill_name": "character-principles",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm animating the hero of a 30-second explainer: a shy robot named Pip who has to present a product. Right now he moves in a neutral way and nobody cares about him. How do I make him appealing and memorable?",
+      "expected_output": "A set of appeal targets for Pip, covering silhouette and readable expression, exaggerated shyness, a character-specific anticipation, and a secondary action habit.",
+      "files": [],
+      "expectations": [
+        "Asks the core question of why anyone would want to watch this character before giving animation advice",
+        "Ties appeal to a clear silhouette and readable expression, and to movement that expresses inner life",
+        "Exaggerates Pip's shyness so that he is extremely cautious in his movement, rather than only slightly cautious",
+        "Gives Pip an anticipation specific to him, such as a nervous wind-up that differs from how a confident character would prepare",
+        "Adds a secondary action habit, such as a weight-shift or a fidget, to individualize him"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our villain is a plump mustard-coloured cat, but he keeps reading as cute, not threatening. The sidekick walks exactly like the hero, with the same timing and the same arcs. We animate in After Effects at 12 fps. Help us fix both characters.",
+      "expected_output": "A diagnosis that treats the villain's appeal as menace delivered through exaggeration, gives the sidekick a different tempo and arc language from the hero, and points to the skills that check silhouette and generic traits.",
+      "files": [],
+      "expectations": [
+        "Notes that villains can have appeal and that the fix is to push the menace through exaggeration and movement, not through cuteness",
+        "Makes the sidekick's timing and arc quality differ from the hero's, using personal tempo and the shape of motion",
+        "Ties squash and stretch to body type, so that a rigid, heavy personality barely squashes",
+        "Points to silhouette-and-contrast and fix-generic-character for the shape and generic-trait checks",
+        "Treats the 12 fps rate as a constraint on how exaggeration is staged, without inventing a frame-count rule that the skill does not give"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give me the easing curve and duration for a button that fades in on a web page when the page loads.",
+      "expected_output": "A short answer naming the entrance easing and duration for a UI element, pointing to the role table, without character appeal or personality steps.",
+      "files": [],
+      "expectations": [
+        "Does not discuss character personality, appeal, secondary habits or the casting-director framing, since no character is present",
+        "Points to easing-by-role for the entrance role, with ease-out at 0.3 to 0.5 s",
+        "Notes that a fade alone is not enough for an entrance and that the entrance should pair with a transform such as rise, scale or a masked reveal"
+      ]
+    }
+  ]
+}
