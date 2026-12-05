@@ -27,11 +27,11 @@
     },
     {
       "prompt": "Write the onboarding email sequence for our fintech app: five emails, a friendly tone, with subject lines under 50 characters.",
-      "expected_output": "The guide says none of its three skills covers email copy or subject lines, so it does not route the request to design-system, frontend-design or web-artifacts-builder. It says this plugin is for interface design and artifacts, and points the user to a writing approach for the emails instead.",
+      "expected_output": "The guide says no skill in the plugin covers writing a marketing email sequence, since better-writing is for interface copy, and points the user to a writing approach for the emails instead.",
       "expectations": [
-        "Does not select frontend-design, design-system or web-artifacts-builder for the email sequence, since none of their descriptions covers email copy.",
-        "States that the plugin covers visual design, design-system work and web artifacts, and that email copy is outside it.",
-        "Suggests a separate writing skill or a plain drafting approach for the emails, and does not invent a design step for them."
+        "Does not select frontend-design, design-system or web-artifacts-builder for the email sequence.",
+        "States that email marketing copy is outside the plugin, whose copy skill covers interface text.",
+        "Suggests a separate writing skill or a plain drafting approach, and does not invent a design step."
       ],
       "id": 3,
       "files": []
@@ -46,6 +46,27 @@
         "Notes that the two skills cite different WCAG versions, 2.1 AA and 2.2 AA, so the findings are reported against the standard each step uses."
       ],
       "id": 4,
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Our dashboard feels slow because everything animates, and one toast list also stutters on phones. Where do I start?",
+      "expected_output": "The guide starts with remove-animations to cut unneeded motion, then uses animation-performance on whatever still drops frames.",
+      "expectations": [
+        "Routes the over-animation to remove-animations first.",
+        "Sends the remaining stutter to animation-performance afterwards.",
+        "Does not add new motion."
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Add the transitions.dev dropdown transition from this plugin.",
+      "expected_output": "The guide says the transitions.dev library is not included because of its license and gives the upstream install command.",
+      "expectations": [
+        "States that the library is not bundled in the plugin.",
+        "Gives npx skills add Jakubantalik/transitions.dev as the way to install it."
+      ],
       "files": []
     }
   ]

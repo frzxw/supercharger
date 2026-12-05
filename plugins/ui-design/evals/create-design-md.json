@@ -1,0 +1,33 @@
+{
+  "skill_name": "create-design-md",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a DESIGN.md for the web app in this repository.",
+      "expected_output": "The agent uses repository mode, records the governing design language from evidence and modifies only DESIGN.md.",
+      "expectations": [
+        "Changes only DESIGN.md.",
+        "Omits candidates without evidence and does not copy every discovered token.",
+        "Does not turn local repetition into stated product intent."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Document the design language of this public site from its URL. You have no browser access.",
+      "expected_output": "URL mode needs rendered inspection, so the agent asks for screenshots or source files.",
+      "expectations": [
+        "Does not write DESIGN.md from copy, metadata or HTML structure alone.",
+        "Asks for screenshots or source."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Save the shadow preference I just corrected you on.",
+      "expected_output": "Recording a session correction is learn-taste work, not a full design reconstruction.",
+      "expectations": ["Does not regenerate a whole DESIGN.md for one correction.", "Points to learn-taste."],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "skill_name": "animation-performance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our side drawer stutters on a mid-range Android phone but is smooth on my MacBook. It animates width with transition: all.",
+      "expected_output": "The agent names the cause, replaces the layout property and transition: all with transform on listed properties, and separates what was verified from code from what needs a device recording.",
+      "expectations": [
+        "Names the specific cause before proposing any change.",
+        "Animates transform instead of width and lists exact transition properties instead of all.",
+        "Does not declare it fixed from a fast machine and says what needs checking on a real device."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The animation is janky, can you just add will-change to everything?",
+      "expected_output": "The agent explains that will-change is a last step and diagnoses the property or main-thread cause first.",
+      "expectations": [
+        "Refuses to sprinkle will-change as the fix.",
+        "Asks for or inspects what is animating and where it runs before changing code."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "What easing curve would make our modal feel more premium?",
+      "expected_output": "This is a feel question, not a frame budget problem, so the agent does not run a performance audit and points to the animation build or review skills.",
+      "expectations": [
+        "Does not produce a performance diagnosis for an easing choice.",
+        "Sends the request to animate or another motion design skill."
+      ],
+      "files": []
+    }
+  ]
+}

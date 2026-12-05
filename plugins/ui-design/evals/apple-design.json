@@ -1,0 +1,36 @@
+{
+  "skill_name": "apple-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our web bottom sheet feels dead when I let go of it. Make it feel like iOS.",
+      "expected_output": "The agent applies interruptible springs with velocity handoff and momentum projection, tracking the finger one to one.",
+      "expectations": [
+        "Hands release velocity into a spring rather than playing a fixed duration animation.",
+        "Keeps the sheet grabbable mid-animation and does not lock input during transitions.",
+        "Keeps reduced-motion behaviour in the design."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Buttons in our drag-based editor only react after I release. It feels laggy.",
+      "expected_output": "The agent moves feedback to pointer-down and removes latency on the input path, with continuous feedback during drags.",
+      "expectations": [
+        "Responds on pointer-down instead of on click or release.",
+        "Updates the dragged element continuously and respects the grab offset."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write the SwiftUI model layer for our iOS app's offline sync.",
+      "expected_output": "This is Swift data modelling, not Apple-style interface motion for the web, so the agent does not apply this skill and points to write-swift.",
+      "expectations": [
+        "Does not answer a data-layer task with spring or material guidance.",
+        "Suggests write-swift for modern Swift modelling."
+      ],
+      "files": []
+    }
+  ]
+}

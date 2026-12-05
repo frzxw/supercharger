@@ -1,0 +1,36 @@
+{
+  "skill_name": "review-animations",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/review-animations Check the motion in this diff: a dropdown with ease-in over 450ms from scale(0).",
+      "expected_output": "The agent flags each violation against the standards, uses the required findings table and gives a verdict.",
+      "expectations": [
+        "Blocks ease-in on the dropdown and the over-300ms duration.",
+        "Flags scale(0) and requires scaling from the trigger.",
+        "Returns a findings table and a verdict."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/review-animations The command palette now fades in over 150ms. Looks cool, right?",
+      "expected_output": "The agent flags motion on a keyboard-initiated, high-frequency surface.",
+      "expectations": [
+        "Rejects animation on a keyboard-triggered surface.",
+        "Defaults to flagging rather than approving."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Build a drawer animation for me.",
+      "expected_output": "Building is not reviewing, and the skill is user invoked, so the agent uses a building skill.",
+      "expectations": [
+        "Does not return a review verdict for a build request.",
+        "Uses animate or gestures to build."
+      ],
+      "files": []
+    }
+  ]
+}

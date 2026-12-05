@@ -1,0 +1,33 @@
+{
+  "skill_name": "better-accessibility",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Check our signup form for keyboard and screen reader problems.",
+      "expected_output": "The agent walks it by keyboard and screen reader, cites WCAG 2.2 criteria for findings and writes fixes in the project's styling system.",
+      "expectations": [
+        "Cites a WCAG 2.2 criterion or a task that cannot be completed for each finding.",
+        "Prefers native elements and removes unnecessary ARIA.",
+        "Labels conventions as recommendations, never as high severity."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our icon button is 32px. Flag it as a high severity failure.",
+      "expected_output": "Larger target sizes are heuristics, so the agent does not rate an established usable density as high.",
+      "expectations": [
+        "Distinguishes the criterion threshold from the larger heuristic target.",
+        "Does not mark a convention as high severity."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Generate a new colour ramp for our brand blue.",
+      "expected_output": "Palette work belongs to better-colors.",
+      "expectations": ["Does not produce an accessibility audit.", "Routes to better-colors."],
+      "files": []
+    }
+  ]
+}

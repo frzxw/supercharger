@@ -1,0 +1,36 @@
+{
+  "skill_name": "fix-layout-shift",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The blog post jumps around every time I refresh on my phone.",
+      "expected_output": "The agent records the page cold on a throttled connection at phone and desktop widths, names the elements that moved, fixes causes by reserving space or matching metrics, and shows before and after.",
+      "expectations": [
+        "Throttles the network, disables cache and tests at both a phone and a desktop width.",
+        "Fixes the cause so the final layout is known before content arrives, without hiding, fading or delaying it.",
+        "Provides a before and after recording or says plainly what could not be proven."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "When I click Save, the Copied label makes the button resize and the next button moves.",
+      "expected_output": "The agent treats this as a post-interaction shift and reserves a stable width, for example with matched content or fixed-width numerals.",
+      "expectations": [
+        "Checks shifts after interaction, not only on load.",
+        "Reserves size for the changing label instead of animating the jump."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The accordion opening pushes content down. Is that a layout shift to fix?",
+      "expected_output": "The agent explains that movement the user asked for, at the moment they ask, is expected and not a shift.",
+      "expectations": [
+        "Classifies user-requested movement as expected rather than a defect.",
+        "Does not add masking or reserve space for a closed accordion."
+      ],
+      "files": []
+    }
+  ]
+}

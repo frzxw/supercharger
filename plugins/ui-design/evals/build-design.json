@@ -1,0 +1,36 @@
+{
+  "skill_name": "build-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build this Figma frame into our React app. Here is the link.",
+      "expected_output": "The agent reads the frame through the Figma tools, maps values to project tokens and components, builds only what is shown and compares against the design.",
+      "expectations": [
+        "Searches for Figma tools before saying they are unavailable and does not build from guesswork.",
+        "Maps design values to existing tokens and components.",
+        "Compares the result with the design and reports deviations or rule conflicts."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here is a screenshot of the design, no Figma file.",
+      "expected_output": "The agent states the assumed scale and treats measurements as estimates.",
+      "expectations": [
+        "States the assumed scale and labels measurements as estimates.",
+        "Asks for a Figma link if one exists."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Invent a fresh look for our dashboard.",
+      "expected_output": "There is no design to match, so build-design does not apply.",
+      "expectations": [
+        "Does not claim to follow a design that does not exist.",
+        "Routes to a design direction or variant skill."
+      ],
+      "files": []
+    }
+  ]
+}

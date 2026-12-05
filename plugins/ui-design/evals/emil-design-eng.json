@@ -1,0 +1,36 @@
+{
+  "skill_name": "emil-design-eng",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this popover CSS: transition: all 300ms ease-in; transform: scale(0) on enter.",
+      "expected_output": "The agent returns one markdown table with Before, After and Why columns covering each issue.",
+      "expectations": [
+        "Uses a single markdown table with Before, After and Why columns.",
+        "Replaces transition all with listed properties and ease-in with an ease-out curve.",
+        "Starts the scale near full size with opacity and sets the transform origin at the trigger."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our toolbar tooltips feel sluggish. Can you polish them?",
+      "expected_output": "The agent applies the animation decision framework to the tooltips and shortens or removes motion according to how often they are seen.",
+      "expectations": [
+        "Asks whether the tooltip should animate at all given frequency before choosing values.",
+        "Presents changes in the required table format."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our Postgres query for the dashboard takes four seconds. Make it faster.",
+      "expected_output": "This is database performance, so the agent does not apply UI polish rules.",
+      "expectations": [
+        "Does not respond with animation or visual polish advice.",
+        "Treats the task as outside this skill."
+      ],
+      "files": []
+    }
+  ]
+}

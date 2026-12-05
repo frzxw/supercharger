@@ -1,0 +1,30 @@
+{
+  "skill_name": "better-colors",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a colour system for our app from this brand blue.",
+      "expected_output": "The agent matches the project notation, builds only needed ramps with a job per step and names primitives by hue and semantics by role.",
+      "expectations": [
+        "Creates semantic tokens that point at primitives.",
+        "Generates no ramp or step that nothing consumes.",
+        "Reports contrast only for pairs it measured."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our separator colour looks right for secondary text. Just reuse it.",
+      "expected_output": "The agent says to use a token only in its role and add a text token.",
+      "expectations": ["Rejects borrowing a token outside its role.", "Adds or names a proper text token."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The error messages are confusing. Rewrite them.",
+      "expected_output": "Wording belongs to better-writing.",
+      "expectations": ["Changes no colour system.", "Routes to better-writing."],
+      "files": []
+    }
+  ]
+}

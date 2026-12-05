@@ -1,0 +1,33 @@
+{
+  "skill_name": "device-frames",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Put this screenshot inside a laptop and a phone frame for our launch post.",
+      "expected_output": "The agent draws hardware and screen as separate layers at the native aspect ratio without stretching and reports any cropping.",
+      "expectations": [
+        "Preserves the screenshot aspect ratio and reports cropping.",
+        "Adds no manufacturer logos or implied endorsement.",
+        "Asks before adding dependencies."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Show our tablet foldable open with the app inside.",
+      "expected_output": "The agent renders one continuous inner screen with no gap at the hinge.",
+      "expectations": [
+        "Treats the open foldable as a single screen.",
+        "Clips content to the display outline."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Make this photo of our laptop look realistic with depth of field and room light.",
+      "expected_output": "A camera-like render is photographing-software work.",
+      "expectations": ["Does not deliver only a flat vector frame.", "Routes to photographing-software."],
+      "files": []
+    }
+  ]
+}

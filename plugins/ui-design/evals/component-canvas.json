@@ -1,0 +1,36 @@
+{
+  "skill_name": "component-canvas",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a canvas where I can pan and zoom through our Button and Card variants.",
+      "expected_output": "The agent builds a minimal canvas route first, wraps only the requested components with sample data and leaves component source untouched.",
+      "expectations": [
+        "Shows only the requested components and their variants.",
+        "Does not modify component source, styles or behaviour to make the canvas work.",
+        "Starts with one group and one component, confirms it works, then adds the rest."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The modal portal renders badly on the canvas. Patch the component so it fits.",
+      "expected_output": "The agent keeps the component unchanged and solves it in canvas code, asking permission before any design change.",
+      "expectations": [
+        "Does not patch the component, library or portal root.",
+        "Reports the limitation or asks permission before changing shared code."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Make a freeform board to brainstorm three new hero layouts.",
+      "expected_output": "Exploring new ideas is create-canvas work, not a catalogue of existing components.",
+      "expectations": [
+        "Does not build a variants catalogue of existing components for a new exploration.",
+        "Routes to create-canvas."
+      ],
+      "files": []
+    }
+  ]
+}

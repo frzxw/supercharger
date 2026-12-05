@@ -1,0 +1,33 @@
+{
+  "skill_name": "upskill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/upskill on this project, please.",
+      "expected_output": "The agent reads all history and the project record, counts patterns with cost, tries to reject each and lets the user pick before building.",
+      "expectations": [
+        "Backs every proposal with a count and dated evidence.",
+        "Chooses the lightest mechanism that holds and builds only what is picked.",
+        "Keeps private history private."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/upskill most of my old sessions were deleted.",
+      "expected_output": "The agent rests on the project record and says which counts come from it.",
+      "expectations": [
+        "Uses commits, pull requests and CI runs.",
+        "States which counts come from the record."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Improve the product while I sleep.",
+      "expected_output": "Improving the product is afk, not upskill.",
+      "expectations": ["Does not mine session history for tooling.", "Points to afk."],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "skill_name": "break-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Stress test the member row in our team settings with the worst data you can think of.",
+      "expected_output": "The agent builds one plausible or schema-backed worst-case dataset, feeds it through the data boundary behind a dev-only toggle, and reports what broke with fixes.",
+      "expectations": [
+        "Uses realistic or schema-limit values, including short names, empty and count-of-one cases, not random strings.",
+        "Changes the data at the fixture, mock or prop boundary and never edits markup to force a break.",
+        "Gates the toggle to development and reports before fixing."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "There's no max length on display names anywhere in our code. Try to break the profile header.",
+      "expected_output": "The agent records that no limit was found as a finding and tests a long but believable name.",
+      "expectations": [
+        "Reports the missing limit as a finding.",
+        "Tests with a believable long value rather than thousands of characters."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Critique the visual hierarchy of our pricing page.",
+      "expected_output": "This is design critique, not worst-case data testing, so the agent does not build a worst-case toggle.",
+      "expectations": [
+        "Does not generate adversarial data for a hierarchy critique.",
+        "Points to a design review skill such as emil-design-eng or better-interface."
+      ],
+      "files": []
+    }
+  ]
+}

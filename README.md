@@ -4,7 +4,7 @@
 [![Validate](https://github.com/frzxw/supercharger/actions/workflows/validate.yml/badge.svg)](https://github.com/frzxw/supercharger/actions/workflows/validate.yml)
 
 Agent skills for designers, engineers and video makers, packaged as Claude Code plugins, one per field.
-172 skills in 13 plugins. Every skill has evals and a recorded source and license.
+224 skills in 13 plugins. Every skill has evals and a recorded source and license.
 
 Skills follow the [Agent Skills](https://agentskills.io/specification) format, so any compatible agent
 can use them. Install a whole field as a plugin, or a single skill.
@@ -42,7 +42,7 @@ skills into a workflow.
 | [animation](plugins/animation)                       |     15 | The 12 principles, timing, easing, characters, kinetic type, titles                     |
 | [infographics](plugins/infographics)                 |      8 | Chart choice, honest scales, headlines, sources, maps and data motion                   |
 | [engineering-workflow](plugins/engineering-workflow) |     29 | TDD, debugging, review, testing, OWASP security, API design, CI/CD, docs, MCP servers   |
-| [ui-design](plugins/ui-design)                       |      6 | Distinctive frontend design, design-system audits, web artifacts, accessibility         |
+| [ui-design](plugins/ui-design)                       |     58 | UI design, interface motion, accessibility, UI review and product imagery               |
 | [data-analysis](plugins/data-analysis)               |      4 | SQL across dialects, data validation, Postgres performance and schema                   |
 | [research-and-writing](plugins/research-and-writing) |      3 | Remove AI-writing patterns, terse answers                                               |
 | [skill-authoring](plugins/skill-authoring)           |      1 | Create, improve and evaluate skills                                                     |

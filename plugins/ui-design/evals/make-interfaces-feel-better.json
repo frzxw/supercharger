@@ -1,0 +1,33 @@
+{
+  "skill_name": "make-interfaces-feel-better",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our cards and buttons feel slightly off. Give them a polish pass.",
+      "expected_output": "The agent works in the existing styling system and applies details such as concentric radius, optical alignment and interruptible transitions.",
+      "expectations": [
+        "Expresses fixes in the project's styling system and adds no second one.",
+        "Checks hover, focus, active, loading and empty states.",
+        "Uses transitions for interactive state changes."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this dropdown animation that uses keyframes and restarts when clicked quickly.",
+      "expected_output": "The agent recommends transitions so the motion can be interrupted and suggests slowing playback to inspect.",
+      "expectations": [
+        "Replaces keyframes with interruptible transitions for interactive state.",
+        "Names the interruption problem."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Design the database schema for user preferences.",
+      "expected_output": "Schema design is not interface polish.",
+      "expectations": ["Gives no visual polish advice.", "Treats the task as outside this skill."],
+      "files": []
+    }
+  ]
+}

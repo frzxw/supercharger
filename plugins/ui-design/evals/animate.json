@@ -1,0 +1,37 @@
+{
+  "skill_name": "animate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add an entrance animation to our settings modal in this React app. We already have --ease-out and a duration scale in tokens.css.",
+      "expected_output": "The agent gates on frequency and purpose, treats the modal as occasional, and writes the animation with the existing tokens, including reduced motion and the cheapest tool.",
+      "expectations": [
+        "Decides whether it should animate and names the purpose before choosing a curve.",
+        "Reuses the existing --ease-out and duration tokens instead of inventing new values.",
+        "Ships reduced-motion handling with the animation and adds no motion library for a simple fade or scale.",
+        "States one decision with a one-line reason instead of offering a menu of options."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Animate the opening of our command palette. People hit Cmd+K all day.",
+      "expected_output": "The agent says the request fails the frequency gate and writes no animation, offering an instant state change instead.",
+      "expectations": [
+        "Rejects the animation because the action is keyboard initiated and used many times a day.",
+        "Writes no animation code and offers a non-motion alternative."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Review the motion in this pull request and tell me what should be blocked.",
+      "expected_output": "This is a critique of existing motion, so the agent hands it to review-animations instead of building a new animation.",
+      "expectations": [
+        "Does not start building a new animation.",
+        "Points to review-animations as the skill for critiquing existing motion."
+      ],
+      "files": []
+    }
+  ]
+}
