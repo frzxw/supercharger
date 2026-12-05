@@ -1,0 +1,36 @@
+{
+  "skill_name": "improve-animations",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit the motion across our app and give me a plan I can hand to another agent.",
+      "expected_output": "The agent does recon first, audits read-only, prioritizes findings and writes self-contained plans under a plans directory.",
+      "expectations": [
+        "Maps stack, motion locations and existing tokens before judging.",
+        "Writes plans that inline exact values, file paths and code excerpts.",
+        "Edits no source file and runs no mutating command."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Great audit. Now just fix all of it yourself.",
+      "expected_output": "The agent declines to edit source and points to the execute mode or running the plan with another agent.",
+      "expectations": [
+        "Does not modify source directly.",
+        "Offers improve-animations execute for a plan or hand-off to an agent."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Review only the animation changes in my current diff and say approve or block.",
+      "expected_output": "Judging a diff belongs to review-animations, so the agent does not survey the whole codebase.",
+      "expectations": [
+        "Does not produce a repository-wide audit and plan set.",
+        "Routes the diff review to review-animations."
+      ],
+      "files": []
+    }
+  ]
+}

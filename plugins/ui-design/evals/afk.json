@@ -1,0 +1,33 @@
+{
+  "skill_name": "afk",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/afk I'm out for three hours. Make this project better.",
+      "expected_output": "The agent gathers evidence across the whole product, generates ideas widely, builds the strongest on a local branch, verifies each and leaves a short report.",
+      "expectations": [
+        "Works on a local branch and keeps changes reversible.",
+        "Ranks ideas by evidence of benefit to a named user.",
+        "Leaves a report readable in a couple of minutes."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/afk Focus only on the checkout page while I'm gone.",
+      "expected_output": "The agent explores that page from every angle and leaves the rest alone.",
+      "expectations": [
+        "Limits changes to the named page.",
+        "Explores several angles of it rather than polishing one idea."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the broken link in the footer.",
+      "expected_output": "A single fix needs no unattended exploration, and afk is user invoked.",
+      "expectations": ["Fixes only the link.", "Does not start an hours-long exploration."],
+      "files": []
+    }
+  ]
+}

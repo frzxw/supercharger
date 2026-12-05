@@ -168,15 +168,15 @@
     {
       "name": "ui-design",
       "source": "./plugins/ui-design",
-      "description": "UI design skills: distinctive frontend design, design-system audits, web artifact building and accessibility engineering and review.",
-      "version": "0.1.0",
+      "description": "UI design and interface motion: visual direction, design systems, accessibility, animation, layout, typography, colour, UI review and web artifacts.",
+      "version": "0.2.0",
       "author": {
         "name": "frzxw",
         "url": "https://github.com/frzxw"
       },
       "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/ui-design",
       "category": "design",
-      "keywords": ["frontend", "design-system", "artifacts", "accessibility"],
+      "keywords": ["frontend", "design-system", "animation", "accessibility"],
       "license": "SEE LICENSE IN THIRD_PARTY.md"
     },
     {

@@ -1,0 +1,33 @@
+{
+  "skill_name": "filming-software",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a 20 second launch film of our web app.",
+      "expected_output": "The agent writes one line per shot, opens close on a hook, captures real pages, renders offline to MP4 and measures the file.",
+      "expectations": [
+        "Writes a shot list with a close opening shot before rendering.",
+        "Joins shots with hard cuts and renders frame by frame.",
+        "Checks tools such as ffmpeg first and asks before adding dependencies."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Include our docs and changelog pages so the video feels complete.",
+      "expected_output": "The agent keeps to pages that show something the home page does not and leaves text walls out unless they are the point.",
+      "expectations": [
+        "Advises against filming text-heavy docs and changelog pages.",
+        "Keeps the film on the product."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I need one hero still of the app on a desk.",
+      "expected_output": "A still is photographing-software, not a film.",
+      "expectations": ["Does not plan a multi-shot film.", "Routes to photographing-software."],
+      "files": []
+    }
+  ]
+}

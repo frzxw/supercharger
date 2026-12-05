@@ -1,0 +1,32 @@
+{
+  "skill_name": "fixing-motion-performance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/fixing-motion-performance src/Hero.tsx which drives parallax from a scroll event and animates top.",
+      "expected_output": "The agent quotes the violations and replaces the scroll-event driven layout animation with compositor-friendly motion in the existing stack.",
+      "expectations": [
+        "Flags animation driven from scroll events and layout property animation.",
+        "Proposes transform or opacity fixes without migrating libraries."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We read offsetHeight inside every animation frame after writing styles.",
+      "expected_output": "The agent identifies layout thrashing and batches reads before writes.",
+      "expectations": [
+        "Names interleaved layout reads and writes.",
+        "Measures once then animates with transform."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Is our colour contrast good enough on the buttons?",
+      "expected_output": "Contrast is an accessibility question.",
+      "expectations": ["Does not give a motion performance report.", "Routes to an accessibility skill."],
+      "files": []
+    }
+  ]
+}

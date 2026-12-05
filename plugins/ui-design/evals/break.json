@@ -1,0 +1,30 @@
+{
+  "skill_name": "break",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/break the CommentCard component.",
+      "expected_output": "The agent scopes one component, infers only applicable scenarios, builds a harness page with the untouched component, looks once, reports and stops.",
+      "expectations": [
+        "Lists kept scenarios and dropped axes before building.",
+        "Imports the real component unmodified into a scratch page.",
+        "Reports visible breaks and leaves the page until asked to delete it."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/break the settings page.",
+      "expected_output": "A page is not one component, so the agent lists candidates and asks which.",
+      "expectations": ["Asks which single component to test.", "Does not stress the whole page."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Explore three alternative designs for CommentCard.",
+      "expected_output": "Alternatives are variant work.",
+      "expectations": ["Builds no stress harness.", "Points to variant."],
+      "files": []
+    }
+  ]
+}

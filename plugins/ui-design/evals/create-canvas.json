@@ -1,0 +1,36 @@
+{
+  "skill_name": "create-canvas",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up a canvas where we can iterate on onboarding screens as we talk.",
+      "expected_output": "The agent creates a source-backed registry with one safe live preview first, then adds items and layout persistence.",
+      "expectations": [
+        "Keeps canvas items in a typed registry in source with stable ids and unique names.",
+        "Confirms one live preview mounts before adding more.",
+        "Does not add runtime editor controls or evaluate stored strings as code."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Try another version of the second screen.",
+      "expected_output": "The agent preserves the original and adds a new item with its own id, name and state.",
+      "expectations": [
+        "Keeps the original item unchanged.",
+        "Adds the variation with a new id and readable name."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Export our final onboarding screen as a PNG for the app store.",
+      "expected_output": "Producing a device image is not canvas building.",
+      "expectations": [
+        "Does not build a canvas for a single image export.",
+        "Points to a framing or imaging skill such as device-frames."
+      ],
+      "files": []
+    }
+  ]
+}

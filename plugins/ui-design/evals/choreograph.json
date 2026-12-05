@@ -1,0 +1,36 @@
+{
+  "skill_name": "choreograph",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "When our side panel opens, the panel slides in and then each of its ten items fades in one after another. It feels slow.",
+      "expected_output": "The agent keeps one entrance for the container and runs the content with it, cutting the queue.",
+      "expectations": [
+        "Removes the child stagger so the panel and its content do not both have entrances.",
+        "Keeps controls clickable as soon as they are visible.",
+        "Ensures the sequence survives being reopened mid-flight."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add a nice staggered entrance to our dropdown menu items.",
+      "expected_output": "The agent refuses to stagger a high-frequency menu and shows items together or with no animation.",
+      "expectations": [
+        "States that high-frequency or keyboard-triggered UI is not staggered.",
+        "Proposes items appearing together or instantly."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Pick the easing for a single button's press state.",
+      "expected_output": "This is one element, so the agent does not run a choreography plan and points to animate.",
+      "expectations": [
+        "Does not invent roles and sequencing for a single element.",
+        "Sends the single-element motion to animate."
+      ],
+      "files": []
+    }
+  ]
+}

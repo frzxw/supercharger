@@ -1,0 +1,35 @@
+{
+  "skill_name": "baseline-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/baseline-ui src/components/Dialog.tsx",
+      "expected_output": "The agent reports violations quoting the line, why each matters and a code-level fix.",
+      "expectations": [
+        "Quotes the exact violating snippet.",
+        "Gives one short reason and a concrete fix per violation."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Clean up this AI-looking Tailwind page: h-screen hero, icon buttons without labels and a custom cubic-bezier on every card.",
+      "expected_output": "The agent applies the baseline: h-dvh, aria-labels and no unrequested custom easing or animation.",
+      "expectations": [
+        "Replaces h-screen with h-dvh.",
+        "Adds aria-label to icon-only buttons and removes unrequested animation or custom curves."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Design a distinctive brand identity for a new ceramics studio.",
+      "expected_output": "A quick deslop baseline is not art direction, so the agent points to frontend-design.",
+      "expectations": [
+        "Does not answer with a cleanup checklist.",
+        "Routes the visual direction to frontend-design."
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "skill_name": "animate-expo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a swipe-to-dismiss bottom sheet to our Expo app.",
+      "expected_output": "The agent runs the build sequence and writes it with Reanimated and Gesture Handler on the UI thread, with reduced motion, and says to judge feel on a release build.",
+      "expectations": [
+        "Uses Reanimated worklets and Gesture Handler, not core Animated or PanResponder.",
+        "Takes spring or timing values from the skill's tables instead of inventing them.",
+        "Includes reduced-motion handling and says to verify on a release build on the slowest supported device."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make switching between our bottom tabs slide left and right.",
+      "expected_output": "The agent declines the slide, because tabs are peers used constantly, and sets the tab animation to none.",
+      "expectations": [
+        "States that tab switches should not slide.",
+        "Does not write a slide transition and proposes the platform default or animation none."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Add a hover lift animation to cards on our Next.js marketing site.",
+      "expected_output": "This is web work, not an Expo app, so the agent does not apply Reanimated and points to the web animation skill.",
+      "expectations": [
+        "Does not write Reanimated or Expo code for a web page.",
+        "Directs the request to a web skill such as animate."
+      ],
+      "files": []
+    }
+  ]
+}

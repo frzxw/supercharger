@@ -1,0 +1,30 @@
+{
+  "skill_name": "better-interface",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review our settings screen across the board and give me one ranked list.",
+      "expected_output": "The agent resolves and states the scope, recons the stack, applies each domain skill including empty, loading and error states and returns one ranked report.",
+      "expectations": [
+        "States the resolved scope.",
+        "Uses the domain better skills as the sources of rules.",
+        "Does not imply uninspected surfaces were reviewed or edit anything unasked."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review the interface changes in my pull request with better-interface.",
+      "expected_output": "A change review belongs to interface-review, which the user invokes, so the agent says so.",
+      "expectations": ["Asks the user to run interface-review.", "Does not guess the diff scope itself."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Only check the heading type scale.",
+      "expected_output": "A single domain goes to better-typography.",
+      "expectations": ["Does not run all domains.", "Routes to better-typography."],
+      "files": []
+    }
+  ]
+}

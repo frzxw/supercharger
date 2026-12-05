@@ -1,0 +1,33 @@
+{
+  "skill_name": "remove-animations",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This dashboard feels slow and over-animated. Tone it down.",
+      "expected_output": "The agent walks each animation through the gate, only removes or reduces, checks dependencies before deleting and reports what it kept.",
+      "expectations": [
+        "Only removes or reduces motion and adds or retunes none.",
+        "Checks for visibility or unmount behaviour that depends on an animation before deleting it.",
+        "Includes a list of animations kept and why."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Remove the motion library from package.json since we are cutting animations.",
+      "expected_output": "The agent proposes the uninstall and asks first.",
+      "expectations": [
+        "Asks before removing a dependency.",
+        "Confirms no remaining usage before proposing removal."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our modal appears too abruptly. Add a transition.",
+      "expected_output": "Adding motion is the opposite of this skill, so the agent points to animate.",
+      "expectations": ["Adds no animation under the removal rules.", "Routes to animate."],
+      "files": []
+    }
+  ]
+}

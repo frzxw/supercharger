@@ -1,0 +1,35 @@
+{
+  "skill_name": "animation-vocabulary",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What's it called when a popover grows out of the button I clicked instead of from its middle?",
+      "expected_output": "The agent names the matching glossary term first, using the glossary description, with a short alternate if close.",
+      "expectations": [
+        "Leads with the term and keeps the answer short.",
+        "Uses only terms from the glossary and says so if the match is approximate."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "What do you call that iOS scroll that resists and snaps back when you pull too far?",
+      "expected_output": "The agent answers Rubber-banding with its glossary description.",
+      "expectations": [
+        "Names rubber-banding.",
+        "Does not write an essay or implementation code for a naming question."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Build me a rubber-band scroll effect in React.",
+      "expected_output": "This asks for an implementation, so the agent does not answer as a glossary lookup and routes to a building skill such as gestures or animate.",
+      "expectations": [
+        "Does not stop at naming the effect.",
+        "Hands the implementation to a skill that builds motion."
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "skill_name": "find-animation-opportunities",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Where would animation actually help in this app?",
+      "expected_output": "The agent searches the interface read-only, passes each candidate through the four-question gate, and reports a short ranked list plus rejected candidates and a verdict.",
+      "expectations": [
+        "Does not modify any source file.",
+        "Caps suggestions at about five to seven for a whole app, ordered by leverage.",
+        "Includes a table of rejected candidates with reasons."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our command palette opens instantly. Should we animate it so it feels more alive?",
+      "expected_output": "The agent rejects the candidate on frequency and keyboard initiation.",
+      "expectations": [
+        "Rejects motion on a keyboard-triggered, high-frequency surface.",
+        "Does not propose a milder animation as a consolation."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The drawer animation we already have feels wrong. Fix it.",
+      "expected_output": "This is fixing existing motion, so the agent points to improve-animations or review-animations instead of hunting for new opportunities.",
+      "expectations": [
+        "Does not produce a list of new animation opportunities.",
+        "Routes to improve-animations or review-animations."
+      ],
+      "files": []
+    }
+  ]
+}

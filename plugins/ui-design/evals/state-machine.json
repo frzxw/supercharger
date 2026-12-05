@@ -1,0 +1,30 @@
+{
+  "skill_name": "state-machine",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/state-machine the billing card.",
+      "expected_output": "The agent reads the branches in the code, builds a throwaway page with the real component and mock data at the data boundary and adds a grouped switcher.",
+      "expectations": [
+        "Lists only states the code can reach and notes missing designed states.",
+        "Imports the component unmodified into a scratch route.",
+        "Confirms every state renders and can be removed in one step."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/state-machine add an enterprise state the code doesn't have.",
+      "expected_output": "The agent does not add a branch to render a state and lists it as missing.",
+      "expectations": ["Adds no new component branch.", "Reports the state as missing."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Stress test the billing card with very long names.",
+      "expected_output": "Hostile content stacked on one page is break.",
+      "expectations": ["Builds no state switcher for stress content.", "Points to break."],
+      "files": []
+    }
+  ]
+}

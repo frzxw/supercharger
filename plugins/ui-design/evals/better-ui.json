@@ -1,0 +1,30 @@
+{
+  "skill_name": "better-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our nested cards look off. Polish the radius and shadows.",
+      "expected_output": "The agent makes the outer radius equal inner radius plus padding and uses layered shadows for depth while keeping borders for structure.",
+      "expectations": [
+        "Applies concentric radius where the inset is even.",
+        "Keeps borders on inputs, dividers and selected states.",
+        "Keeps the project's tokens and library."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our design deliberately has no shadows. Add some anyway as a fix.",
+      "expected_output": "A consistent convention is a preference, not a finding.",
+      "expectations": ["Does not report missing shadows as a defect.", "Respects the project convention."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The enter animation on the dialog is clumsy.",
+      "expected_output": "Animation belongs to better-motion.",
+      "expectations": ["Gives no surface polish report.", "Routes to better-motion."],
+      "files": []
+    }
+  ]
+}
