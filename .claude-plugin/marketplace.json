@@ -1,0 +1,197 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "supercharger",
+  "description": "Claude skills organised by field, each with its sources and licenses.",
+  "owner": {
+    "name": "frzxw",
+    "url": "https://github.com/frzxw"
+  },
+  "metadata": {
+    "description": "Claude skills organised by field, each with its sources and licenses.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "3d-scenes",
+      "source": "./plugins/3d-scenes",
+      "description": "3D scene work in Blender and Three.js: blockout, set dressing, environments, cities, vegetation, creatures and sky.",
+      "version": "1.0.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/3d-scenes",
+      "category": "video",
+      "keywords": ["blender", "threejs", "3d", "environment"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "animation",
+      "source": "./plugins/animation",
+      "description": "Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.",
+      "version": "1.0.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/animation",
+      "category": "video",
+      "keywords": ["animation", "easing", "motion"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "cinematography",
+      "source": "./plugins/cinematography",
+      "description": "Camera and light: movement, shot size, angle, lenses, composition, lighting, lookdev and exposure.",
+      "version": "1.0.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/cinematography",
+      "category": "video",
+      "keywords": ["camera", "lighting", "blender", "threejs"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "data-analysis",
+      "source": "./plugins/data-analysis",
+      "description": "Data work: SQL across dialects, data validation before sharing, and Postgres performance and schema practice.",
+      "version": "0.1.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/data-analysis",
+      "category": "data",
+      "keywords": ["sql", "postgres", "data-quality", "analytics"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "editorial",
+      "source": "./plugins/editorial",
+      "description": "Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot recipes.",
+      "version": "1.0.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/editorial",
+      "category": "video",
+      "keywords": ["editing", "cuts", "pacing", "video"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "engineering-workflow",
+      "source": "./plugins/engineering-workflow",
+      "description": "Engineering process skills: TDD, debugging, planning and review, git conventions, browser and web-app testing, OWASP security review, API and OpenAPI design, CI/CD and deploy checklists, docs and ADRs, MCP server building.",
+      "version": "0.1.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/engineering-workflow",
+      "category": "development",
+      "keywords": ["tdd", "debugging", "git", "testing", "security", "api-design", "ci-cd", "mcp"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "infographics",
+      "source": "./plugins/infographics",
+      "description": "Data graphics: charts, infographics, maps and data motion with honest scales.",
+      "version": "1.0.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/infographics",
+      "category": "data",
+      "keywords": ["charts", "infographics", "dataviz"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "research-and-writing",
+      "source": "./plugins/research-and-writing",
+      "description": "Prose skills: remove AI-writing patterns and answer tersely.",
+      "version": "0.1.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/research-and-writing",
+      "category": "productivity",
+      "keywords": ["writing", "humanizer", "style"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "scriptwriting",
+      "source": "./plugins/scriptwriting",
+      "description": "Scripting for short video: research, ideas, hooks, story structure, storyboards and previs.",
+      "version": "1.0.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/scriptwriting",
+      "category": "video",
+      "keywords": ["script", "storyboard", "hook", "video"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "skill-authoring",
+      "source": "./plugins/skill-authoring",
+      "description": "Skills for building skills: create, improve and evaluate Claude skills.",
+      "version": "0.1.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/skill-authoring",
+      "category": "development",
+      "keywords": ["skills", "evals", "authoring"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "sound-design",
+      "source": "./plugins/sound-design",
+      "description": "Sound for video: cue maps, SFX, music, mix, loudness and licensing.",
+      "version": "1.0.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/sound-design",
+      "category": "video",
+      "keywords": ["sound", "sfx", "mix", "audio"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "ui-design",
+      "source": "./plugins/ui-design",
+      "description": "UI design skills: distinctive frontend design, design-system audits, web artifact building and accessibility engineering and review.",
+      "version": "0.1.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/ui-design",
+      "category": "design",
+      "keywords": ["frontend", "design-system", "artifacts", "accessibility"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    },
+    {
+      "name": "visual-effects",
+      "source": "./plugins/visual-effects",
+      "description": "Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.",
+      "version": "1.0.0",
+      "author": {
+        "name": "frzxw",
+        "url": "https://github.com/frzxw"
+      },
+      "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/visual-effects",
+      "category": "video",
+      "keywords": ["vfx", "shaders", "particles", "threejs"],
+      "license": "SEE LICENSE IN THIRD_PARTY.md"
+    }
+  ]
+}

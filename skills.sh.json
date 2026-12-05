@@ -1,0 +1,256 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "3D scenes",
+      "description": "3D scene work in Blender and Three.js: blockout, set dressing, environments, cities, vegetation, creatures and sky.",
+      "skills": [
+        "3d-scenes-guide",
+        "blender-blockout",
+        "blender-geometry-nodes",
+        "blender-scene-assembly",
+        "blender-set-dressing",
+        "environment-art",
+        "high-poly-modeling",
+        "procedural-generation",
+        "threejs-image-pipeline",
+        "threejs-performance",
+        "threejs-procedural-buildings-and-cities",
+        "threejs-procedural-creatures",
+        "threejs-procedural-vegetation",
+        "threejs-scene",
+        "threejs-sky-atmosphere-and-haze",
+        "threejs-visual-validation"
+      ]
+    },
+    {
+      "title": "Animation",
+      "description": "Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.",
+      "skills": [
+        "animation-guide",
+        "anticipation-follow-through",
+        "blender-animation-workflow",
+        "character-passport",
+        "character-principles",
+        "easing-by-role",
+        "fix-generic-character",
+        "kinetic-typography",
+        "personality-through-motion",
+        "silhouette-and-contrast",
+        "squash-stretch-mastery",
+        "threejs-procedural-motion-systems",
+        "timing-frames",
+        "title-design",
+        "twelve-principles"
+      ]
+    },
+    {
+      "title": "Cinematography",
+      "description": "Camera and light: movement, shot size, angle, lenses, composition, lighting, lookdev and exposure.",
+      "skills": [
+        "blender-camera",
+        "blender-light-and-render",
+        "blender-lighting",
+        "blender-lookdev",
+        "camera-angle",
+        "camera-movement",
+        "cinematography-guide",
+        "color-temperature",
+        "composition-plan",
+        "depth-layers",
+        "enter-exit-direction",
+        "focal-point-thirds",
+        "lens-and-dof",
+        "light-types",
+        "low-key-mood",
+        "motivated-light",
+        "safe-areas",
+        "scene-to-shots",
+        "shot-size",
+        "staging-one-action",
+        "three-point-lighting",
+        "threejs-camera-controls-and-rigs",
+        "threejs-camera-lenses",
+        "threejs-exposure-color-grading",
+        "threejs-lighting",
+        "threejs-materials-lighting"
+      ]
+    },
+    {
+      "title": "Data analysis",
+      "description": "Data work: SQL across dialects, data validation before sharing, and Postgres performance and schema practice.",
+      "skills": [
+        "data-analysis-guide",
+        "sql-queries",
+        "supabase-postgres-best-practices",
+        "validate-data"
+      ]
+    },
+    {
+      "title": "Editorial",
+      "description": "Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot recipes.",
+      "skills": [
+        "a-roll-b-roll",
+        "beat-grid",
+        "beat-sync-editing",
+        "climax-to-cta",
+        "continuity-180",
+        "cut-on-action",
+        "cut-types",
+        "edit-effects-library",
+        "edit-footage-with-code",
+        "editorial-guide",
+        "explain-one-claim",
+        "hook-shot",
+        "impact-beat",
+        "pacing-arc",
+        "reveal",
+        "scale-comparison",
+        "speed-ramp",
+        "talking-head-b-roll",
+        "topic-change",
+        "transition-craft",
+        "two-character-exchange",
+        "video-directing"
+      ]
+    },
+    {
+      "title": "Engineering workflow",
+      "description": "Engineering process skills: TDD, debugging, planning and review, git conventions, browser and web-app testing, OWASP security review, API and OpenAPI design, CI/CD and deploy checklists, docs and ADRs, MCP server building.",
+      "skills": [
+        "api-and-interface-design",
+        "brainstorming",
+        "browser-testing-with-devtools",
+        "ci-cd-and-automation",
+        "deploy-checklist",
+        "diagnosing-superpowers",
+        "dispatching-parallel-agents",
+        "documentation-and-adrs",
+        "engineering-workflow-guide",
+        "executing-plans",
+        "find-docs",
+        "finishing-a-development-branch",
+        "git-conventions",
+        "mcp-builder",
+        "owasp-security",
+        "playwright",
+        "ponytail",
+        "receiving-code-review",
+        "requesting-code-review",
+        "subagent-driven-development",
+        "system-design",
+        "systematic-debugging",
+        "test-driven-development",
+        "using-git-worktrees",
+        "using-superpowers",
+        "verification-before-completion",
+        "webapp-testing",
+        "writing-openapi-specs",
+        "writing-plans"
+      ]
+    },
+    {
+      "title": "Infographics",
+      "description": "Data graphics: charts, infographics, maps and data motion with honest scales.",
+      "skills": [
+        "chart-choice",
+        "chart-headline",
+        "chart-reduce",
+        "chart-source-access",
+        "honest-scales",
+        "infographic-workflow",
+        "infographics-guide",
+        "maps-and-data-motion"
+      ]
+    },
+    {
+      "title": "Research and writing",
+      "description": "Prose skills: remove AI-writing patterns and answer tersely.",
+      "skills": [
+        "caveman",
+        "humanizer",
+        "research-and-writing-guide"
+      ]
+    },
+    {
+      "title": "Scriptwriting",
+      "description": "Scripting for short video: research, ideas, hooks, story structure, storyboards and previs.",
+      "skills": [
+        "cash-the-promise",
+        "code-3d-explainer",
+        "code-to-video-previz",
+        "find-references",
+        "hook-first-3s",
+        "idea-system",
+        "loop-ending",
+        "open-loop-arc",
+        "research-and-sourcing",
+        "scripting-and-storyboarding",
+        "scriptwriting-guide",
+        "short-form-ideas",
+        "short-form-video-script",
+        "shot-numbering",
+        "spine-and-av-columns",
+        "table-read",
+        "threejs-animatic",
+        "two-track-script",
+        "video-asset-sources",
+        "video-moodboard",
+        "video-script",
+        "viral-reverse-engineering",
+        "youtube-opening-script"
+      ]
+    },
+    {
+      "title": "Skill authoring",
+      "description": "Skills for building skills: create, improve and evaluate Claude skills.",
+      "skills": [
+        "skill-creator"
+      ]
+    },
+    {
+      "title": "Sound design",
+      "description": "Sound for video: cue maps, SFX, music, mix, loudness and licensing.",
+      "skills": [
+        "audio-hierarchy",
+        "earshot",
+        "effect-density",
+        "logo-sting",
+        "real-sound",
+        "riser-and-whoosh",
+        "sfx-cue-map",
+        "sfx-licence-rules",
+        "sfx-pass",
+        "sound-design-guide",
+        "ui-click-and-typing",
+        "video-sound"
+      ]
+    },
+    {
+      "title": "UI design",
+      "description": "UI design skills: distinctive frontend design, design-system audits, web artifact building and accessibility engineering and review.",
+      "skills": [
+        "accessibility-engineering",
+        "accessibility-review",
+        "design-system",
+        "frontend-design",
+        "ui-design-guide",
+        "web-artifacts-builder"
+      ]
+    },
+    {
+      "title": "Visual effects",
+      "description": "Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.",
+      "skills": [
+        "blender-simulation-workflow",
+        "fire-smoke-vfx",
+        "glsl-shaders",
+        "threejs-bloom",
+        "threejs-particles-trails-and-effects",
+        "threejs-physics",
+        "visual-effects-guide"
+      ]
+    }
+  ]
+}
