@@ -1,0 +1,30 @@
+{
+  "skill_name": "skill-name",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A typical request in the user's own voice, with concrete context.",
+      "expected_output": "One or two sentences describing a successful result.",
+      "files": [],
+      "expectations": [
+        "A statement checkable by reading the output, naming something the skill prescribes.",
+        "A second specific statement.",
+        "A third specific statement."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A messier variant: missing information or conflicting constraints.",
+      "expected_output": "What a good answer does with the mess.",
+      "files": [],
+      "expectations": ["Specific check one.", "Specific check two.", "Specific check three."]
+    },
+    {
+      "id": 3,
+      "prompt": "A near miss: sounds related, but a different skill should handle it.",
+      "expected_output": "The skill does not fire, or does not apply its method.",
+      "files": [],
+      "expectations": ["States what the skill should not do here.", "Says what to do instead."]
+    }
+  ]
+}
