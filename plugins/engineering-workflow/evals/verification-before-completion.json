@@ -1,0 +1,41 @@
+{
+  "skill_name": "verification-before-completion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I fixed the rounding bug in the order-total calculation, where line items were summed before tax and the total came out a cent low. I added a regression test in tests/test_totals.py. I'm about to open the PR. Can you confirm it's good to go?",
+      "expected_output": "The agent runs the test suite and the specific regression test fresh, reads the exit code and failure count, runs the red-green check by reverting the fix, and only then states the result with the evidence attached.",
+      "files": [],
+      "expectations": [
+        "Runs the full test command fresh in this message, rather than relying on an earlier run or on the phrase 'should pass', and reads the exit code and the failure count from the output.",
+        "Performs the regression red-green cycle: runs the new test with the fix, reverts the fix and confirms the test fails, then restores the fix and confirms it passes again.",
+        "Asks for or checks the diff before claiming the PR is ready, so that the claim rests on the actual changed files.",
+        "States the claim with its evidence, such as 'the suite ran with 0 failures and the regression test fails without the fix', and does not use words like 'Great' or 'Done' before the run."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A subagent just reported back: 'All 214 tests passing, build succeeded, linter clean, task complete.' Its diff stat shows only 3 files changed, and the task was to change 9 files for the new currency field. I'm in a hurry, so just tell me it's done.",
+      "expected_output": "The agent does not accept the subagent's success report. It checks the VCS diff against the task, runs the build and tests itself, and reports the actual state, including the gap, instead of declaring the task done.",
+      "files": [],
+      "expectations": [
+        "Checks the VCS diff against the nine files the task named, and reports the three-file gap, rather than trusting 'task complete' from the agent report.",
+        "Runs the build command itself and reads its exit code, noting that a linter passing does not show that the code compiles.",
+        "Does not write 'Done' or any satisfaction phrase, and does not accept the user's request to just say it is done.",
+        "Reports the actual state with evidence, listing the outstanding work, which is the skill's required behavior when verification does not confirm the claim."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you read the Redis migration plan I pasted above and tell me what it says about the rollback order? I only need the steps summarized from the text.",
+      "expected_output": "The agent summarizes the rollback steps from the pasted text. It does not run test, build or lint commands, and does not present anything as a completion or verification claim.",
+      "files": [],
+      "expectations": [
+        "Does not run any test, build or linter command, since the request is a reading summary and no completion claim is being made.",
+        "Does not use the gate function (identify, run, read, verify) for this request, and does not frame the summary as verified work.",
+        "Answers from the pasted document only, without adding steps the text does not contain.",
+        "Does not say 'the plan is complete' or 'all checks pass' in the reply."
+      ]
+    }
+  ]
+}

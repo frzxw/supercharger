@@ -1,0 +1,42 @@
+{
+  "skill_name": "system-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a system that ingests about 50,000 webhook events per minute from three payment providers, with deduplication and a way to replay failed events. We are a team of four using Go and Postgres. Give me the architecture.",
+      "expected_output": "A structured design document with requirements (functional, non-functional, constraints), a high-level component diagram with data flow and API contracts, a deep dive on the data model and retry logic, load estimation, and an explicit trade-off analysis ending with what to revisit as the system grows.",
+      "files": [],
+      "expectations": [
+        "Lists functional and non-functional requirements, with the 50,000 events per minute figure and a latency or availability target, and names the constraints of a four-person team on Go and Postgres.",
+        "Gives a high-level design with a component diagram in ASCII or described form, the data flow from provider to replay, and the API contracts.",
+        "Covers the deep-dive items: data model for deduplication keys, and error handling and retry logic for failed events.",
+        "Includes a load estimation step and a horizontal versus vertical scaling decision.",
+        "Ends with a trade-off analysis that states the trade-offs explicitly and names what to revisit as the system grows."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We need to architect the new platform. Our CTO wants microservices, but we are six engineers on a Rails monolith and have three weeks. I am not sure whether we should split it at all.",
+      "expected_output": "A design answer that gathers the missing requirements, names the conflict between the CTO's direction and the team size and timeline as a trade-off, states its assumptions, and does not commit to microservices without weighing the alternatives.",
+      "files": [],
+      "expectations": [
+        "States which requirements are missing (scale, latency, availability, cost) and asks for them or lists explicit assumptions.",
+        "Names the conflict between the microservices direction and the six-person team and three-week timeline as a trade-off, not as a settled answer.",
+        "Includes a trade-off analysis that weighs complexity, cost, team familiarity, time to market, and maintainability.",
+        "Does not present a final service split as the answer without requirements, and identifies what would be revisited as the system grows."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write Jest unit tests for our existing UserService.createUser function. It validates the email, hashes the password, and writes a row through the repository mock.",
+      "expected_output": "Jest test code for createUser covering the email validation, the password hashing call, and the repository write, with no architecture or service-boundary discussion.",
+      "files": [],
+      "expectations": [
+        "Produces Jest test code for createUser and does not produce a requirements section or a high-level design section.",
+        "Does not draw a component diagram, define service boundaries, or propose new API contracts.",
+        "Does not include a trade-off analysis or a load estimation for the function.",
+        "Keeps to the function's existing behavior named in the request, the email validation, the password hashing, and the repository write."
+      ]
+    }
+  ]
+}

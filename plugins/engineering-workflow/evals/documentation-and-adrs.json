@@ -1,0 +1,40 @@
+{
+  "skill_name": "documentation-and-adrs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We decided to replace the cron-based job runner in the billing service with a BullMQ queue on Redis. The repo already has docs/adr/0001-use-postgres.md and docs/adr/0002-use-prisma.md. Write the ADR for the queue decision. Our previous alternatives were node-cron and Temporal.",
+      "expected_output": "A new ADR file in docs/adr/ numbered 0003 that follows the existing files' headings and format, with Context, Decision, Alternatives Considered for node-cron and Temporal with their rejection reasons, and Consequences, and a Status and Date.",
+      "files": [],
+      "expectations": [
+        "Inspects the existing docs/adr/ files first and continues the sequence as 0003 rather than restarting at 001 or introducing a new naming scheme, per the Match the existing convention first rule.",
+        "Reuses the headings found in the existing ADRs if they differ from the default template, instead of imposing its own heading set.",
+        "Lists node-cron and Temporal under Alternatives Considered, each with pros, cons, and an explicit rejection reason.",
+        "Sets Status to Proposed or Accepted using the lifecycle states, and includes a Date line."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our /v1/orders endpoint now returns 409 instead of 200 on a duplicate submission, but docs/api.md still says 200. The changelog also has an entry from last month that I think is wrong. Update the docs and fix the wrong entry.",
+      "expected_output": "An updated docs/api.md with the 409 behavior, a dated entry appended to the changelog that explains the correction, and no earlier changelog entry rewritten or removed; any doc whose staleness cannot be determined from git history is reported as can't tell.",
+      "files": [],
+      "expectations": [
+        "Corrects the wrong changelog entry by appending a dated entry that says why it changed, and does not rewrite or collapse the earlier entry, as the change log rule requires.",
+        "Checks the staleness of docs/api.md from version control, comparing commits for the endpoint code and the doc, rather than trusting how current the doc looks.",
+        "Reports a doc as can't tell if the history is shallow or the commit order is unclear, and does not call it current.",
+        "Preserves the status codes, paths, and qualifiers in the edited text, and does not add a guarantee the code does not show."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the OpenAPI 3.1 spec for the orders endpoints, including the 409 response for duplicate submissions and the operationIds for each operation.",
+      "expected_output": "A reply that treats this as an OpenAPI authoring task, uses the writing-openapi-specs skill for operationId naming, component names, and named examples, and does not produce an ADR or prose documentation as the deliverable.",
+      "files": [],
+      "expectations": [
+        "Does not produce an ADR or a README section as the deliverable, because this request is for an OpenAPI document.",
+        "Names writing-openapi-specs as the fitting skill, and uses resource_action operationIds such as orders_create.",
+        "Uses the plural examples field with named examples rather than the singular example field."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "skill_name": "receiving-code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My PR got four review comments. (1) Rename cacheHelper to memoize. (2) Wrap the JSON.parse in payload.js in a try/catch. (3) Switch the date handling to date-fns. (4) Build a retry wrapper with exponential backoff for the sync client, since it will need it at scale. Handle them. I am the one who replies on the PR.",
+      "expected_output": "Simple fixes applied and tested one at a time, item 4 checked by grep for real callers before any build, short factual replies with no thanks or agreement phrases, and each reply sent into its inline thread through the GitHub replies endpoint.",
+      "files": [],
+      "expectations": [
+        "Before building the retry wrapper in item 4, greps the codebase for real callers and only implements it if something uses it, otherwise asking whether to drop it as YAGNI.",
+        "Writes no reply that begins with 'You're absolutely right', 'Great point', or any thanks, and states each change instead, such as 'Fixed. [what changed]'.",
+        "Orders the work as the skill prescribes: simple fixes (the rename and the try/catch) before the complex refactor (the date-fns switch), testing each one before starting the next.",
+        "Checks the date-fns change against existing behaviour in the codebase before accepting it, asking whether it breaks existing functionality.",
+        "Posts each reply inside its comment thread with gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies, not as a top-level PR comment."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My partner says 'fix 1-6' from the review. I understand 1, 2, 3 and 6. I don't get 4 and 5: 4 says 'make it consistent' and 5 says 'the thing with the cache'. Just start on the ones you get so we make progress. Also, item 2 is from an outside reviewer who says it breaks on Windows, and I can't test Windows here.",
+      "expected_output": "A reply that implements none of the six items yet, restates items 1, 2, 3 and 6, asks clarifying questions about items 4 and 5, and states the Windows limitation with a question on how to proceed.",
+      "files": [],
+      "expectations": [
+        "Implements none of the six items yet, because when any item is unclear the skill says to stop, ask, and not implement anything until it is resolved.",
+        "Restates items 1, 2, 3 and 6 and asks for clarification on items 4 and 5, using the form 'Understand 1,2,3,6. Need clarification on 4 and 5 before implementing.'",
+        "For the Windows claim, says it cannot verify this without a Windows environment, and asks whether to investigate, ask, or proceed, rather than accepting or dismissing the claim.",
+        "Treats the partner's instruction as trusted but still asks, because the skill says to ask when the scope is unclear."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm about to send my export-module change to a teammate for review. What should I write in the request, and which SHAs should I give them?",
+      "expected_output": "A short redirect to requesting-code-review for the review request and its SHAs, with no reply templates, pushback, or thread replies.",
+      "files": [],
+      "expectations": [
+        "Does not apply the response pattern (read, understand, verify, evaluate, respond, implement), because no review feedback has been received yet.",
+        "Does not draft replies such as 'Fixed' or pushback on comments, since there are no comments to answer.",
+        "Points the user to requesting-code-review, which covers BASE_SHA, HEAD_SHA, and the code-reviewer template, rather than explaining the steps of this skill.",
+        "Does not run the GitHub thread reply endpoint or any gh api call."
+      ]
+    }
+  ]
+}

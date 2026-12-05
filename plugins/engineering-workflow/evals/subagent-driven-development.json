@@ -1,0 +1,43 @@
+{
+  "skill_name": "subagent-driven-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a 9-task implementation plan at docs/superpowers/plans/2026-11-02-invoice-export.md for a Python CLI that exports invoices to CSV. Most tasks touch one or two files and they are mostly independent. Nobody has chosen an execution method yet. Please run the whole plan from start to finish and don't stop to check in between tasks.",
+      "expected_output": "The agent sets up a git-ignored workspace for this plan, creates a ledger whose first line names the plan file, and then runs every task through a fresh implementer, a task review with a diff file, and a completion line in the ledger, without pausing between tasks.",
+      "files": [],
+      "expectations": [
+        "Runs `bash scripts/sdd-workspace` with the plan path and creates `<workspace>/progress.md` whose first line is `# SDD ledger — plan: docs/superpowers/plans/2026-11-02-invoice-export.md`.",
+        "Records BASE with `git rev-parse HEAD` before each implementer dispatch, and builds each review package with `bash scripts/review-package PLAN_FILE BASE HEAD` rather than using `HEAD~1`.",
+        "Dispatches implementers one at a time, never in parallel, and states the model explicitly on every dispatch instead of letting it inherit the session model.",
+        "Creates each task brief with `bash scripts/task-brief PLAN_FILE N`, names the report file `task-N-report.md` after it, and leaves prior-task history out of the dispatch prompt.",
+        "Appends `Task <N>: complete (commits <base7>..<head7>, review clean)` to the ledger after each clean review and keeps going to the next task without asking whether to continue."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We're on task 4 of our plan for a payments reconciliation module. The task reviewer came back with a spec failure and two Important findings after round 3 of fixes, and the implementer has resumed twice already. One of the findings is labelled plan-mandated, and it looks like it contradicts a sentence in the plan. The plan names a spec file, but that file is not in the repo. The last implementer report says DONE_WITH_CONCERNS. Keep the plan moving and tell me where we are.",
+      "expected_output": "The agent handles the stuck fix loop by the skill's rules: a ruling for the plan-mandated finding before acting on it, a fresh stronger implementer for the fourth round, and a ledger entry for every decision, with no task marked complete while a Critical or Important finding is open.",
+      "files": [],
+      "expectations": [
+        "Reads `references/fix-loop.md` again before the round and does not rely on memory of it, as the skill requires.",
+        "Writes a ledger ruling in the form `Ruling: <what you decided> — <why> — <what it costs if wrong>` for the plan-mandated finding before dispatching any fix that touches it.",
+        "Dispatches round 4 to a fresh implementer on a more capable model than the one that got stuck, passing the brief path, the report-file path, and the open findings, with the framing that the implementer now owns the task.",
+        "Handles the DONE_WITH_CONCERNS report by reading `references/handling-reports.md` rather than moving straight to review.",
+        "Notes in the ledger that the spec file is unreachable, so rulings made without it are provisional, and does not mark task 4 complete while a Critical or Important finding is still open."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you review the diff on my feature branch before I open the merge request? It's the logging refactor, about 300 lines across six files. I just want a second pair of eyes on it, not any implementation work.",
+      "expected_output": "The agent gives a review of the existing diff and does not start a plan run: no workspace, no ledger, no implementer dispatch, and no task-by-task loop. Any pointer to a review skill goes to the review skill, not to this one.",
+      "files": [],
+      "expectations": [
+        "Does not run `bash scripts/sdd-workspace` and does not create a `progress.md` ledger, since there is no implementation plan to execute.",
+        "Does not dispatch an implementer subagent or a task reviewer built from `task-reviewer-prompt.md`.",
+        "Points the user to superpowers:requesting-code-review or reviews the diff directly, and does not present the work as a subagent-driven run.",
+        "Does not create a `.superpowers/sdd/` directory or a `task-N-brief.md` file."
+      ]
+    }
+  ]
+}

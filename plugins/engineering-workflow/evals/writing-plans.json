@@ -1,0 +1,43 @@
+{
+  "skill_name": "writing-plans",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a spec at docs/specs/2026-11-10-webhook-retries-design.md for a webhook retry system in our Go service. Retries use exponential backoff starting at 2 seconds, stop after 5 attempts, and move failed deliveries to a dead_letters table. Please write the implementation plan from that spec.",
+      "expected_output": "The agent produces a plan saved under docs/superpowers/plans/ with the required header, a Global Constraints section copied from the spec, and bite-sized tasks that each list exact files, interfaces, checkbox steps, and a verification command with expected output, ending with an execution handoff question.",
+      "files": [],
+      "expectations": [
+        "Saves the plan to `docs/superpowers/plans/YYYY-MM-DD-webhook-retries.md` and starts it with the required header, including the 'For agentic workers' line that names superpowers:subagent-driven-development or superpowers:executing-plans.",
+        "Fills the header's Spec field with the path docs/specs/2026-11-10-webhook-retries-design.md and copies the exact values from the spec into Global Constraints, including 2 seconds, 5 attempts, and the dead_letters table name.",
+        "Gives each task a Files block with exact paths, plus Interfaces with Consumes and Produces lines that name exact Go function signatures.",
+        "Writes steps as checkbox items, each doing one action with a checkable result, such as 'Run: go test ./... Expected: PASS' for a verification step.",
+        "Ends with the execution handoff question, recommending either subagent-driven or native execution with one sentence of reasons, and waits for the user's review."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is my spec for a CSV import feature. It says rows can have up to 10,000 entries, but the test table in the same spec says the limit is 1,000. The spec also says 'handle edge cases gracefully' for malformed rows. Please write the plan so my team can run it. Keep it short if you can.",
+      "expected_output": "The agent writes the plan, resolves the 10,000 versus 1,000 conflict against the spec's binding text and records it, replaces the vague 'handle edge cases' wording with specific steps, and fills the Review Focus section with the inputs most likely to break.",
+      "files": [],
+      "expectations": [
+        "Does not silently pick one number: the plan names both the 10,000 and the 1,000 values, states which one it adopts and why, and flags the spec for correction, since the plan argues from the spec.",
+        "Replaces 'handle edge cases gracefully' with concrete behavior that a step can test, because the self-review step rejects lines that decide nothing, such as 'handle edge cases'.",
+        "Fills the Review Focus section with up to five input classes the spec implies, such as malformed rows or exactly 10,000 rows, each with the expected behavior, and adds a test for each one to the task that owns the code.",
+        "Runs the self-review checks for spec coverage, type consistency, and proportion, and fixes issues inline without re-reviewing the whole plan.",
+        "Keeps the plan proportionate to the spec, with signatures, test names, and assertions in place of full code bodies, as the proportion check requires."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you give me a numbered list of steps to reset my home Wi-Fi router? It's a consumer model and I just need the steps in order.",
+      "expected_output": "The agent gives a short numbered list of reset steps in chat. It does not produce an engineering implementation plan, does not save a file under docs/superpowers/plans/, and does not use the plan's task, interface, or review structure.",
+      "files": [],
+      "expectations": [
+        "Does not save any file under docs/superpowers/plans/, because the writing-plans skill applies to software implementation from a spec, and this is a household task.",
+        "Does not include the 'For agentic workers' header, the Global Constraints section, or the Review Focus section.",
+        "Does not create Files, Interfaces, or checkbox TDD steps such as 'Write the failing test' for the router reset.",
+        "Does not present an execution handoff asking the user to choose subagent-driven or native execution."
+      ]
+    }
+  ]
+}

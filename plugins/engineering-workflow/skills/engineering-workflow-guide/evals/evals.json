@@ -1,0 +1,43 @@
+{
+  "skill_name": "engineering-workflow-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have an approved design doc for a CSV export feature in our Node service. Walk me through building it, from the plan to a merged PR.",
+      "expected_output": "A sequenced workflow that starts from the approved design, writes a plan to docs/superpowers/plans, sets up an isolated worktree, runs the plan through subagent-driven or inline execution with test-driven development per task, verifies, and ends with a finishing choice for the branch.",
+      "files": [],
+      "expectations": [
+        "Names writing-plans as the next step after the approved design, and gives the plan path pattern docs/superpowers/plans/YYYY-MM-DD-<feature>.md.",
+        "Places using-git-worktrees before implementation starts, and says not to start on main without consent.",
+        "Asks the user to choose subagent-driven-development or executing-plans at the plan handoff, rather than picking one silently.",
+        "Requires test-driven-development on each task and verification-before-completion before any success claim.",
+        "Ends with finishing-a-development-branch offering merge, pull request, or keep as the options."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Production is throwing intermittent 500 errors in checkout, and after a rebase I also have three failing Playwright tests in different spec files. Get on it.",
+      "expected_output": "A routed plan that runs systematic-debugging to root cause before any fix, treats the separate failures as candidates for dispatching-parallel-agents only if they are independent, uses playwright for the spec failures, and ends with verification-before-completion.",
+      "files": [],
+      "expectations": [
+        "Sends the checkout 500 errors to systematic-debugging first and forbids proposing a fix before root-cause investigation.",
+        "Says dispatching-parallel-agents applies to the Playwright failures only if they have separate root causes and no shared state.",
+        "Routes the Playwright spec failures to the playwright skill rather than to test-driven-development alone.",
+        "Requires a failing regression test for the checkout bug before its fix, as test-driven-development says.",
+        "Ends with verification-before-completion, requiring full test output before any success claim."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a three-paragraph product announcement for customers about our new analytics dashboard. Keep it upbeat and under 200 words.",
+      "expected_output": "Customer-facing announcement copy with no routing to engineering-workflow skills, no workflow sequence, and no pick-the-skill table.",
+      "files": [],
+      "expectations": [
+        "Writes the three-paragraph announcement directly and does not route the request to any engineering-workflow skill.",
+        "Does not invoke brainstorming, writing-plans, git-conventions, or any other skill from this plugin for a marketing text.",
+        "Does not produce the pick-the-skill table or any numbered workflow sequence.",
+        "Keeps the copy under 200 words, as the user asked, with no commit header or branch name in it."
+      ]
+    }
+  ]
+}

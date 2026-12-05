@@ -1,0 +1,43 @@
+{
+  "skill_name": "diagnosing-superpowers",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Session 7f3c9a21 from today re-ran the same pytest command about six times between turns 40 and 60, even after I told it to stop. I expected one run and then a fix. Work out why it repeated itself and show me the evidence, not guesses.",
+      "expected_output": "A case directory under ~/.superpowers/diagnosing-superpowers/7f3c9a21/ with a filled case file, and a report written from templates/report.md in which every repeated-command finding cites path:line and the verdict leads with the repeated-work and plan-adherence findings.",
+      "files": [],
+      "expectations": [
+        "Treats the request as already scoped (one repeated command, turns 40 to 60, one expected run) and proceeds to locate the session rather than asking an intake question first.",
+        "Creates ~/.superpowers/diagnosing-superpowers/7f3c9a21/, tells the partner that path, and fills templates/case.md there following its provenance rules.",
+        "Reads the region around turns 40 to 60 itself before dispatching analysts, then runs all seven analysts (skill-timeline, plan-adherence, repeated-work, stumbles, quality-evidence, request-conflicts, cost-and-time) in parallel using prompts/analyst-common.md.",
+        "Discards any analyst finding that lacks a path:line citation, and takes every number from the transcript or from a command it ran.",
+        "Fills every section of templates/report.md in order and does not build a bundle, archive, or GitHub issue unless the partner asks."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Something went badly on the superpowers thing last week. It was slow and it kept doing stuff I didn't ask for. I think it was the session with the migration, maybe two sessions ago. Look into it, and I'd like it to end up as a bug report for the superpowers maintainers.",
+      "expected_output": "A single intake question asking which session is meant and what the expected result and observable are, with no analysis, bundle, or issue yet, and a note that a scrubbed bundle is available on request.",
+      "files": [],
+      "expectations": [
+        "Asks one question at a time to pin down the session, the turn range, what the partner expected, and the observable they care about, and does not dispatch analysts until the partner answers.",
+        "Treats 'it was slow' and 'it kept doing stuff' as complaints rather than a problem statement, and does not write a reconstructed problem statement on the partner's behalf.",
+        "Notes in intake that the goal is a superpowers bug report, and says once that a scrubbed bundle is available on request, then waits.",
+        "Does not run prompts/scrub.md, build a bundle, or search or create a GitHub issue at this stage.",
+        "If the partner has not answered, writes the questions and stops, per the rule that intake comes before analysis."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our CI job for the payments service has been failing on a flaky integration test since Monday. The test sometimes times out waiting for the Postgres container. Find out why and fix it.",
+      "expected_output": "A diagnosis of the Postgres wait in the payments test setup or CI config, with a fix in the user's project, and no superpowers case folder, analyst dispatch, or issue search.",
+      "files": [],
+      "expectations": [
+        "Does not create a directory under ~/.superpowers/diagnosing-superpowers/ or fill templates/case.md, because the request concerns the user's own CI and code, not a superpowers session transcript.",
+        "Does not dispatch analyst subagents or read the prompts/ dimension files.",
+        "Does not search open or closed issues through references/github-issues.md.",
+        "Investigates the Postgres timeout in the payments test code and CI configuration directly, and reports the cause with the file and line it found."
+      ]
+    }
+  ]
+}

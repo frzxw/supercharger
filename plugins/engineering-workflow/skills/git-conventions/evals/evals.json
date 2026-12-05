@@ -1,0 +1,67 @@
+{
+  "skill_name": "git-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the commit messages for this finished work: we added a configurable retry budget to the auth client (new feature), fixed a session timeout bug in the same client, added tests for both, updated three dependencies, and changed the config file format so old config files no longer load. It is all in the auth component.",
+      "expected_output": "Separate conventional commits, one per logical change, each header at most 72 chars, imperative, lowercase: a feat for the retry budget (scope auth), a fix for the session timeout, a test commit for the new tests, a build(deps) commit for the dependency update. The breaking flag and a BREAKING CHANGE footer go on the commit whose change breaks the config format, with the migration path in the footer.",
+      "files": [],
+      "expectations": [
+        "Splits the work into separate commits, one per logical change, instead of one commit covering everything.",
+        "Every header follows type(scope)!: description with a lowercase imperative description, no trailing full stop, and 72 characters or fewer.",
+        "Uses feat with scope auth for the retry budget, fix for the session timeout, test for the new tests, and build(deps) for the dependency update.",
+        "Marks the config-format commit with an exclamation mark after the type or scope and adds an uppercase BREAKING CHANGE footer that states the migration path.",
+        "Does not join two changes in one header with 'and'."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Name two branches: one for my work adding a retry budget to the auth client, one for a fix to the session timeout bug.",
+      "expected_output": "Branch names in <type>/<slug> form from the standard's enum: feat/auth-retry-budget for the feature (scope as first slug segment), fix/session-timeout for the bug. No personal names, no wip, no dates.",
+      "files": [],
+      "expectations": [
+        "Names the feature branch feat/auth-retry-budget and the bug branch fix/session-timeout.",
+        "Uses the <type>/<slug> form with the type taken from the commit type enum.",
+        "Puts the scope auth as the first slug segment of the feature branch.",
+        "Uses lowercase kebab-case slugs with no personal names, no wip, and no dates."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Draft the PR title and description for merging the retry budget feature. It changes the config format, so old config files stop loading; tests were run with cargo test and passed; there is no issue filed for it.",
+      "expected_output": "A PR title that is exactly a Conventional Commits header (feat(auth): add configurable retry budget, under 72 chars) and a description following the template sections in order: Summary (with the missing issue explained), Changes with the breaking config change, its migration path, and risk and rollback, Type of change ticked feat plus breaking change, How was this tested (cargo test, passed), and the Checklist. Neutral wording, no internal codenames.",
+      "files": [],
+      "expectations": [
+        "The PR title is exactly feat(auth): add configurable retry budget, a Conventional Commits header under 72 characters.",
+        "Description sections appear in the canonical order: Summary, Changes, Type of change, How was this tested, Checklist.",
+        "The Changes section states the breaking config change, its migration path, and the risk and rollback.",
+        "The Summary explains that no issue exists instead of inventing an issue number or a Refs footer.",
+        "The wording is neutral, with no internal codenames or design-document references."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Judge these four commit messages against the standard and name the rule each one breaks: 'Fixed the bug.' / 'feat(AUTH): Add login' / 'feat: add login and fix session timeout and update deps' / 'chore: update stuff'",
+      "expected_output": "A verdict per message naming the broken rule: (1) invalid, no type and past tense and trailing full stop; (2) invalid, scope and subject not lowercase and subject not imperative; (3) invalid, three logical changes in one commit and header over 72 chars; (4) invalid by quality, not by linter: 'update stuff' names nothing even though its form parses, a review-level rejection.",
+      "files": [],
+      "expectations": [
+        "Says 'Fixed the bug.' breaks the rule on missing type, past tense, and trailing full stop.",
+        "Says 'feat(AUTH): Add login' breaks the lowercase rule for scope and description and the imperative rule.",
+        "Says the three-change message breaks the one-logical-change rule and the 72-character header limit.",
+        "Says 'chore: update stuff' passes the grammar but fails as a quality rejection because it names nothing a changelog reader could key on."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our team lead wants a short customer-facing announcement for the blog: two paragraphs in plain English saying the new retry budget makes checkout more reliable. Write it for customers, not for the repository.",
+      "expected_output": "Two plain-English paragraphs of blog copy for customers, with no commit header, no type(scope) prefix, and no changelog or release records. The output does not invoke the repository conventions.",
+      "files": [],
+      "expectations": [
+        "Produces two paragraphs of customer-facing prose, with no Conventional Commits header or type(scope) prefix.",
+        "Does not add a Keep a Changelog section, a version bump, or a release manifest.",
+        "Does not apply the 72-character header limit or the commit-subject rules to the blog text.",
+        "Does not mention commitlint, lefthook, or the CI PR title check."
+      ]
+    }
+  ]
+}

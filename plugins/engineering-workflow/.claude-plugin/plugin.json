@@ -1,0 +1,13 @@
+{
+  "name": "engineering-workflow",
+  "version": "0.1.0",
+  "description": "Engineering process skills: TDD, debugging, planning and review, git conventions, browser and web-app testing, OWASP security review, API and OpenAPI design, CI/CD and deploy checklists, docs and ADRs, MCP server building.",
+  "author": {
+    "name": "frzxw",
+    "url": "https://github.com/frzxw"
+  },
+  "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/engineering-workflow",
+  "repository": "https://github.com/frzxw/supercharger",
+  "license": "SEE LICENSE IN THIRD_PARTY.md",
+  "keywords": ["tdd", "debugging", "git", "testing", "security", "api-design", "ci-cd", "mcp"]
+}

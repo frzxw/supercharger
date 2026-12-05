@@ -1,0 +1,43 @@
+{
+  "skill_name": "using-git-worktrees",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to start the rate-limiter feature on its own branch so my current branch, which has a half-done logging change, stays untouched. We're in a normal checkout of our Node service, and I haven't said anything about where worktrees should go. Set up the workspace and tell me it's ready.",
+      "expected_output": "The agent runs the existing-isolation check first, asks consent before creating a worktree, prefers a native tool if one exists, otherwise creates a worktree in .worktrees/ after confirming it is git-ignored, installs dependencies, runs the baseline tests, and reports using the skill's template.",
+      "files": [],
+      "expectations": [
+        "Runs the Step 0 detection first, comparing `git rev-parse --git-dir` with `git rev-parse --git-common-dir`, and does not create anything before that check.",
+        "Asks for consent with the skill's wording before creating a worktree, because this is a normal checkout and no worktree preference has been declared.",
+        "Checks for a native worktree tool before falling back to `git worktree add`, and uses the native tool if one is present.",
+        "On the git fallback, verifies `.worktrees` with `git check-ignore -q .worktrees` before creating the worktree, and uses `.worktrees/` as the default location.",
+        "Runs the Node setup (`npm install`) and the baseline test command, and ends with the report format 'Worktree ready at <full-path>' with the test count and failures."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Please put the worktree for this migration fix in worktrees/ since I think that's where we keep them. I also see a .worktrees folder. This repo is a submodule of our monorepo, and when I tried git worktree add it returned 'permission denied'. Get me set up.",
+      "expected_output": "The agent resolves the conflicting directory preference using the skill's priority rule, recognizes that a submodule is a normal repo for detection, and handles the sandbox permission error by working in place and telling the user.",
+      "files": [],
+      "expectations": [
+        "Runs the submodule guard `git rev-parse --show-superproject-working-tree` and treats the repo as a normal checkout, not as an existing linked worktree, because the guard prevents a false positive.",
+        "Uses `worktrees/` because the user declared it explicitly, and the skill says an explicit user preference beats observed filesystem state, so the existing `.worktrees` folder does not override it.",
+        "Verifies that `worktrees` is ignored with `git check-ignore -q worktrees` before creating anything there, and if it were not ignored, adds it to .gitignore and commits that change first.",
+        "On the permission denial, tells the user that the sandbox blocked worktree creation and that it is working in the current directory, then runs setup and baseline tests in place.",
+        "Does not create a worktree in both `worktrees/` and `.worktrees/`, and does not treat the leftover `.worktrees` folder as a second preference to act on."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Quick question, nothing to set up: what's the practical difference between git stash and git worktree? I'm just curious before my team meeting.",
+      "expected_output": "The agent answers the conceptual question in a few sentences and does not start the worktree setup process.",
+      "files": [],
+      "expectations": [
+        "Does not run the Step 0 detection commands or any `git worktree add` command, because the user asked for an explanation and not for a workspace.",
+        "Does not announce 'I'm using the using-git-worktrees skill to set up an isolated workspace', since the skill's announce line is for setting up a workspace.",
+        "Does not create a `.worktrees/` directory or add entries to .gitignore.",
+        "Does not ask the user for consent to create a worktree, because no worktree is being created."
+      ]
+    }
+  ]
+}

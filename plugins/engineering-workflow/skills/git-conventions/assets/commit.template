@@ -1,0 +1,12 @@
+# type(scope)!: description        <- header, max 72 chars, imperative,
+#                                      lowercase, no trailing full stop
+# Types: feat fix docs style refactor perf test build ci chore revert
+# Scope: optional; lowercase, from the repo list in commitlint.config.
+#
+# Body: the why. The problem, the constraint, the alternative rejected.
+# The diff already shows the what. Blank line above this block.
+#
+# Footers (one per line, after a blank line):
+# Refs: #123
+# BREAKING CHANGE: what breaks, and the migration path
+# Co-authored-by: Name <email>

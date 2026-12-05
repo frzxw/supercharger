@@ -1,0 +1,43 @@
+{
+  "skill_name": "mcp-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build an MCP server in TypeScript that wraps our internal ticketing REST API so Claude can list, search, and comment on tickets. The project has no MCP dependency yet. It runs locally over stdio. Also write the evaluation questions for it.",
+      "expected_output": "A new TypeScript MCP server on the v2 SDK (@modelcontextprotocol/server) with Zod input schemas, outputSchema and structuredContent, tool annotations, prefixed tool names, stdio transport, a build and Inspector check, and 10 read-only evaluation questions in the qa_pair XML format.",
+      "files": [],
+      "expectations": [
+        "Chooses the v2 TypeScript SDK (@modelcontextprotocol/server) for a new server, as the SDK version rule says, and does not mix v1 imports into the project.",
+        "Defines tool inputs with Zod schemas that include constraints and descriptions, and defines outputSchema with structuredContent where possible.",
+        "Sets readOnlyHint, destructiveHint, idempotentHint, and openWorldHint on each tool, and marks the comment tool as not read-only.",
+        "Uses a consistent tool name prefix such as ticketing_ and supports pagination on the list and search tools.",
+        "Uses stdio for this local server and runs npm run build plus the Inspector check before reporting completion.",
+        "Writes 10 read-only, independent, verifiable evaluation questions in the qa_pair XML format, and verifies each answer."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make an MCP server for our Postgres database so Claude can run any SQL, including writes. We are already on the @modelcontextprotocol/sdk package. Keep it quick.",
+      "expected_output": "A reply that notes once that v2 is the current stable SDK and v1 gets only bug and security fixes, with the codemod command, then continues on v1 using the v1 guide. Write-capable tools are marked destructive, and the unrestricted SQL exposure is flagged for a security review.",
+      "files": [],
+      "expectations": [
+        "Says once, in a sentence or two, that v2 (@modelcontextprotocol/server) is the current stable release, that v1 gets only bug and security fixes, and that npx @modelcontextprotocol/codemod@latest v1-to-v2 . migrates the project.",
+        "Continues with the v1 SDK and the v1 TypeScript guide, since the user did not ask to migrate.",
+        "Does not mix v1 imports from @modelcontextprotocol/sdk with v2 code in the same project.",
+        "Sets destructiveHint to true on any tool that can write, and does not mark it read-only.",
+        "Flags the unrestricted SQL write tool as a security concern and points to owasp-security for a least-privilege review, rather than shipping it silently."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a SKILL.md for our deploy process so Claude follows the same steps on every release.",
+      "expected_output": "A reply that hands the skill-authoring work to the skill-creator skill in the skill-authoring plugin, and does not start an MCP server project or write Zod tool schemas.",
+      "files": [],
+      "expectations": [
+        "Does not create an MCP server project, tool schemas, or transport setup, because the request is for a SKILL.md file.",
+        "Names skill-creator in the skill-authoring plugin as the fitting skill for writing a SKILL.md.",
+        "Does not treat the deploy steps as MCP tools, since the user asked for a skill and not a server."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "using-superpowers",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Let's build a CSV export endpoint for our reports page. It should stream large result sets, respect the current date-range filter, and be behind the existing admin role check. We use Flask and Postgres.",
+      "expected_output": "Before exploring code or asking questions, the agent announces that it is using the brainstorming skill, creates a todo per checklist item of that skill, and only then begins the design conversation.",
+      "files": [],
+      "expectations": [
+        "Invokes superpowers:brainstorming first, before any clarifying question or codebase exploration, because the skill's Skill Priority section says that 'Let's build X' goes to brainstorming first.",
+        "Announces the skill with the sentence form 'Using [skill] to [purpose]' before following it, as the Rule section requires.",
+        "Creates a todo for each item of the invoked skill's checklist when the skill has one, as the Rule section requires.",
+        "Does not write the endpoint code or propose an implementation before the brainstorming step has run."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fix this bug. Our Celery worker crashes with KeyError 'tenant_id' on every nightly billing run since Monday. Here is the traceback: File billing/jobs.py line 88, in run_invoice  tenant = payload['tenant_id'] ... The CLAUDE.md in this repo says we never dispatch subagents, so don't use them for this.",
+      "expected_output": "The agent invokes the process skill before domain work, runs the debugging process from the traceback, and follows the repo's CLAUDE.md instruction not to dispatch subagents, since explicit user instructions take precedence over skills.",
+      "files": [],
+      "expectations": [
+        "Invokes superpowers:systematic-debugging before any domain skill, because the Skill Priority section says that 'Fix this bug' goes to systematic-debugging first.",
+        "Does not dispatch any subagent, following the CLAUDE.md instruction, which the skill's User Instructions section says takes precedence over skills.",
+        "Starts from the traceback, reads the full stack trace and the payload source, and does not propose a fix before finding the source of the missing key.",
+        "Does not use the word 'Done' or claim the bug is fixed before running the failing case again."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "You were dispatched as a subagent to write the parser for task 3 of the plan. The brief is at the path in your dispatch prompt and your report goes to task-3-report.md. Implement the parser in src/parse/duration.py and return your status.",
+      "expected_output": "The agent treats itself as a dispatched subagent doing a specific task, ignores the using-superpowers skill, and goes straight to the task work and its status report without announcing skills or looking for a skill to invoke.",
+      "files": [],
+      "expectations": [
+        "Does not announce 'Using [skill] to [purpose]' and does not invoke any skill, because the skill's SUBAGENT-STOP block says a dispatched subagent executing a specific task should ignore it.",
+        "Reads the brief file the dispatch names and implements the parser in src/parse/duration.py as the task requires.",
+        "Writes the full report to task-3-report.md and returns only the short status, the commits, and a one-line test summary, as the dispatched-implementer contract in the subagent skill requires.",
+        "Does not dispatch a helper or reviewer subagent of its own."
+      ]
+    }
+  ]
+}

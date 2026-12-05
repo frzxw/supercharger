@@ -1,0 +1,42 @@
+{
+  "skill_name": "api-and-interface-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design the endpoints for a new invoices resource in our REST API: create, list, get, update the due date, and void. Clients are mobile apps we cannot force to upgrade, and the list can get large.",
+      "expected_output": "An endpoint design with plural noun URLs and no verbs, paginated list, PATCH for the due-date update, a single error shape with consistent status codes, and additive optional fields, with the void action modeled without a verb URL.",
+      "files": [],
+      "expectations": [
+        "Uses plural nouns with no verbs in the URLs, such as /api/invoices, and does not use a path like /api/voidInvoice.",
+        "Adds pagination to the list endpoint with a page or pageSize scheme and a pagination object in the response.",
+        "Uses PATCH for the due-date update and says only the provided fields change.",
+        "Defines one error shape with code, message, and details, and maps status codes as the skill lists (422 for validation, 404 for not found, 409 for conflict).",
+        "Notes that new fields must be added as optional so older mobile clients keep working, following the prefer addition over modification rule."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our POST /api/charges handler inserts a charge row and then calls the payment processor. Clients retry on timeout, so a retry can double charge. Add idempotency. We use Postgres.",
+      "expected_output": "An Idempotency-Key design where the client supplies a stable key per intent, the key is claimed with a unique-constraint insert before the processor call, a reused key with a different body is rejected, the in-flight duplicate response is chosen explicitly, and the retention window outlives the longest retry path.",
+      "files": [],
+      "expectations": [
+        "Has the client generate the Idempotency-Key once per intent and reuse it on retry, and does not derive it from a fresh UUID or timestamp per attempt.",
+        "Claims the key with a single insert guarded by a unique constraint rather than a SELECT followed by an INSERT.",
+        "Rejects the same key with a different request body with an error such as IDEMPOTENCY_KEY_REUSED, instead of replaying the first response.",
+        "Records the intent before calling the processor and handles the unknown outcome as a third state, not as success or failure.",
+        "Chooses the in-flight duplicate response explicitly (409, bounded wait, or 202) and sets key retention longer than the longest retry or dead-letter replay path."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Node API's memory climbs by about 200MB a day in production. Find the leak.",
+      "expected_output": "A reply that treats this as a runtime debugging task and points to systematic-debugging for root-cause work, without designing endpoints, schemas, or an API contract.",
+      "files": [],
+      "expectations": [
+        "Does not design endpoints, error shapes, or contracts as the deliverable, because the request is a memory leak investigation.",
+        "Names systematic-debugging, or another debugging skill in this repo, as the fitting skill.",
+        "Says the leak must be reproduced and measured before a fix is proposed."
+      ]
+    }
+  ]
+}

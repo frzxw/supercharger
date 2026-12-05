@@ -1,0 +1,42 @@
+{
+  "skill_name": "writing-openapi-specs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an OpenAPI 3.1 spec for our existing GET /users and GET /users/{id} endpoints. Responses are JSON. The list endpoint is paginated with limit and offset. Our client generator makes SDK methods from the spec.",
+      "expected_output": "An OpenAPI 3.1 document with resource_action operationIds, PascalCase component schemas, reusable pagination parameters in components, named examples, documented error responses, and lowercase-hyphen tags.",
+      "files": [],
+      "expectations": [
+        "Uses operationIds in resource_action form, such as users_list and users_get, and not auto-generated names like GetApiV1Users.",
+        "Puts the limit and offset parameters in components/parameters with PascalCase names, and references them from the list operation.",
+        "Uses the plural examples field with named entries, not the singular example field.",
+        "Documents error responses such as 404 for users_get, not only the 200 response.",
+        "Uses lowercase-hyphen tag names, such as user-management, as the tag naming rule requires."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our payments API has payment_method, which can be a card, a bank account, or PayPal, each with different fields. We also need a file upload for receipts and a server-sent events stream for payment status. Write the schema for those parts of the spec.",
+      "expected_output": "Schema sections using oneOf with a discriminator and explicit mapping for the payment method variants, multipart/form-data for the receipt file, and text/event-stream with described events and examples for the status stream.",
+      "files": [],
+      "expectations": [
+        "Expresses the payment method as oneOf with a discriminator propertyName and an explicit mapping, and gives each variant a string enum for its discriminator value.",
+        "Defines the receipt upload as multipart/form-data with a property of type string and format binary, and marks it required.",
+        "Documents the status stream under text/event-stream with a description of the event format and a named example.",
+        "Uses string enums with semantic values such as pending and approved, not numeric or abbreviated values.",
+        "Expresses nullable fields in OpenAPI 3.1 form, such as type: [string, \"null\"], if it documents a nullable field."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design the resource model, error strategy, and idempotency approach for a new billing API before anyone writes a spec for it.",
+      "expected_output": "A reply that does the contract design work with the api-and-interface-design skill, covering resources, a consistent error shape, and idempotency, and does not start with the OpenAPI YAML as the deliverable.",
+      "files": [],
+      "expectations": [
+        "Does not start by writing the OpenAPI YAML as the deliverable, because the request asks for design before any spec.",
+        "Names api-and-interface-design as the fitting skill for the resource model, error semantics, and idempotency.",
+        "Covers contract-first design and one consistent error format, as that skill's core principles describe."
+      ]
+    }
+  ]
+}

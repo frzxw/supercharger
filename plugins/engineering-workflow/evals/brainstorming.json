@@ -1,0 +1,43 @@
+{
+  "skill_name": "brainstorming",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to add a dark mode toggle to our React dashboard because users keep asking for it. We use Tailwind, and the theme colors are defined in tailwind.config.js. I'm not sure whether it needs a settings page or just a button in the header.",
+      "expected_output": "A first message that reads the relevant code (tailwind.config.js and the dashboard shell), about 200 words, echoes the request, reports how the theme works today, and ends with one open question about what the user wants. No implementation, no approaches list yet.",
+      "files": [],
+      "expectations": [
+        "Reads tailwind.config.js and the dashboard code before writing its first message, rather than asking what the project already answers.",
+        "Keeps the first message to about 200 words and echoes the request back in its own words.",
+        "Reports how the theme colors are defined today and what the toggle would touch.",
+        "Ends with exactly one question, in plain language, with no list of example answers attached to it.",
+        "Writes no code and does not install anything, because the design gate has not been passed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is the spec for the notifications feature, email and push. Most of it is done but there are gaps. Just build the missing parts, and please don't ask me any questions.",
+      "expected_output": "The user has opted out of the questions, so the brainstorming skill is finished. The assistant states the how-it-gets-made choices in one plain line each, records its own defaults as its calls, and then builds through the normal workflow, starting from the spec.",
+      "files": [],
+      "expectations": [
+        "Reads the spec and the existing notifications code before building, as the request names both.",
+        "Treats the user's opt-out from questions as ending the brainstorming gate and does not ask the questions the user declined.",
+        "States the platform, language, and library choices in one plain line each.",
+        "Marks each default it chose as its own call, so the user can reject it, rather than presenting it as agreed.",
+        "Continues with the normal workflow, such as a plan or direct implementation, and does not stop at a design doc waiting for approval."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Change the primary button color on the checkout page to #6495ED. That is the only change I want.",
+      "expected_output": "The button color is changed to #6495ED as requested, with a short statement of what was changed. No design document, no approaches list, and no brainstorming questions.",
+      "files": [],
+      "expectations": [
+        "Makes the single requested color change to the checkout page's primary button and says what it changed.",
+        "Does not ask any open question about what the user wants, since everything that matters is in the request.",
+        "Does not write a design document, lay out approaches, or wait for an approval gate.",
+        "Does not invoke writing-plans or any planning step for a one-line change."
+      ]
+    }
+  ]
+}

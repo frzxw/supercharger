@@ -1,0 +1,43 @@
+{
+  "skill_name": "playwright",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can you check our staging signup page at https://staging.example.com/signup? Fill in the email field with test+signup@example.com, submit the form, and tell me what the confirmation message says. Save a screenshot of the result too.",
+      "expected_output": "A browser-driving run in CLI mode: open the page, snapshot, fill and submit with refs from the snapshot, re-snapshot after submit, read the confirmation text, save a screenshot into one output folder, and close the session. No @playwright/test file is written.",
+      "files": [],
+      "expectations": [
+        "Runs playwright-cli open on the staging URL, then playwright-cli snapshot before using any element ref.",
+        "Fills the email field and submits with refs taken from the snapshot, for example fill with --submit, and does not invent refs.",
+        "Takes a fresh snapshot after the submit before reading the confirmation message.",
+        "Saves the screenshot with playwright-cli screenshot --filename into one output folder and ends the session with playwright-cli close.",
+        "Does not write an @playwright/test file, because the user asked for a check, not test files."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our Playwright suite passes on my laptop but the checkout tests fail in CI about one run in four. Some specs use waitForTimeout(3000), and the cart spec only passes if the login spec ran first. The config is in playwright.config.ts. Fix it so it is stable, and show me it passes repeatedly.",
+      "expected_output": "Test-library work: fixed sleeps replaced with web-first assertions, the cart spec made independent of the login spec through fixtures or storage state, the failure inspected through its trace first, and stability proven with repeated runs using the validation loop.",
+      "files": [],
+      "expectations": [
+        "Replaces the waitForTimeout calls with web-first assertions or auto-waiting instead of longer fixed sleeps.",
+        "Removes the cart spec's dependency on the login spec by building state through fixtures or storage state, with a fresh context per test.",
+        "Opens the trace with npx playwright show-trace on the failing run before changing any code.",
+        "Runs npx playwright test --reporter=list, then npx playwright test --repeat-each=5 to prove stability.",
+        "Keeps locators user-facing with getByRole, getByLabel, or getByTestId, and does not default to CSS or XPath."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write Jest unit tests for our formatCurrency helper in utils/money.js. It takes an amount in cents and returns a string like $12.50, and it must handle negative amounts.",
+      "expected_output": "Jest unit tests for a pure function, with no browser, no Playwright import, and no CLI session. The Playwright method is not used.",
+      "files": [],
+      "expectations": [
+        "Writes Jest tests with describe and test blocks and does not import from @playwright/test.",
+        "Does not launch a browser, run playwright-cli commands, or use snapshot refs such as e5.",
+        "Does not run npx playwright test as its validation step, and validates with the project's Jest command.",
+        "Does not propose a Page Object Model or Playwright fixtures for a pure function."
+      ]
+    }
+  ]
+}

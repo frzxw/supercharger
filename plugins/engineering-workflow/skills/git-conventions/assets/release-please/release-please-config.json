@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": true,
+  "changelog-sections": [
+    { "section": "Added", "type": "feat" },
+    { "section": "Fixed", "type": "fix" },
+    { "section": "Changed", "type": "perf" },
+    { "section": "Changed", "type": "refactor" },
+    { "hidden": true, "section": "Documentation", "type": "docs" },
+    { "hidden": true, "section": "Styles", "type": "style" },
+    { "hidden": true, "section": "Tests", "type": "test" },
+    { "hidden": true, "section": "Builds", "type": "build" },
+    { "hidden": true, "section": "Continuous Integration", "type": "ci" },
+    { "hidden": true, "section": "Chores", "type": "chore" },
+    { "section": "Removed", "type": "revert" }
+  ],
+  "packages": {
+    ".": {
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [],
+      "release-type": "node",
+      "versioning": "default"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "skill_name": "dispatching-parallel-agents",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "After the refactor I have three test files failing for unrelated reasons: auth/login.test.ts fails on token expiry, export/csv.test.ts fails on UTF-8 encoding of headers, and media/resize.test.ts returns the wrong image dimensions. They share no state or helpers. Can you fix all three?",
+      "expected_output": "Three scoped subagent tasks, one per test file, dispatched together, each with pasted errors, constraints, and a required summary, followed by a review of the returned summaries, a conflict check, and a full suite run before integrating.",
+      "files": [],
+      "expectations": [
+        "Groups the failures by what is broken and writes one focused agent task per independent domain, one per test file, rather than a single 'fix all the tests' agent.",
+        "Pastes the actual error messages and test names into each agent prompt, not only the file name.",
+        "Gives each agent an explicit constraint such as 'Do NOT change other code' and asks for a returned summary of what was found and changed.",
+        "Issues all three subagent dispatches in the same response so they run in parallel.",
+        "After the agents return, reviews each summary, checks for conflicting edits, and runs the full suite before integrating all changes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Four things are red after I bumped the ORM version: two payment tests in payments/ledger.test.ts that look like the same race condition, one email template test, and a snapshot test for the dashboard. Get agents on all of it at once so I'm not waiting around. I don't know which of these are related.",
+      "expected_output": "A stated grouping of the four failures, with the two ledger failures kept in one investigation, and any truly independent failures dispatched in parallel, or the whole set investigated together if the ORM bump is the shared cause.",
+      "files": [],
+      "expectations": [
+        "Keeps the two ledger race-condition failures together in one agent scope rather than splitting them, because related failures can share one root cause.",
+        "Checks whether the four failures are related to the ORM bump before dispatching, and says that failures which are related should be investigated together rather than in parallel.",
+        "Does not dispatch agents that would edit the same files or use the same resources, and names any shared state it finds.",
+        "Explains in its reply which grouping it chose and why, instead of asserting that all four are independent."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a migration plan for moving users.created into users.created_at_utc: add the new column, backfill it from the old one, then drop the old column. Each step needs the previous one finished.",
+      "expected_output": "A sequential three-step migration plan worked in order in one session, with no subagent dispatch, and a brief reason that parallel agents do not fit because each step depends on the one before.",
+      "files": [],
+      "expectations": [
+        "Does not dispatch parallel subagents for the three steps, because each step depends on the one before it.",
+        "Orders the work as sequential steps, with the backfill waiting on the column addition and the drop waiting on the backfill.",
+        "Names the reason for sequential execution, citing the skill's 'Don't use when' rule that sequential dependencies or shared state rule out parallel agents.",
+        "Does not apply the dispatch-then-integrate pattern or the agent-prompt structure to this task."
+      ]
+    }
+  ]
+}

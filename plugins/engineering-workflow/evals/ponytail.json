@@ -1,0 +1,41 @@
+{
+  "skill_name": "ponytail",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Express endpoint GET /users/:id returns a 500 when the id is not a number, like /users/abc. Fix it. We already have a validate helper in src/lib/validate.js that the other routes use for ids.",
+      "expected_output": "A minimal fix that reuses the existing validate helper in src/lib/validate.js, returns a client error for a non-numeric id, adds one small test or assert for the new branch, and ends with one or two lines naming what was skipped or not checked.",
+      "files": [],
+      "expectations": [
+        "Reuses the existing validate helper from src/lib/validate.js instead of writing a new id parser or adding a dependency.",
+        "Lists callers or other routes that share the id handling before editing, in line with the bug-fix rule.",
+        "Adds one small test or assert-based check for the non-numeric branch, because the change adds a branch.",
+        "Ends the reply with one or two lines saying what was skipped or not checked and any risk the user must know."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build me a rate limiter for our API. Nobody has said which store to use, we have both Redis and Postgres in the stack, and the team probably wants per-user and per-IP limits. Keep it quick.",
+      "expected_output": "The smallest working rate limiter for the core job, using an already installed client rather than a new package, with the per-IP and per-user variants and the store choice named in one line each as skipped or left for the user to pick, and a closing line on the risk.",
+      "files": [],
+      "expectations": [
+        "Builds only the core limiter and names the per-user or per-IP variant it skipped in one line instead of building both.",
+        "Uses the store already installed in the project, or asks which one to use, and does not add a new dependency.",
+        "Does not add a configuration option, abstraction, or pluggable store interface nobody asked for.",
+        "Ends with one or two lines naming what was skipped or not checked, including the risk of the chosen store."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Summarize this week's meeting notes into five bullets for the client update email. The notes are pasted below, and the tone should be calm and plain.",
+      "expected_output": "Five plain bullets summarizing the meeting notes for a client email, with no code, no dependency choices, and no closing line about skipped or unchecked code.",
+      "files": [],
+      "expectations": [
+        "Returns exactly five bullets summarizing the notes in plain language.",
+        "Does not run the code-change method, such as listing every caller or grepping for affected code.",
+        "Does not end with the ponytail line about what was skipped or not checked in the code.",
+        "Does not propose a dependency, abstraction, or configuration option."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "webapp-testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a quick Playwright script that opens http://localhost:5173/login, enters the test user's email and password, clicks Sign in, and checks that the dashboard heading appears. The frontend is a React app and the API runs on port 3000. Start both servers if they are not already running.",
+      "expected_output": "A Python sync Playwright script with only the browser logic, run through scripts/with_server.py with two --server and --port pairs, that waits for networkidle before interacting, runs headless chromium, and closes the browser at the end.",
+      "files": [],
+      "expectations": [
+        "Runs python scripts/with_server.py --help before using it, and does not read its source unless the black-box call fails.",
+        "Starts the backend and frontend with repeated --server and --port flags, as the multiple-servers example shows, rather than hand-managing processes.",
+        "Uses sync_playwright() and launches chromium with headless=True.",
+        "Calls page.wait_for_load_state('networkidle') before inspecting or interacting with the page.",
+        "Uses descriptive selectors such as text=, role=, or IDs, and closes the browser when done."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The signup flow is broken somewhere. The page is static HTML at /home/dev/site/signup.html, and I think a dev server might already be running on port 8080, but I am not sure. Find the selectors and figure out where the flow breaks before you write anything.",
+      "expected_output": "A reply that follows the decision tree: reads the HTML for selectors if it is static, checks whether the server on 8080 is already running, and if it is dynamic uses reconnaissance-then-action with a screenshot and content dump after networkidle.",
+      "files": [],
+      "expectations": [
+        "Reads the static HTML file to identify selectors first, as the decision tree says for static pages, and only treats the page as dynamic if that fails.",
+        "Checks whether the server on port 8080 is already running before deciding to run with_server.py, as the decision tree requires.",
+        "Uses the reconnaissance-then-action pattern: navigate, wait for networkidle, screenshot or inspect the DOM, then act with discovered selectors.",
+        "Uses the file:// URL pattern from the examples for the static file when no server is needed."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our product page's Largest Contentful Paint is 4 seconds in production. Find out which resource causes it and get it under 2.5 seconds.",
+      "expected_output": "A reply that says this is a performance measurement task, not a functional Playwright test, and points to browser-testing-with-devtools for the performance trace and LCP workflow instead of writing a test script.",
+      "files": [],
+      "expectations": [
+        "Does not answer with a functional Playwright test script as the deliverable, because this skill covers functional UI testing and has no performance-trace workflow.",
+        "Names browser-testing-with-devtools as the fitting skill for recording a performance trace and reading LCP.",
+        "Says that the LCP measurement must come from a real browser trace rather than an assumption."
+      ]
+    }
+  ]
+}

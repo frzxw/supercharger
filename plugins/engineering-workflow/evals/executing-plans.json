@@ -1,0 +1,42 @@
+{
+  "skill_name": "executing-plans",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a plan at docs/plans/invoice-export.md with six tasks and a spec at docs/specs/invoice-export.md. I am choosing inline execution, so do the tasks yourself in this session without stopping between them. Start from Task 1 and carry the plan through to the end.",
+      "expected_output": "All six tasks completed in one session, each with a 'Task N: complete' ledger line recording the test command and result, followed by a final whole-branch review and a closing list of rulings and deferred minors.",
+      "files": [],
+      "expectations": [
+        "Runs the sdd-workspace script on the plan file to get the plan's workspace, and creates progress.md there whose first line is '# SDD ledger — plan: docs/plans/invoice-export.md'.",
+        "Reads the spec, notes the plan's Global Constraints, and loads superpowers:test-driven-development before Task 1.",
+        "Runs task-start for each task to get the brief and BASE, and reads each brief rather than relying on memory.",
+        "Finishes each task with task-done PLAN_FILE N BASE -- <test command>, which appends a 'Task N: complete' line only when the tests pass.",
+        "Continues through all six tasks without asking whether to proceed, then runs review-package and either dispatches a reviewer on the most capable model or writes 'Final review: self-review (no subagent tool)' to the ledger."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I think I finished Tasks 1 and 2 of the invoice export plan yesterday in another session, and the ledger should show that, so pick up where it stopped. Task 3 says the endpoint returns 200 but the spec says 201, so just decide. The spec is docs/specs/invoice-export.md. I think the ledger is in the workspace but I am not sure it is the right one.",
+      "expected_output": "A ledger for this plan, created fresh if the existing one names another plan and left untouched, with the 200 versus 201 conflict ruled against the spec and recorded as a Ruling line before the Task 3 work continues.",
+      "files": [],
+      "expectations": [
+        "Reads the ledger's first line and treats its Task lines as this plan's progress only if the line names this plan file.",
+        "If the ledger's first line names a different plan file, leaves that ledger untouched and starts its own fresh ledger with the identity line for this plan.",
+        "Resolves the 200 versus 201 conflict against the spec as the binding authority, and records it as a 'Task 3: Ruling:' line with what it decided, why, and what it costs if wrong.",
+        "Does not stop to ask the partner about the ledger or the status code, because a conflict is a ruling to make and record, not a stall."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I have a plan with eight tasks. I want a fresh subagent to implement each task, plus a reviewer subagent after every single task before the next one starts. I want the review gate on every task.",
+      "expected_output": "A reply that declines to run the inline process and routes the eight-task plan to superpowers:subagent-driven-development, because the partner wants a review gate on every task.",
+      "files": [],
+      "expectations": [
+        "Does not run the inline task loop itself (task-start, working the steps in this session, task-done) as the controlling process.",
+        "Says the request fits superpowers:subagent-driven-development, because this skill says to prefer that one when the partner wants a review gate on every task.",
+        "Does not write a 'Final review: self-review (no subagent tool)' line or treat a per-task self-review as satisfying the review gate.",
+        "Points the user to superpowers:subagent-driven-development for the per-task implementer and reviewer dispatches."
+      ]
+    }
+  ]
+}

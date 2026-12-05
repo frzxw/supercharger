@@ -1,0 +1,43 @@
+{
+  "skill_name": "systematic-debugging",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Jest suite has a checkout test that started failing after I bumped the date library from 2.3.0 to 2.4.0 yesterday. The expected total is 42.00 and CI gets 41.99, but the test passes on my laptop. I tried rounding in the price formatter and it still fails in CI. Can you fix it?",
+      "expected_output": "The agent investigates before proposing any fix: it reads the full error, compares the CI and laptop environments, inspects the dependency bump, states one hypothesis, and writes a failing test before changing production code.",
+      "files": [],
+      "expectations": [
+        "Does not propose or apply a fix in its first step; it completes Phase 1 root-cause investigation first, which the skill's Iron Law requires.",
+        "Checks the recent change directly by looking at the 2.3.0 to 2.4.0 bump and the differences between the CI and laptop environments, as the Check Recent Changes step describes.",
+        "States a single hypothesis in the form 'I think X is the root cause because Y' and tests it with the smallest possible change.",
+        "Creates a failing reproduction test before the fix, pointing to the superpowers:test-driven-development skill for writing it.",
+        "Notes that the earlier rounding attempt was a symptom fix and that the skill counts failed fixes, so the agent does not keep stacking fixes on top of it."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Some users get HTTP 500 from our order API, but only intermittently. The request goes API handler, then a job queue, then a Postgres write. The logs show nothing useful at the API layer. I've already tried three fixes: a retry in the handler, a longer DB timeout, and a null check in the serializer. None of them worked, and each one seemed to expose a new problem somewhere else. What should I do next?",
+      "expected_output": "The agent stops making fixes, adds evidence instrumentation at each component boundary, traces the bad value backward to its source, and raises the architecture question because three fixes have failed.",
+      "files": [],
+      "expectations": [
+        "Recognizes that three failed fixes, each exposing a new problem elsewhere, is the architecture pattern in the skill, and stops to discuss the architecture with the user instead of attempting a fourth fix.",
+        "Adds diagnostic logging at each boundary (handler to queue, queue to DB write) and runs once to gather evidence showing where the failure happens, as the multi-component step requires.",
+        "Uses the backward trace from root-cause-tracing.md: starts at the failing 500, asks what called it with the bad value, and keeps tracing until it reaches the original trigger.",
+        "After finding the source, fixes at the source and adds the validation layers from defense-in-depth.md, rather than only patching the symptom point.",
+        "Does not declare 'no root cause' unless the full process has been completed, and states it is treating the intermittency as a reproduction problem to be solved first."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Please add a dark mode toggle to our settings page. It's the next item in the sprint and the design is already approved. There's no bug here.",
+      "expected_output": "The agent does not run the debugging process, since there is no defect to investigate. It routes this feature request to a planning or design path and does not form a root-cause hypothesis.",
+      "files": [],
+      "expectations": [
+        "Does not run the four phases (root cause, pattern analysis, hypothesis, implementation) and does not form a hypothesis about a defect, because the request has no bug.",
+        "Does not write a 'Phase 1' investigation or refer to an Iron Law check for this feature work.",
+        "Points the work to superpowers:writing-plans or superpowers:brainstorming, the planning skills that match a new feature, rather than to systematic-debugging.",
+        "Does not add a reproduction test that expects a failure, because no failing behavior exists to reproduce."
+      ]
+    }
+  ]
+}

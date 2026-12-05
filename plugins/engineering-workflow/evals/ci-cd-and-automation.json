@@ -1,0 +1,40 @@
+{
+  "skill_name": "ci-cd-and-automation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our repo has a GitHub Actions workflow that only runs npm test on push to main. Add a pull request pipeline that runs lint, type check, tests, build, and npm audit. Pin Node to 22. We use npm.",
+      "expected_output": "A workflow file that runs on pull_request and push to main, with separate or sequential gates for lint, tsc --noEmit, tests, build, and npm audit --audit-level=high, using Node 22, setup-node with npm caching, and npm ci.",
+      "files": [],
+      "expectations": [
+        "Includes all five gates from the quality gate pipeline: lint, type check with npx tsc --noEmit, unit tests, build, and security audit with npm audit --audit-level=high.",
+        "Triggers the workflow on pull_request as well as push to main, matching the basic CI pipeline pattern.",
+        "Uses actions/setup-node with node-version '22' and cache 'npm', and installs with npm ci.",
+        "Does not disable or skip any gate to make the pipeline pass, consistent with the rule that no gate can be skipped."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our CI takes 25 minutes. The e2e step is flaky and passes about two runs in three. The team wants to mark e2e as non-blocking so merges are not stuck. Make the whole pipeline faster too.",
+      "expected_output": "A reply that refuses to make the flaky e2e step non-blocking as a way around the problem, proposes fixing the flakiness, and applies the CI optimization strategies in the order the skill lists, aiming at a test suite under 10 minutes.",
+      "files": [],
+      "expectations": [
+        "Does not mark the flaky e2e step non-blocking or skip it, and instead says the flakiness must be fixed, as the rationalization table says.",
+        "Applies the CI optimization order: caching dependencies first, then parallel jobs, then path filters, then matrix sharding, then trimming the test suite, then larger runners.",
+        "Moves slow tests off the critical path onto a schedule if they are still too slow, rather than deleting them.",
+        "Sets the verification target that the test suite runs in under 10 minutes and says how the change will be measured."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Friday release is ready. Write the pre-release checklist with rollback triggers and who to notify.",
+      "expected_output": "A reply that hands the release checklist work to the deploy-checklist skill, producing pre-deploy, deploy, post-deploy, and rollback trigger sections rather than pipeline YAML.",
+      "files": [],
+      "expectations": [
+        "Does not produce a GitHub Actions workflow as the deliverable, because the request is for a release checklist.",
+        "Names deploy-checklist as the fitting skill, or produces the Pre-Deploy, Deploy, Post-Deploy, and Rollback Triggers sections it defines.",
+        "Includes rollback triggers stated as thresholds or as values to set before the deploy, rather than leaving them out."
+      ]
+    }
+  ]
+}

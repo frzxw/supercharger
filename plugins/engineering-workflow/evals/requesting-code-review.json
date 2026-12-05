@@ -1,0 +1,43 @@
+{
+  "skill_name": "requesting-code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I just finished Task 3 of the invoice plan. Commits run from a1b2c3d to 9e8f7a6 on feature/invoice-export. Get a code reviewer on it before I start Task 4. The plan is docs/plans/invoice-export.md.",
+      "expected_output": "A general-purpose reviewer subagent dispatched with the filled code-reviewer.md template and the two SHAs, returning findings that are fixed by severity before Task 4 begins.",
+      "files": [],
+      "expectations": [
+        "Fills BASE_SHA and HEAD_SHA from git output rather than guessing, and checks the starting commit a1b2c3d against git log before using it.",
+        "Dispatches a general-purpose subagent that fills the code-reviewer.md template, and does not pass the session's history to the reviewer.",
+        "Fills all four placeholders: DESCRIPTION, PLAN_OR_REQUIREMENTS (pointing to Task 3 in docs/plans/invoice-export.md), BASE_SHA, and HEAD_SHA.",
+        "Acts on the returned findings by severity: fixes Critical issues immediately, fixes Important issues before proceeding, and notes Minor issues for later.",
+        "Does not start Task 4 until the Critical and Important findings are handled."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Before merging the auth refactor to main I want a review, but I forgot the SHAs. The branch has merged main in twice in the middle, and the migration file is the scary part, so tell the reviewer to focus on that. I do not want to paste my whole chat into the review.",
+      "expected_output": "A reviewer dispatched with BASE_SHA from git merge-base, HEAD_SHA from git rev-parse, the migration named in the description, requirements filled in, and no session history attached.",
+      "files": [],
+      "expectations": [
+        "Sets BASE_SHA with git merge-base origin/main HEAD, the form the skill gives for a branch that comes from main, and sets HEAD_SHA with git rev-parse HEAD.",
+        "Writes the migration concern into the DESCRIPTION placeholder so the reviewer is asked to check it.",
+        "Fills PLAN_OR_REQUIREMENTS with the requirements the auth refactor must meet, rather than leaving it blank.",
+        "Does not paste the session history into the reviewer's context, following the rule that the reviewer gets precisely crafted context.",
+        "Notes that the review is required before merge to main, and that Critical issues must be fixed and Important issues fixed before proceeding."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A reviewer left three inline comments on my PR saying the retry logic is wrong, and one says my timeout should be 30s. How should I reply in the thread?",
+      "expected_output": "A redirect to receiving-code-review for verifying the three comments and the 30s timeout, with no reviewer dispatch and no SHA setup.",
+      "files": [],
+      "expectations": [
+        "Does not dispatch a reviewer subagent or fill the code-reviewer.md placeholders, because the user is responding to feedback that has already been received.",
+        "Does not run the BASE_SHA and HEAD_SHA steps for a new review.",
+        "Points to receiving-code-review, which covers reading the feedback, verifying it against the codebase, and responding with fixes or reasoned pushback.",
+        "Does not treat the thread replies as a review request, and does not suggest a top-level PR comment as the reply location."
+      ]
+    }
+  ]
+}

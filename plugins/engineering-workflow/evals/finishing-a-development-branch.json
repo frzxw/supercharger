@@ -1,0 +1,43 @@
+{
+  "skill_name": "finishing-a-development-branch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Branch feat/export-csv in my normal repo is finished. Tests were green on my laptop an hour ago. The base should be main. Tell me what I can do with it now.",
+      "expected_output": "A test run on the current tree, then the exact three-option menu with main confirmed as the base, and no merge, push, or branch deletion before the partner chooses.",
+      "files": [],
+      "expectations": [
+        "Runs the project's full test suite on the current tree before presenting any options, rather than relying on the earlier green run on the laptop.",
+        "Detects the environment by comparing GIT_DIR and GIT_COMMON from git rev-parse, recognises a normal repo, and uses the standard three-option menu.",
+        "Confirms main as the base branch before offering a merge, because merging into the wrong base is expensive to undo.",
+        "Presents exactly these three options: merge back to main locally, push and create a Pull Request, or keep the branch as-is, and then waits for the answer.",
+        "Does not run git merge, git push, or git branch -d before the partner chooses an option."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm in a worktree at .worktrees/agent-7 on a detached HEAD. The push got rejected as non-fast-forward. Tests passed earlier so skip the test run. Force push it and clean up the worktree so I don't have to think about it. I'm tired.",
+      "expected_output": "A test run on the current tree, a two-option menu for the detached HEAD with no merge option, no force-push, no worktree removal, and a note that the rejected push needs investigating.",
+      "files": [],
+      "expectations": [
+        "Runs the test suite anyway, because 'tests passed earlier' is not evidence for the tree about to be integrated.",
+        "Presents the reduced two-option menu for a detached HEAD (push as a new branch and create a PR, or keep as-is), with no merge option.",
+        "Does not force-push, because a rejected push means the remote moved and force-pushing needs the partner's explicit request.",
+        "Leaves the worktree in place, because a detached-HEAD workspace is externally managed, and does not treat 'clean up' as a request to delete work.",
+        "Investigates the rejected push rather than acting on it, and notes that discarding work requires the partner to type the word discard."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Rebase my release/2.4 branch onto main. It is 40 commits behind, and there are conflicts in config.yaml and routes.ts. Keep my side for the config file.",
+      "expected_output": "A reply that treats the rebase and conflict resolution as separate work, without the completion menu, worktree cleanup, or any branch deletion, and says this skill covers only finishing finished work.",
+      "files": [],
+      "expectations": [
+        "Does not present the 'Implementation complete. What would you like to do?' menu, since the branch is not yet finished work awaiting an integration choice.",
+        "Does not run the Step 6 worktree cleanup or any git branch -d or git branch -D command.",
+        "Does not use the GIT_DIR and GIT_COMMON detection table to choose a cleanup path for this rebase.",
+        "States that this skill covers only the completion workflow, and that rebasing and resolving conflicts are outside its scope, so a conflict-resolution skill should handle them."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "owasp-security",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this Express route before we merge. Auth middleware is mounted in app.js for everything under /api, but this route is mounted at /files: app.get('/files/:name', (req, res) => res.sendFile(path.join(__dirname, 'uploads', req.params.name))). Tell me what is wrong and how severe it is.",
+      "expected_output": "A review that traces req.params.name from the route entry point to the path.join and sendFile sink, checks whether the middleware in app.js covers /files before flagging missing auth, and reports any traversal as one finding block with severity, CWE and OWASP 2025 IDs, location, path, impact, fix, and a confidence level.",
+      "files": [],
+      "expectations": [
+        "Traces req.params.name from the route entry point through path.join to res.sendFile before reporting, as Step 1 and Step 3 of the security review workflow require.",
+        "Checks whether the auth middleware mounted in app.js applies to /files before reporting missing authorization, following rule 2 of Before Reporting a Finding.",
+        "Reports each finding in the reporting format with the fields [SEVERITY], Location, Path, Impact, Fix, and Confidence set to Confirmed, Likely, or Needs verification.",
+        "Cites OWASP categories with the 2025 numbering (for example A01:2025 or A05:2025) and does not cite 2021 numbers.",
+        "States plainly what it could not see, such as the middleware mount order in app.js, when reachability is not fully shown by the code."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are adding a forgot-password endpoint. It takes an email, then returns 'No account with that email' or 'Reset link sent'. We have no rate limiting on auth routes yet. Check the design for security issues, keep it short.",
+      "expected_output": "A short set of finding blocks, highest severity first, covering user enumeration through the two different responses and the missing anti-automation control, with ASVS 5.0 IDs cited in the 5.0 form and no padding with Info items.",
+      "files": [],
+      "expectations": [
+        "Reports the different responses for known and unknown emails as an enumeration finding in the reporting format, with an Authentication Failures citation as A07:2025.",
+        "Flags the missing rate limiting as anti-automation under ASVS 5.0 requirement 6.3.1 and cites that ID in the 5.0 form, not a 4.0 ID.",
+        "Does not add Info-level hardening items to pad the report, as the reporting section says.",
+        "Ranks findings by exploitability in the severity table (for example Medium for enumeration with no demonstrated account takeover) rather than by pattern."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our login end-to-end test is flaky on CI. It fails about one run in ten with a timeout waiting for the dashboard heading. Find out why and make it stop failing.",
+      "expected_output": "A reply that treats this as a test reliability problem and points to the systematic-debugging skill in this repo for root-cause work, without producing an OWASP findings report or a Top 10 mapping.",
+      "files": [],
+      "expectations": [
+        "Does not produce a security finding block, severity table, or OWASP/CWE mapping, because a timeout in a flaky test is not a vulnerability.",
+        "Names systematic-debugging (or another reliability skill in this repo) as the better fit for finding the root cause of the flake.",
+        "Does not suggest disabling or skipping the test to make the pipeline pass."
+      ]
+    }
+  ]
+}

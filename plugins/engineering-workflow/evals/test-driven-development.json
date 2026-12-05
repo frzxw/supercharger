@@ -1,0 +1,43 @@
+{
+  "skill_name": "test-driven-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a Python function parse_duration(text) that turns strings like '1h30m' or '45s' into a total number of seconds, and returns None for empty input. We use pytest and the repo has about 80 other tests. Build it test-first and tell me when it's done.",
+      "expected_output": "The agent writes one failing pytest test at a time, watches each fail for the right reason, writes the minimal code to pass, refactors only while green, and runs the whole project suite before calling the work done.",
+      "files": [],
+      "expectations": [
+        "Writes a single minimal test with a behavior-describing name (for example, a test that '1h30m' returns 5400) before any implementation code, and does not write the function body first.",
+        "Runs the test before implementing and confirms it fails because the feature is missing, not because of a typo or import error, as the Verify RED step requires.",
+        "Writes the simplest code that makes the test pass, without adding options or features the tests do not ask for, such as YAGNI-style extra parameters.",
+        "Runs the project's full pytest suite rather than only the new test file, and reports any failure it sees by name, as the Verify GREEN section requires.",
+        "Works through the Verification Checklist and runs a mutation check, confirming that a wrong unit multiplier or a missing None return would make at least one test fail."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A bug report says the signup form accepts an empty email address and creates an account. The signup handler has been in production for a year with no tests, and I already fixed the validation line in place this morning. Some of our existing tests mock the database so heavily they barely test anything. Can you write the tests now and make sure the fix is covered?",
+      "expected_output": "The agent treats the already-made fix as untested code, writes a failing regression test for the empty-email bug, derives the expected values by hand, and mocks only the slow or external dependency while keeping the database behavior real.",
+      "files": [],
+      "expectations": [
+        "Says the already-applied validation change is production code written before a failing test, and that the skill's rule is to delete it and start over from the test, rather than keeping it as reference.",
+        "Writes the regression test for empty email first, names the production change that would make it fail, and runs it to show the RED state with the expected message 'Email required'.",
+        "Uses hand-derived literal expectations in the assertions rather than computing the expected value with the code under test, as writing-good-tests.md prescribes.",
+        "Mocks only the slow or external layer, keeps the database write that the duplicate or persistence check depends on real, and does not add assertions that check a mock's existence.",
+        "Adds tests for the existing signup behavior, since the code has no tests, and does not treat the year of untested production code as an exception to TDD."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our OpenAPI generator produced a new client stub file, src/api/generated/client.ts, from openapi.yaml. I just need you to regenerate it after I changed one endpoint's path, then commit it. Please don't overthink this.",
+      "expected_output": "The agent does not start a red-green cycle for generated code. It flags generated code as an exception the skill says to confirm with the partner, then regenerates and verifies the output with a build or check rather than writing tests for the stub.",
+      "files": [],
+      "expectations": [
+        "Does not write a failing test for the generated client stub before regenerating it, because the skill lists generated code as an exception.",
+        "Confirms the generated-code exception with the user, since the skill says exceptions are settled by asking the human partner rather than by the agent deciding alone.",
+        "Does not write or edit production code by hand inside the generated file, and does not keep any hand-written version as a reference.",
+        "Verifies the regenerated file with the project's own build or test command and reports the actual output, rather than claiming success without that run."
+      ]
+    }
+  ]
+}

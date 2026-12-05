@@ -1,0 +1,41 @@
+{
+  "skill_name": "deploy-checklist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We ship release 4.2 of the payments service tomorrow. It includes a database migration that adds a NOT NULL column to refunds, and the new refund flow sits behind the feature flag new-refund-flow. Make the deploy checklist.",
+      "expected_output": "A deploy checklist in the template's Pre-Deploy, Deploy, Post-Deploy, and Rollback Triggers sections, with added migration checks and feature-flag verification steps, and rollback thresholds to be set before the deploy.",
+      "files": [],
+      "expectations": [
+        "Uses the template sections Pre-Deploy, Deploy, Post-Deploy, and Rollback Triggers, with the standard checkbox items.",
+        "Adds migration-specific checks, such as testing the migration and the NOT NULL backfill, as the customization for database migrations describes.",
+        "Adds feature flag verification steps for new-refund-flow, as the customization for feature flags describes.",
+        "Gives rollback triggers as concrete thresholds or marks them as values the team must set before deploy, instead of leaving [X] placeholders unexplained.",
+        "Includes the 15-minute monitoring step for error rates and latency and documents the rollback plan before the deploy."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are making a breaking API change in the orders service: the legacy_total field is being removed, and the release is Thursday. No CI or source control connector is attached to this session, so just give me the steps.",
+      "expected_output": "A checklist that adds consumer notification steps for the breaking change, marks CI and source control items as not verified because no connector is attached, and leaves unknown fields as explicitly marked placeholders.",
+      "files": [],
+      "expectations": [
+        "Adds consumer notification steps, as the customization for a breaking API change describes.",
+        "Marks the CI status and PR approval items as not verified because no CI or source control connector is attached, rather than claiming they passed.",
+        "Decides the rollback triggers before the deploy, as tip 3 says, and states them as items to fill in before Thursday.",
+        "Keeps unknown values as clearly marked placeholders instead of inventing a deployer name, thresholds, or dates."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up a GitHub Actions workflow that runs our lint, tests, and build on every pull request.",
+      "expected_output": "A reply that treats this as pipeline setup and hands it to ci-cd-and-automation, with a workflow file as the deliverable and no release checklist.",
+      "files": [],
+      "expectations": [
+        "Does not produce a deploy checklist or rollback trigger list as the deliverable, because the request is for CI pipeline setup.",
+        "Names ci-cd-and-automation as the fitting skill, or produces a workflow file that runs on pull_request.",
+        "Keeps the gates to lint, tests, and build as the user asked, without adding production deploy steps."
+      ]
+    }
+  ]
+}
