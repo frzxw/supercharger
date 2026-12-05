@@ -1,0 +1,41 @@
+{
+  "skill_name": "video-sound",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm making a 20-second launch video with a voiceover, a music bed and a sound effect on each feature reveal. Plan the sound before I generate any picture. What do I write first, and what are the loudness targets?",
+      "expected_output": "A reply that starts with sound/brief.md and sound/plan.md, lays out the beat-by-beat plan with time | picture | voice | music | effects | ambience | silence columns, picks 3-6 accent moments and one silence, targets -14 LUFS for social and YouTube, and stops for the user to review the plan before generation.",
+      "files": [],
+      "expectations": [
+        "Writes sound/brief.md and sound/plan.md before any picture is generated.",
+        "Lays out plan.md with the columns time | picture | voice | music | effects | ambience | silence.",
+        "Chooses 3-6 accent moments and one silence, and stops for the user to see plan.md and lines.md.",
+        "Sets the loudness target at -14 LUFS for social and YouTube, as in the platform table of the brief step.",
+        "Keeps the music at least 10 dB under the voice in the 300 Hz-4 kHz band."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My ElevenLabs v4 voiceover sounds rushed. I tried adding breath tags like [breath] and the model read them aloud, which sounded worse. I also made a music bed with the model and it came back 29 seconds long instead of 20. How do I fix both?",
+      "expected_output": "A reply that uses each model's documented tag syntax from references/voice.md, never SSML break tags on Eleven v4 or v3, transcribes the takes to find dropped or invented words, and handles the music length in the edit by cutting on a bar line rather than in the prompt.",
+      "files": [],
+      "expectations": [
+        "Says to use the tag syntax documented for that model in references/voice.md, and never SSML break tags on Eleven v4 or v3.",
+        "Says to transcribe each take with word timestamps and re-render only the lines that have dropped or invented words.",
+        "Says the tempo, key, instruments and order go in the music prompt, while stops, drops and the exact length are made in the edit.",
+        "Makes the 29-second bed fit by cutting on a bar line, and does not ask the model again for a length it cannot hold."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I have a 40-minute screen recording with a lot of dead air between sections. Cut out the silences and the long pauses so it runs tighter.",
+      "expected_output": "A reply that routes the request to the editorial plugin's edit-footage-with-code skill for removing pauses, and does not run the sound measure, mix or cue sheet steps of this skill.",
+      "files": [],
+      "expectations": [
+        "Does not run sound.py measure, mix, check or preview, and does not write a cues.json for this request.",
+        "Points the pause removal to the editorial edit-footage-with-code skill.",
+        "Does not apply the rule that a person listens and signs off a mix, since no mix is being made."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "sound-design-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm adding sound to a 30-second product launch I built in Remotion. It has cursor clicks, cards that pop in, a counter, a reveal and a logo at the end. I need a plan for which events get sound, the timing, and a final loudness check. Where do I start and in what order?",
+      "expected_output": "A sequenced plan that starts with sfx-cue-map, then timing skills for the cues, then effect-density, sfx-licence-rules, sfx-pass and audio-hierarchy, with the input and output of each step handed on to the next.",
+      "files": [],
+      "expectations": [
+        "Starts the sequence with sfx-cue-map to decide which picture events get a sound.",
+        "Places riser-and-whoosh, ui-click-and-typing and logo-sting in the timing step before the density and licence checks.",
+        "Puts sfx-licence-rules before sfx-pass, so each file's licence is known before the sound pass runs.",
+        "Ends with audio-hierarchy for the measured mix, and names the loudness target it uses.",
+        "Gives an input and an output for each step, in the workflow A form."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm finishing a 2-minute voice-led clinic explainer. The narrator is hard to hear because the background music keeps covering the voice, and the ambience also seems too loud. The picture has lots of small effects, too. Which skills should I use, and why in that order?",
+      "expected_output": "A short routing that names audio-hierarchy for the voice-over-music and ambience levels, effect-density for the number of effects, and earshot for measuring the result, with the reason each one applies.",
+      "files": [],
+      "expectations": [
+        "Routes the voice-over-music problem to audio-hierarchy and cites its 10 dB ducking rule in the 300 Hz-4 kHz band.",
+        "Routes the ambience level to audio-hierarchy, where ambience is the lowest priority.",
+        "Routes the number of small effects to effect-density and cites the about-5-per-10-seconds norm.",
+        "Puts earshot timeline or critique at the end to measure the fixed mix, rather than judging by ear."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design a logo for my coffee brand, with a green bean mark and a serif wordmark.",
+      "expected_output": "A reply that says the sound-design plugin does not design logos and points to a design or visual identity resource, without routing the request to any sound skill or giving sound timing.",
+      "files": [],
+      "expectations": [
+        "Does not route the request to sfx-cue-map, logo-sting or any other sound skill as the answer.",
+        "States that this plugin covers sound for video, UI and motion graphics, not logo or visual design.",
+        "Does not give the 8-20 dB logo level or the 0.2-0.7 s near-silence, which belong to a sound ending, not to a logo design."
+      ]
+    }
+  ]
+}

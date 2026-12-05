@@ -1,0 +1,43 @@
+{
+  "skill_name": "audio-hierarchy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm cutting a 45-second product explainer. A voiceover runs the whole time over an upbeat music bed, with a click on each feature card and a whoosh on the logo. On my laptop speakers the music swamps the voice in the middle section. Give me the priority order, a level plan that keeps the voice clear, and the loudness target to export at.",
+      "expected_output": "A priority order of voice, then key SFX, then music, then ambience, with a ducking plan that keeps the music at least 10 dB under the voice in the 300 Hz-4 kHz band, a -14 LUFS integrated export target with true peak at or below -1 dBTP, and a sound plan laid out as a table.",
+      "files": [],
+      "expectations": [
+        "States the priority order as voice, then key SFX, then music, then ambience.",
+        "Requires the music to sit at least 10 dB under the voice in the 300 Hz-4 kHz band.",
+        "Specifies ducking that goes fast down and releases slowly back up.",
+        "Gives -14 LUFS integrated with true peak at or below -1 dBTP as starting values for web, and says to confirm per platform.",
+        "Writes the sound plan as rows of time | picture | voice | music | effects | ambience | silence, written before the picture is locked."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a script but no voice recording yet. My music is a licensed track whose tempo I'm not sure about, and my rain ambience loop is louder than my effects. The client wants the mix to be loud and punchy, and the logo should close the film. Where do I start, and what do I do about the rain?",
+      "expected_output": "A starting order that writes the sound plan before the picture, treats the rain as the lowest-priority layer under music and effects, holds to the -14 LUFS web target rather than chasing a louder master, and says a person must listen before sign-off.",
+      "files": [],
+      "expectations": [
+        "Says the sound plan is written before the picture, using the time | picture | voice | music | effects | ambience | silence layout.",
+        "Places ambience last in the priority order, so the rain loop sits under the voice, key SFX and music.",
+        "Keeps the -14 LUFS target with true peak at or below -1 dBTP and does not recommend raising overall level to meet the 'loud' request.",
+        "States that scripts only measure and a person listens before sign-off.",
+        "Mentions silence only as a deliberate beat before an impact, not as dead air."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "For my 15-second ad, which tempo should I set the music at so the cuts land on the beat grid, and how do I convert BPM into frames for a 30 fps timeline?",
+      "expected_output": "A reply that does not give the voice, key SFX, music and ambience priority or the loudness target, and instead points to the beat-grid skill for converting BPM to frames and cutting on the musical grid.",
+      "files": [],
+      "expectations": [
+        "Does not present the priority order of voice over key SFX over music over ambience as the answer to the tempo question.",
+        "Does not give the -14 LUFS or -1 dBTP delivery target, since the request is about tempo and frames.",
+        "Points the user to the beat-grid skill (editorial plugin) for converting BPM to frames and cutting on the beat, eighth or bar.",
+        "Does not state the 10 dB under-voice ducking rule or the -1 dBTP true-peak ceiling anywhere in the reply."
+      ]
+    }
+  ]
+}

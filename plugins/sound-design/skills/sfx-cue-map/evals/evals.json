@@ -1,0 +1,41 @@
+{
+  "skill_name": "sfx-cue-map",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a code-made launch video in Remotion. A cursor moves to a button, clicks it, a card pops in, a counter lands on 10,000, and a logo closes the film. Which of these get a sound, and where does each sound sit?",
+      "expected_output": "A cue table that gives the cursor move no sound, puts the click on the press frame with release about 85 ms after press, puts the card pop on 50% of its travel, puts the counter's latch or tick on the lock frame, and sends the logo to logo-sting.",
+      "files": [],
+      "expectations": [
+        "Gives the cursor move no sound, because the music carries it.",
+        "Places the click on the press frame, with release about 85 ms after press.",
+        "Places the card pop on 50% of its travel.",
+        "Places a latch or crisp tick on the lock frame of the counter's final value.",
+        "Points the logo ending to the logo-sting skill rather than inventing a sound for it."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My film is 15 seconds long and the picture has about 30 events: two camera zooms, scroll motion, progress bars, a few hard cuts and some hover states. It feels empty, so I want every event to have a sound. Which ones should I cut, and which ones keep a sound?",
+      "expected_output": "A reply that leaves hover, scroll, progress and hard cuts silent, keeps a real swish on the two camera zooms with its apex on the velocity peak, and checks the total count against the effect-density norm.",
+      "files": [],
+      "expectations": [
+        "Leaves hover, scroll and progress events silent, since the music carries them.",
+        "Leaves hard cuts silent.",
+        "Puts a real swish on the camera zooms with the apex on the velocity peak.",
+        "Points to effect-density to check the total count of designed effects against the per-10-seconds norm."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a CSS transition that makes a button's background ease over 200 ms when it is hovered.",
+      "expected_output": "A CSS snippet with a 200 ms transition. It should not contain any sound cue mapping, sound timing or sound level.",
+      "files": [],
+      "expectations": [
+        "Does not map any hover or button event to a sound, the 85 ms click release or the 50%-of-travel pop rule.",
+        "Gives a CSS transition for the 200 ms hover without referring to audio.",
+        "Does not mention the cue table, the velocity-peak rule or any sound level."
+      ]
+    }
+  ]
+}

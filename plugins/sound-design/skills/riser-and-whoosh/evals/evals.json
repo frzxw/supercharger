@@ -1,0 +1,40 @@
+{
+  "skill_name": "riser-and-whoosh",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My hero reveal is a phone that flies in from the left and lands in the centre of the frame, then the title appears. I want tension building into it. Where exactly does the riser end, where does the whoosh apex go, and do I need an impact?",
+      "expected_output": "Timing that ends the riser 30-250 ms before the hit, places the whoosh apex on the velocity peak of the fly-in rather than its start, edits the music so its downbeat lands on the reveal, and adds at most one impact.",
+      "files": [],
+      "expectations": [
+        "Ends the riser 30-250 ms before the hit.",
+        "Places the whoosh apex on the velocity peak of the move, not on its start.",
+        "Edits the music so its downbeat lands on the reveal.",
+        "Adds at most one impact to the hero reveal."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My video is almost all hard cuts between app screens. I put a whoosh on every cut and a riser before each one, and it feels busy. One of my moves is a slow ease-in, so I'm not sure where its velocity peak is. What should I change?",
+      "expected_output": "A reply that removes the whoosh and riser from hard cuts, since hard cuts usually need no sound, and places the whoosh apex on the velocity peak of the ease-in, which lies after its start.",
+      "files": [],
+      "expectations": [
+        "Says hard cuts usually need no sound and removes the whoosh and riser from them.",
+        "Keeps risers only before a hit that matters, rather than before every cut.",
+        "Places the whoosh apex on the velocity peak of the ease-in move, not on the first frame of the move.",
+        "Points to sfx-cue-map to confirm which picture events get a sound at all."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In Premiere, how do I set keyframes so a clip slows to 25 percent speed, holds for two seconds, then snaps back to normal speed on the beat?",
+      "expected_output": "A reply that gives the speed-keyframe steps or points to a speed-ramp resource, and does not apply the riser-end and whoosh-apex timing rules of this skill.",
+      "files": [],
+      "expectations": [
+        "Does not give the 30-250 ms riser-end window or the velocity-peak whoosh rule as the answer.",
+        "Answers with speed-ramp keyframe steps or points to the editorial speed-ramp skill rather than this skill.",
+        "Does not place any riser or whoosh sound in the reply."
+      ]
+    }
+  ]
+}

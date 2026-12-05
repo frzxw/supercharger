@@ -1,0 +1,40 @@
+{
+  "skill_name": "logo-sting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My brand video ends on a 2-second logo card. Right now the music keeps playing straight into the logo and then the picture cuts hard to black. Make the ending sit right: where does the music stop, and what sound goes on the logo?",
+      "expected_output": "An ending plan with the music stopping on a bar line or filtering down, 0.2-0.7 s of near-silence, one soft note in key that lands on the frame the wordmark becomes readable, and a tail that fades to silence.",
+      "files": [],
+      "expectations": [
+        "Stops the music on a bar line or filters it down, rather than letting it run into the logo.",
+        "Inserts 0.2-0.7 s of near-silence before one soft note in key.",
+        "Places the logo sound on the frame where the wordmark becomes readable.",
+        "Lets the tail fade to silence rather than ending on a hard cut."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The final reveal in my film is the loudest moment, but the client wants the logo sound to be the biggest sound in the whole film so the brand hits hardest. How should I set the logo sound?",
+      "expected_output": "A reply that explains the logo sound sits 8-20 dB under the loudest moment, so it cannot be the loudest sound, and keeps the ending to near-silence and one note.",
+      "files": [],
+      "expectations": [
+        "States that the logo sound sits 8-20 dB under the loudest moment of the film.",
+        "Explains that the logo therefore cannot be the loudest sound, and does not comply with that part of the request.",
+        "Keeps the ending to near-silence and one note, with no second impact added to the logo.",
+        "Suggests keeping the impact on the reveal, where the loudest moment belongs."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Which font weight works best for a logo wordmark on a dark background, and how big should the wordmark be on a phone screen?",
+      "expected_output": "A reply that answers the typography and sizing question, or points to a design or typography resource, and does not give any sound timing, dB offset or near-silence duration.",
+      "files": [],
+      "expectations": [
+        "Does not mention the 8-20 dB offset, the 0.2-0.7 s near-silence or the bar-line music stop.",
+        "Does not recommend a sound or a note for the logo.",
+        "Answers the font and sizing question directly or points to a typography or visual design resource, not this skill."
+      ]
+    }
+  ]
+}

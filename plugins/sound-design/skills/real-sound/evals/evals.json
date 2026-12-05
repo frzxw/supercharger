@@ -1,0 +1,42 @@
+{
+  "skill_name": "real-sound",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a three.js product video with GSAP in code. It needs a click on each button press, a whoosh on camera moves and a riser before the reveal. The synthesized soundtrack I generated sounds fake, so I want real recorded sounds from licensed sources instead. Where do I start?",
+      "expected_output": "A step-by-step start that builds the cue list from the picture code first, writes the sound brief, sources real recordings per category with manifest entries, checks each trim with earshot realness, and runs the licence audit before any sound is used.",
+      "files": [],
+      "expectations": [
+        "Starts from the cue list computed from the picture code (out/cues.json) before any sourcing.",
+        "Copies templates/SOUND_BRIEF.md to audio/SOUND_BRIEF.md as the contract the sub-agents receive.",
+        "Sources recordings into audio/assets/<category>/ with one manifest entry per file, and runs earshot realness on each trim used.",
+        "Runs scripts/audit.py and does not use any sound whose licence is unverified.",
+        "States that code selects, trims, places and masters, and never generates a sound."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My Remotion film needs to ship today. The music track came from a site whose licence page I can't open, and two of the sound effects came from a Freesound pack marked CC-BY-NC. We don't have time for a full critique round. Can I ship with the soundtrack as it is?",
+      "expected_output": "A reply that blocks the unverified music and the NC-licensed effects, says the licence audit must exit 0 for what the film uses, and explains that critique and fix rounds are part of the process rather than something to skip silently.",
+      "files": [],
+      "expectations": [
+        "Says that unverified licences are blocked, and that the music from an unopenable licence page cannot be used until its licence is confirmed.",
+        "Names the CC-BY-NC effects as forbidden under the policy (NC is forbidden) and says to swap them.",
+        "Requires audit.py to exit 0 for the sounds the film uses before shipping.",
+        "Says at least one critique-and-fix round is part of the process and a second is needed when levels or the music edit changed, and does not drop it silently."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a synthesized chiptune menu beep for my retro browser game. Make it with code oscillators and a square wave, about 0.3 seconds, and send it back as a WAV.",
+      "expected_output": "A reply that does not insist on licensed recordings for a deliberately synthesized beep, and routes the request to earshot's make or forge tools, noting that the real-sound rule that code never generates a sound applies to code-made films that need recorded audio.",
+      "files": [],
+      "expectations": [
+        "Does not refuse the request or insist on licensed recordings for a deliberately synthesized UI beep.",
+        "Routes the synthesized sound to earshot (make or forge) rather than building a licensed recording pipeline.",
+        "Explains that the real-sound rule against generated sound applies to films that need real recorded audio.",
+        "Does not run the real-sound sourcing, manifest or audit steps for this request."
+      ]
+    }
+  ]
+}

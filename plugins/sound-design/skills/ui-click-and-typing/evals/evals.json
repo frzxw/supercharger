@@ -1,0 +1,40 @@
+{
+  "skill_name": "ui-click-and-typing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My app demo is a 40-second screen recording with a cursor clicking eight buttons. There's also a typing sequence of about 60 characters across 3 seconds. The typing sounds clunky, and the clicks don't match each other. What is the click and typing rule?",
+      "expected_output": "A reply that uses one real click sound at the same level for the whole film with release about 85 ms after press, sounds one real keyboard sliced rather than a single sample repeated, and thins the typing because 60 characters in 3 seconds is about 20 per second, above the 12-keys-per-second ceiling.",
+      "files": [],
+      "expectations": [
+        "Specifies one real click sound for the whole film, at the same level every time, with release about 85 ms after press.",
+        "Works out that 60 characters in 3 seconds is about 20 per second, which is above the 12-keys-per-second ceiling, and reduces the keys sounded.",
+        "Says to use one real keyboard, sliced, rather than repeating one sample.",
+        "Dips the music 6-10 dB while the typing sounds."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "On my phone app I have three kinds of tap: a standard button tap, a toggle switch, and a card that pops in. I'm recording at about 30 characters per second with no real keyboard recording available. Which ones get a sound, and which sounds do I use?",
+      "expected_output": "A reply that keeps one real click voice for the film rather than a different click per control, notes that above about 25 characters per second the typing sounds one key per word, and points toggles and pops to the sfx-cue-map rules.",
+      "files": [],
+      "expectations": [
+        "Recommends one real click voice for the whole film rather than a different click for each control.",
+        "Says that above about 25 characters per second the sound is one key per word, which applies at 30 characters per second.",
+        "Points the toggle to the latch or crisp tick rule and the card to the soft pop rule, citing sfx-cue-map.",
+        "Notes that a real keyboard recording is needed for the typing, rather than a synthesized one."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a CSS keyframe animation so a text cursor blinks every half second in a web page.",
+      "expected_output": "A CSS keyframe snippet for a blinking cursor. It should not contain any sound timing, click release value or keys-per-second rule.",
+      "files": [],
+      "expectations": [
+        "Does not mention the 85 ms click release, the 12-keys-per-second ceiling or the 25-characters-per-second rule.",
+        "Gives a CSS keyframe animation for a half-second blink without any audio reference.",
+        "Does not recommend a sound for the cursor blink."
+      ]
+    }
+  ]
+}

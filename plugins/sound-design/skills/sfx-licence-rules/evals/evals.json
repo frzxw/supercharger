@@ -1,0 +1,40 @@
+{
+  "skill_name": "sfx-licence-rules",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm about to publish a YouTube Short with six sound effects I downloaded from Freesound and a music track from Mixkit. A couple of the Freesound files I'm not sure about, and I can't remember where I got some of them. Can I publish it?",
+      "expected_output": "A reply that tells the user to check each Freesound file's licence on its own page before publishing, names any unknown sound and says not to publish until it is checked or swapped, and asks for the music's source and licence.",
+      "files": [],
+      "expectations": [
+        "Tells the user to check each file's licence before publishing and to keep a credit list.",
+        "Names any sound with an unknown licence and says not to publish until it is checked or swapped.",
+        "Asks for the music's source and licence before treating the track as safe.",
+        "Says to measure the exported MP4 rather than the intermediate WAV."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This is a client's TV ad. It uses one Pixabay effect and one file from the Sonniss GDC bundle. Can I use both in the final export?",
+      "expected_output": "A reply that treats the publication use case as the deciding factor, checks each source's terms for broadcast, and says the file cannot be used without a confirmed licence that allows it.",
+      "files": [],
+      "expectations": [
+        "Says each file's licence must be checked against the broadcast use case before the final export.",
+        "Keeps a credit list for the files used.",
+        "Does not confirm either file as safe for TV broadcast without checking its current licence page.",
+        "Points to the use-case step in sfx-pass (the licence check table) for the publication test."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a short paragraph for my school report explaining what a Creative Commons licence is.",
+      "expected_output": "A plain explanatory paragraph about Creative Commons licences for a school report, with no sourcing checklist, no use-case table and no publish-or-swap decision.",
+      "files": [],
+      "expectations": [
+        "Does not produce a sourcing checklist or a list of sound files to check before publishing.",
+        "Does not give the CC0 or CC-BY credit rules as a publishing decision for any video.",
+        "Writes the general explanation in prose, without the video licence workflow."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sound-design",
+  "version": "1.0.0",
+  "description": "Sound for video: cue maps, SFX, music, mix, loudness and licensing.",
+  "author": {
+    "name": "frzxw",
+    "url": "https://github.com/frzxw"
+  },
+  "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/sound-design",
+  "repository": "https://github.com/frzxw/supercharger",
+  "license": "SEE LICENSE IN THIRD_PARTY.md",
+  "keywords": ["sound", "sfx", "mix", "audio"]
+}

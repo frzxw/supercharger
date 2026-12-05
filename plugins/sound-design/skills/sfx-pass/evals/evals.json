@@ -1,0 +1,40 @@
+{
+  "skill_name": "sfx-pass",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I made a 25-second HyperFrames explainer with scene cuts, card pops, a typing sequence and a logo at 22 seconds. I want to add sound using the default kit, with the cue list taken from my composition. Give me the five timestamps to check by ear.",
+      "expected_output": "A run that uses the default kit from sfx/manifest.json, maps each cue type to its category, runs sound_pass.py with its cue, music, manifest and output arguments, measures the exported MP4, and returns five timestamps for the user to check with headphones.",
+      "files": [],
+      "expectations": [
+        "Uses the default_kit from sfx/manifest.json (whoosh, click, pop, riser, impact, tick and typing) rather than choosing other sounds.",
+        "Maps scene_cut to whoosh starting 2 frames early, appear to pop on the frame, and typing looped and trimmed to its dur.",
+        "Runs scripts/sound_pass.py with --video, --cues, --manifest and --out, and measures the exported MP4 rather than the intermediate WAV.",
+        "Gives five timestamps for the user to check with headphones, and does not say the result sounds good."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The music I want is a track I downloaded, but I don't know its source or licence. I'm publishing to TikTok and Instagram. The beat grid also looks off by half a beat, and my reveal lands about 120 ms late. What do I do?",
+      "expected_output": "A reply that asks the publication question, flags the music as LICENCE NOT CONFIRMED until its source and licence are given, checks the kick placement on the first four bars, shifts the grid by the median offset, and reports the cut-to-beat error in ms.",
+      "files": [],
+      "expectations": [
+        "Says the music is marked LICENCE NOT CONFIRMED until its source and licence are supplied, and does not describe it as probably fine.",
+        "Asks where the video will be published and passes it as --use-case.",
+        "Checks the kick placement on the first four bars against the beat lines and shifts the whole grid by the median offset if the kicks do not sit on them.",
+        "Reports the cut-to-beat error for each cut in milliseconds, including the reveal."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I want the music in my vlog to fade in nicely. I'm exporting from Premiere. Which fade curve should I use?",
+      "expected_output": "A reply that answers the Premiere fade question or points to general NLE audio guidance, without running the sound pass, building a cue list or applying the loudness and licence checks of this skill.",
+      "files": [],
+      "expectations": [
+        "Does not run sound_pass.py or ask for a cue list, a manifest or a default kit.",
+        "Does not give the -16 LUFS target or the true-peak check as the answer to the fade question.",
+        "Answers the Premiere fade question directly or points to general editing guidance, not to the sound pass workflow."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "effect-density",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My 30-second SaaS launch video has about 22 sound effects in its first 10 seconds. There are clicks, pops, whooshes and a riser on almost every card, and it sounds cluttered. How do I thin it out, and where should the loudest moment go?",
+      "expected_output": "A reply that cuts the effects toward the measured norm of about 5 designed effects per 10 seconds, names which ones to keep, places the loudest moment on the drop about 30-60% into the film, and gives the delivery check.",
+      "files": [],
+      "expectations": [
+        "States the norm of about 5 designed effects per 10 seconds and says to adjust it to style.",
+        "Recommends cutting the first 10 seconds from about 22 effects down toward 5, and names which effects to keep.",
+        "Places the loudest moment on the drop, about 30-60% into the film.",
+        "Keeps effects dry and centred unless the picture moves."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My explainer is 3 minutes long with a voiceover, a background music bed and about 40 sound effects spread across it. Some stretches feel empty and others feel crowded. Is 5 per 10 seconds the right target for a talking explainer, and which effects should I keep?",
+      "expected_output": "A reply that works out the current density from the user's counts, calls the 5-per-10-seconds figure a starting norm to adjust to style, and picks the effects to keep on the picture events that have a visible cause.",
+      "files": [],
+      "expectations": [
+        "Works out the current density from the numbers given, about 40 effects over 180 seconds, roughly 2.2 per 10 seconds, and compares it with the norm.",
+        "Says the 5-per-10-seconds figure is a starting norm to adjust to style rather than a fixed rule for every genre.",
+        "Identifies the empty stretches and the crowded stretches separately rather than giving one overall number.",
+        "Places the loudest moment on the drop about 30-60% into the film, and asks where the drop falls in this explainer."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What frame rate should I export my screen recording at so the cursor motion looks smooth on a 60 Hz monitor?",
+      "expected_output": "A reply that answers the frame-rate question on its own terms or points elsewhere, without giving any effects-per-10-seconds count or the delivery loudness check.",
+      "files": [],
+      "expectations": [
+        "Does not give the 5-effects-per-10-seconds norm or any count of sound effects.",
+        "Does not mention the -14 LUFS, -1 dBTP or 5-9 LU delivery values.",
+        "Answers the frame-rate question directly or points to a video-export resource, rather than applying this skill's density method."
+      ]
+    }
+  ]
+}

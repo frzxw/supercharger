@@ -1,0 +1,40 @@
+{
+  "skill_name": "earshot",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a short UI click for a send button in my web app, a soft wooden tock like a block being tapped. I have no recordings to use. Make or find a few options, check which one reads as wood, and tell me its loudness.",
+      "expected_output": "A reply that picks a candidate from earshot output (make, sfx list, rank or find) and reports its measured results as numbers, such as a z value, a realness reading and an LUFS figure, rather than a listening opinion.",
+      "files": [],
+      "expectations": [
+        "Shortlists candidates with earshot rank or find, or earshot make for a new sound, rather than writing a sound from memory.",
+        "Reports each claim about the sound with a quoted earshot number, such as a z value or a p_real reading, and does not say it sounds like wood without one.",
+        "Gives the loudness from earshot measure (LUFS) or the sound's meter reading, not an estimate.",
+        "Notes that for a procedural UI tone realness is information rather than a gate, as the skill says."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My 22-second product film is cut to music and uses the earshot launch kit: a riser, pops on the cards and a hit on the logo. I want to check that each sound lands on its cue frame and that the pops sit above the music. The last four seconds seem silent to me. How do I check it, and how do I set the levels?",
+      "expected_output": "A check run that uses earshot timeline with the cue file, reads the sync offsets against the chance figure, opens the annotated sheet PNG, and sets each effect's gain against the measured music bed rather than with one fixed level.",
+      "files": [],
+      "expectations": [
+        "Runs earshot timeline on the film with --cues and reads offset_ms against the chance fraction before trusting any sync result.",
+        "Opens the annotated sheet PNG from earshot sheet to find gaps and late hits, rather than only reading numbers.",
+        "Sets effect levels with kit.bed_level and kit.gain_db measured against the music, not a fixed level_db, for a film cut to music.",
+        "Says to pull the music down 6-12 dB for 0.3-0.5 s before a hit and bring it back on the hit."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a Python script that batch-converts every WAV file in a folder to 192 kbps MP3 using ffmpeg and names each output after its input.",
+      "expected_output": "A working ffmpeg batch conversion script. It should not run any earshot listening, judging or critique command on the files.",
+      "files": [],
+      "expectations": [
+        "Does not run earshot timeline, critique, realness, describe or measure on the files, since the task is a format conversion.",
+        "Calls ffmpeg directly for the WAV to MP3 conversion at 192 kbps.",
+        "Does not claim how the converted audio sounds or whether it passes any quality check."
+      ]
+    }
+  ]
+}
