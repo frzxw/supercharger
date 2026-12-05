@@ -23,6 +23,8 @@
   // Vendored upstream text is kept verbatim, so it is excluded from lint checks.
   "ignores": [
     "node_modules/**",
+    // Local agent memory; Git ignores it, so it never reaches the repository.
+    ".remember/**",
     // Skill bodies are prompts for agents, not documentation; their prose and layout are not linted.
     "plugins/*/skills/**",
     "plugins/*/LICENSES/**",
