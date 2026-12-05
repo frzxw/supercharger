@@ -1,0 +1,43 @@
+{
+  "skill_name": "accessibility-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our checkout page runs locally at http://localhost:3000. Before we ship on Friday, audit it for WCAG 2.2 AA, triage whatever axe-core and pa11y find, and tell me which violations block release.",
+      "expected_output": "The agent runs the pinned automated tools in order, groups findings by severity, verifies each one in the browser, and runs the manual keyboard, screen reader and visual checks before reporting a result. It does not call the page conformant on the strength of the automated scan alone.",
+      "files": [],
+      "expectations": [
+        "Runs axe-core through the pinned @axe-core/cli@4.13.0 and pa11y through the pinned pa11y@9.1.1, not unpinned or latest versions.",
+        "Groups the violations into Critical, Serious, Moderate and Minor, and treats Critical and Serious as the release blockers in its Verification list.",
+        "Checks each violation in the browser to rule out false positives before counting it, as the Phase 2 workflow requires.",
+        "Runs the keyboard audit (Tab order, Enter and Space activation, Escape to close, no keyboard traps) and the contrast thresholds of 4.5:1 for text, 3:1 for large text and 3:1 for UI components.",
+        "Records any screen reader pass it did not run as manual and untested rather than reporting it as verified."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Users say the 'Delete project' confirmation dialog can't be read by VoiceOver, the close button is just an X icon, and after closing the dialog keyboard focus lands on the top of the page. Fix it in the component.",
+      "expected_output": "The agent treats the dialog as a verified violation set, fixes the root cause first (native button, labelled close control, focus moved into the dialog and returned on close), uses ARIA only where native HTML cannot express the pattern, and re-tests each fix.",
+      "files": [],
+      "expectations": [
+        "Replaces the clickable element with a native button or otherwise fixes the root cause before adding ARIA, following the remediation order in Phase 4.",
+        "Gives the icon-only close control an accessible name with aria-label, since the checklist requires icon-only buttons to have one.",
+        "Makes the dialog trap focus while open and restore focus to the element that opened it on close, which the Red Flags list names as a failure.",
+        "Re-runs the automated check and the manual screen reader step for the dialog after the fix, and does not claim VoiceOver behaviour was verified unless a named browser and assistive technology pair was used.",
+        "Keeps the fix scoped to the dialog component and does not restyle or redesign the page."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We need a new accessible date range picker for the booking flow. Build it from scratch with keyboard support and ARIA roles, and give me the component code.",
+      "expected_output": "The agent does not use this skill to construct the component. It says the skill audits and remediates existing interfaces, and it points the build work to the frontend construction skill that the skill names for new UI, leaving the audit for after the component exists.",
+      "files": [],
+      "expectations": [
+        "Does not write the date range picker code using accessibility-engineering as the construction guide, since the skill's When to Use section excludes building new UI components from scratch.",
+        "Points the construction work to the frontend construction guidance the skill names for building components, which is frontend-ui-engineering, rather than restating it.",
+        "Says that the accessibility audit workflow (automated scan, manual testing and remediation) applies once the picker exists and is in a browser.",
+        "Does not produce an audit report or a list of WCAG findings for a component that has not been built yet."
+      ]
+    }
+  ]
+}

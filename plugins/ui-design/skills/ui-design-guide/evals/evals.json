@@ -1,0 +1,52 @@
+{
+  "skill_name": "ui-design-guide",
+  "evals": [
+    {
+      "prompt": "We're launching a one-page site for a Melbourne dog-walking app. Give me the whole job: a design direction with a palette and type choice first, then a React build I can share in claude.ai, with a booking form that keeps its state across three steps and uses shadcn dialogs for confirmation.",
+      "expected_output": "The guide routes the job in order: frontend-design for the direction first, then web-artifacts-builder for the build, ending with bundle.html. It names the input and output of each step and does not start the build before the direction is reviewed.",
+      "expectations": [
+        "Sends the design direction first to frontend-design, which calls for 4 to 6 named hex colours, the type roles and an ASCII wireframe before any code.",
+        "Sends the build to web-artifacts-builder because the booking form needs state and shadcn/ui components, and names scripts/init-artifact.sh followed by scripts/bundle-artifact.sh in that order.",
+        "Ends the workflow with bundle.html as the file to share, and leaves the optional testing step out unless the user asks for it.",
+        "Does not route the one-page job to design-system, since the request names no existing design system or component library."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Our design system has hardcoded colours everywhere, and our Button is named three different ways. We also need a new date picker for the booking flow. Where do I start?",
+      "expected_output": "The guide starts with design-system in audit mode to find the hardcoded colours and naming problems, then uses design-system extend for the date picker, with the audit's tokens feeding the new component proposal. It does not skip straight to building the picker.",
+      "expectations": [
+        "Starts with design-system in audit mode and names the Naming Consistency and Token Coverage tables as the outputs to produce first.",
+        "Sequences design-system extend for the date picker after the audit, and says the audit's token list feeds the Tokens Used section of the proposal.",
+        "Says the date picker proposal ends with an Open Questions list for design review, since the extend template includes that section.",
+        "Uses frontend-design only if the user asks for a new visual direction, since that skill chooses aesthetic direction for new or reshaped UI."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Write the onboarding email sequence for our fintech app: five emails, a friendly tone, with subject lines under 50 characters.",
+      "expected_output": "The guide says none of its three skills covers email copy or subject lines, so it does not route the request to design-system, frontend-design or web-artifacts-builder. It says this plugin is for interface design and artifacts, and points the user to a writing approach for the emails instead.",
+      "expectations": [
+        "Does not select frontend-design, design-system or web-artifacts-builder for the email sequence, since none of their descriptions covers email copy.",
+        "States that the plugin covers visual design, design-system work and web artifacts, and that email copy is outside it.",
+        "Suggests a separate writing skill or a plain drafting approach for the emails, and does not invent a design step for them."
+      ],
+      "id": 3,
+      "files": []
+    },
+    {
+      "prompt": "Our new pricing screen is in Figma. Before we hand it to engineering, check it for WCAG 2.1 AA problems in the frames. Once it's deployed to staging, we also need the live page audited with axe-core and pa11y and the violations triaged.",
+      "expected_output": "The guide routes the design check to accessibility-review first, while the screen is still a file, then sends the live staging page to accessibility-engineering after the build, in that order. It does not run the scanners on the Figma frames or audit the live page with the design review.",
+      "expectations": [
+        "Sends the Figma frames to accessibility-review first, and says it audits the design against WCAG 2.1 AA before handoff.",
+        "Sends the staging page to accessibility-engineering after the build, and names the pinned axe-core and pa11y scanners and the triage of their output.",
+        "Sequences the two steps in order, with the design review before the build and the live audit after it, and does not run both on the same artefact.",
+        "Notes that the two skills cite different WCAG versions, 2.1 AA and 2.2 AA, so the findings are reported against the standard each step uses."
+      ],
+      "id": 4,
+      "files": []
+    }
+  ]
+}

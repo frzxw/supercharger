@@ -1,0 +1,43 @@
+{
+  "skill_name": "accessibility-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/accessibility-review https://www.figma.com/design/AbC123/Onboarding?node-id=12-40 Audit the onboarding step 2 frame before handoff to engineering.",
+      "expected_output": "The agent produces the audit in the skill's output template: a summary with counts by severity, findings grouped under Perceivable, Operable, Understandable and Robust with WCAG criteria, a colour contrast table, a keyboard navigation table, a screen reader table and priority fixes.",
+      "files": [],
+      "expectations": [
+        "Uses the output template headings in order: Summary, Findings by principle, Color Contrast Check, Keyboard Navigation, Screen Reader and Priority Fixes.",
+        "Cites a WCAG criterion number for each finding, such as 1.4.3 for contrast or 2.4.7 for visible focus, and states the severity as Critical, Major or Minor.",
+        "Fills the Color Contrast Check table with the ratio for each text pairing and compares it to 4.5:1 for normal text or 3:1 for large text.",
+        "Lists the priority fixes in order, with the Critical fix first and the Minor fix last, each saying who it affects.",
+        "Notes that the Figma review checks design values only, and says the Tips advice to test with VoiceOver or NVDA is still needed before the audit is final."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit this booking screen spec for accessibility. Placeholder text is #AAAAAA on white, the 'Read more' links all go to the same page, the Confirm button is 32 by 32 pixels, and the spec doesn't say what the tab order is. Keep it to what the spec actually shows.",
+      "expected_output": "The agent audits only what the spec shows, computes the contrast ratio for the placeholder text against the 4.5:1 threshold, flags link text and touch target size against the skill's criteria, and records the missing tab order as an unknown rather than inventing it.",
+      "files": [],
+      "expectations": [
+        "Reports the contrast of #AAAAAA on white against the 4.5:1 threshold for normal text and marks it as a failure, with the computed ratio in the Color Contrast Check table.",
+        "Flags the repeated 'Read more' link text under 1.1.1 or the link purpose criterion, and recommends descriptive link text as the fix.",
+        "Checks the 32 by 32 pixel Confirm button against the skill's 2.5.5 target of 44 by 44 CSS pixels and records it as a finding with a recommendation.",
+        "Marks the tab order as not specified in the Keyboard Navigation table instead of guessing a sequence, and does not claim the keyboard test passed.",
+        "Does not report screen reader results, because the spec alone cannot show what a screen reader announces."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Run axe-core against our production URL https://app.example.com/pricing, save the JSON, and triage every violation with a fix for each.",
+      "expected_output": "The agent sends the work to accessibility-engineering, which runs the pinned axe-core and pa11y tools and triages their output. The review skill does not run scanners, because it audits a design or page from its description and a Figma file.",
+      "files": [],
+      "expectations": [
+        "Does not run axe-core or write a JSON report itself, because accessibility-review audits a design or page against the WCAG 2.1 AA quick reference rather than running automated tools.",
+        "Names accessibility-engineering as the skill for the scanner run and triage, since that skill pins @axe-core/cli and pa11y and saves the JSON report.",
+        "Does not present a design-style audit table as if it were the axe-core output for the pricing URL.",
+        "Asks for the design, Figma link or a description of the page only if the user also wants a design-level review, and does not invent findings for a page it has not seen."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ui-design",
+  "version": "0.1.0",
+  "description": "UI design skills: distinctive frontend design, design-system audits, web artifact building and accessibility engineering and review.",
+  "author": {
+    "name": "frzxw",
+    "url": "https://github.com/frzxw"
+  },
+  "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/ui-design",
+  "repository": "https://github.com/frzxw/supercharger",
+  "license": "SEE LICENSE IN THIRD_PARTY.md",
+  "keywords": ["frontend", "design-system", "artifacts", "accessibility"]
+}

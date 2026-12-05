@@ -1,0 +1,43 @@
+{
+  "skill_name": "design-system",
+  "evals": [
+    {
+      "prompt": "Can you audit our design system? It's a React monorepo with 46 components. Tailwind has brand colours under brand-500, but I count 212 places where JSX uses hardcoded hex like #3B82F6. Spacing mixes p-3, px-[13px] and an inline margin of 7. Buttons are called PrimaryBtn, btn-secondary and GhostButton. Give me the audit with a score out of 100.",
+      "expected_output": "An audit in the skill's Design System Audit template: a summary line with components reviewed, issues found and a score, plus Naming Consistency, Token Coverage and Component Completeness tables and three Priority Actions. The 212 hardcoded hex values and the arbitrary spacing values are counted under Token Coverage.",
+      "expectations": [
+        "Uses the audit output template with a Summary line giving components reviewed (46), issues found and a score out of 100.",
+        "Puts the 212 hardcoded hex instances in the Token Coverage table under Colors, and the arbitrary spacing values under Spacing, with a count for each.",
+        "Lists PrimaryBtn, btn-secondary and GhostButton in the Naming Consistency table with a recommended standard to adopt.",
+        "Gives exactly three Priority Actions, most impactful first, as the template specifies.",
+        "Includes a Component Completeness table with States, Variants and Docs columns, and marks any component it cannot score as unknown instead of guessing."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Please document our Modal component so the team can use it. Its variants are default, danger and fullscreen. I don't know its props or which states it has, and there's no Figma. The accessibility notes are missing and we use it for checkout confirmations. Write what you can and mark what is missing.",
+      "expected_output": "A 'Component: Modal' document that follows the skill's Document template, with Description, Variants, Props, States, Accessibility, Do's and Don'ts and Code Example sections. Unknown props and states are marked for confirmation rather than invented.",
+      "expectations": [
+        "Follows the Document template's section order: Description, Variants, Props/Properties, States, Accessibility, Do's and Don'ts, Code Example.",
+        "Fills the Variants table with default, danger and fullscreen and a Use When column, without inventing additional variants.",
+        "Marks the props table and the States rows (Default, Hover, Active, Disabled, Loading) as to be confirmed rather than inventing prop names, types or animations.",
+        "Writes the Accessibility section with Role, Keyboard and Screen reader lines, and gives the keyboard behaviour for Tab, Enter and Escape as the template names them.",
+        "Fills the Do's and Don'ts table in its two-column Do and Don't format using only rules that follow from the known variants."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Pick the typeface, colour palette and hero layout for our new campaign landing page for a children's museum. We have no components yet.",
+      "expected_output": "The agent does not audit or document anything. It proposes a creative direction for the page covering type, palette and layout, which is the job of the frontend-design skill rather than design-system.",
+      "expectations": [
+        "Does not produce an audit with a Summary line, a score or a Token Coverage table, which belong to a review of existing components.",
+        "Does not fill in the component document template (Variants, Props, States, Accessibility) for a page that has no components yet.",
+        "Proposes the typeface, palette and layout as an aesthetic direction, with named hex colours and a wireframe, which is what frontend-design prescribes for new UI.",
+        "Does not check naming consistency across components, since the request names no codebase."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

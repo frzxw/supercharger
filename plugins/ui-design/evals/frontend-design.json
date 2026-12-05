@@ -1,0 +1,43 @@
+{
+  "skill_name": "frontend-design",
+  "evals": [
+    {
+      "prompt": "We're building the homepage for a small Lisbon ceramics studio that sells hand-thrown mugs and runs three pottery classes a week. The owner wants it to feel warm without looking like every other artisan shop. Design the homepage with a hero, a shop preview of three mug cards, a booking CTA for the classes, and a footer. Show the plan before the code.",
+      "expected_output": "The agent writes a short design plan with 4 to 6 named hex colours, the type families and their roles, a layout concept with an ASCII wireframe and an alignment choice, and principles. It reviews that plan against the brief, revises any generic part, and only then builds. The hero opens on something specific to pottery, not a stat tile.",
+      "expectations": [
+        "Writes the plan first, with a base palette of 4 to 6 named hex values, as the Process section's first pass requires, before any code appears.",
+        "Uses one or two typefaces, and if two, makes them clearly distinct; does not accent a single headline word with italics, bold or a different colour.",
+        "Includes an ASCII wireframe and states the alignment choice (left, centre or justified) for the layout concept.",
+        "Opens the hero with the most characteristic thing in pottery (for example the wheel, a glaze or the kiln), not a big number with a small label and a gradient accent.",
+        "Runs the review step and says what it changed and why; any warm cream or terracotta tones are justified by the ceramics subject rather than used as the default look."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Our invoicing dashboard for freelance electricians looks generic. It's a white page, identical rounded cards with the same grey shadow everywhere, a purple gradient header, and every section fades up as you scroll. We don't have a brand guide and our designer left, so use your judgement. Reshape the look but keep the layout users already know.",
+      "expected_output": "The agent first proposes one subject, audience and primary job for the tool and asks the client to confirm them. It then reshapes the visual direction, replacing the listed defaults, keeps one memorable element with restrained motion, and keeps the existing layout.",
+      "expectations": [
+        "Proposes one concrete subject, audience and primary job for the invoicing tool and asks for confirmation, because the brief has no brand guide, as the 'Ground your designs in the subject matter' section instructs.",
+        "Names each default it replaces (identical rounded cards with one border-radius, the same soft grey shadow, gradient washes used as decoration) and says what replaced it.",
+        "Replaces the fade-and-slide-up on every section with at most one orchestrated moment, or motion that answers a user action such as opening or confirming.",
+        "Keeps one element as the memorable thing and cuts other decoration, and mentions the quality floor of responsive layout, visible keyboard focus and reduced motion.",
+        "Keeps the existing layout as the user asked, and leaves any change to the layout out of the reshaped design."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Our primary button is white text on #8AB4D8 and the QA report says it fails contrast. Change only the button background so it passes WCAG AA for normal text, keep it in the same blue family, and tell me the contrast ratio before and after.",
+      "expected_output": "A targeted fix: the agent changes only the button background to a darker blue that reaches a 4.5:1 contrast ratio against white, and reports the ratio before and after. It does not produce a new palette, type plan or wireframe.",
+      "expectations": [
+        "Does not write a design plan with 4 to 6 named base colours, a type scale or an ASCII wireframe, because this is a single-value contrast fix and not an aesthetic brief.",
+        "Changes only the background value and leaves the text colour and other tokens untouched, as the request limits.",
+        "Reports the contrast ratio of the original and the new colour, which the skill's quality floor of being visually accessible asks the designer to meet.",
+        "Says that if the hex value is hardcoded across many components, the fix belongs in the design-system token layer rather than in a repainted page."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

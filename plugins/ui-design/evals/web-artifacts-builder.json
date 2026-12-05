@@ -1,0 +1,42 @@
+{
+  "skill_name": "web-artifacts-builder",
+  "evals": [
+    {
+      "prompt": "I need an interactive expense splitter for my four roommates, shown as a claude.ai artifact. People can be added, each expense has a payer and a split, a summary shows who owes whom, and results can be filtered by month. Use tabs for People, Expenses and Summary, with state shared across them and shadcn dialogs for adding items.",
+      "expected_output": "The agent scaffolds a project with scripts/init-artifact.sh, builds the tabbed React and TypeScript app with shadcn/ui components, bundles it with scripts/bundle-artifact.sh into bundle.html, and shares that file. It leaves testing for later unless asked.",
+      "expectations": [
+        "Runs the init script with a project name and changes into the generated project before writing any component code.",
+        "Keeps state shared across the People, Expenses and Summary tabs and uses shadcn/ui components for the dialogs, which fits the skill's criteria for complex artifacts needing state and shadcn/ui.",
+        "Finishes with scripts/bundle-artifact.sh and names bundle.html as the single file to share in the conversation.",
+        "Avoids a purple gradient, the Inter font, uniform rounded corners and centred layouts everywhere, as the Design & Style Guidelines forbid.",
+        "Does not run a browser test before presenting the artifact, since step 5 is optional and says to test only if requested or if issues arise."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "My artifact bundle won't build. I ran bundle-artifact.sh and it stops with 'No index.html found in project root' because I moved my entry file into src last week. Also this laptop has Node 16, and I'm not sure the init script will work on it. What do I do?",
+      "expected_output": "The agent explains that the bundle script needs index.html in the project root, so the user should move it back there, and that the init script requires Node.js 18 or higher, so Node must be upgraded before scaffolding.",
+      "expectations": [
+        "Explains that bundle-artifact.sh exits with the index.html error because it requires an index.html entry point in the project root, and tells the user to move the file back rather than editing the script.",
+        "States that init-artifact.sh stops on Node.js below 18 with the message 'Node.js 18 or higher is required', so the Node 16 laptop must be upgraded before scaffolding a new project.",
+        "Notes that the bundle script checks for package.json, so the command must be run from the project root.",
+        "Does not propose disabling Parcel or hand-writing a single HTML file as the first fix, since the skill's steps are the bundling path."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Make me a single HTML file with a countdown timer to our product launch date, no framework. I'll paste the file into a blog post, so it must be self-contained.",
+      "expected_output": "The agent writes one self-contained HTML file with inline CSS and JavaScript directly, without creating a React project, running the init script or bundling, because the skill is not for simple single-file HTML artifacts.",
+      "expectations": [
+        "Does not run scripts/init-artifact.sh or create a Vite or React project, since the skill says it is not for simple single-file HTML/JSX artifacts.",
+        "Does not install or mention shadcn/ui, Tailwind or Parcel for this page.",
+        "Does not run scripts/bundle-artifact.sh; the single HTML file is delivered as written.",
+        "Puts the countdown logic and styles inline in the one file, so the page works when pasted into a blog post."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}
