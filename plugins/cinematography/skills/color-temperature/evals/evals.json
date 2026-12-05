@@ -1,0 +1,39 @@
+{
+  "skill_name": "color-temperature",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm lighting a night exterior in Blender: a moonlit street, with a warm lit shopfront window spilling light onto the pavement. What Kelvin values should the moonlight and the window light be, and how should I keep them from fighting each other?",
+      "expected_output": "Kelvin values for moonlight and warm window light with a warm-against-cool mix, one dominant temperature for the scene, and the other used as an accent.",
+      "files": [],
+      "expectations": [
+        "Gives a moonlight value of 8000 K and up, which the skill places in the blue range.",
+        "Gives a warm interior value from the table, such as tungsten at about 3200 K or candle at about 1800 K, and names it as warm white or orange.",
+        "Explains that warm against cool in one frame gives depth and mood, which is the pairing the moonlit street with the lit window needs.",
+        "Tells the user to pick one dominant temperature for the scene and use the other as an accent, rather than balancing the two equally."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My product studio render uses a daylight key at about 5500 K, an overcast-style fill at 6500 K, and a candle-coloured accent light. The client says the render looks wrong, but they can't say how. What should I change?",
+      "expected_output": "A response that names the Kelvin values in use, recommends one dominant temperature with the others as accents, and says that a colour cast diagnosis is outside this skill.",
+      "files": [],
+      "expectations": [
+        "Names the three sources against the skill's table: daylight about 5500 K, overcast about 6500 K, candle about 1800 K.",
+        "Recommends choosing one dominant temperature for the scene and treating the candle accent as a deliberate accent, as the skill's rule says.",
+        "Says the skill covers Kelvin values and mixing only and does not diagnose a tint or cast, and sends that diagnosis to a colour management or grading skill rather than inventing a cause."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Which colour should our brand accent be on the new slide deck, #1E88E5 or a teal? I want something that feels calm.",
+      "expected_output": "A brief answer about brand colour choice that does not give Kelvin values or light-temperature advice, and points to a colour or design skill.",
+      "files": [],
+      "expectations": [
+        "Does not give any Kelvin value, since the question is about the brand colour and not light temperature.",
+        "Does not recommend warm or cool light sources or mixing of light sources for the deck.",
+        "Points to a design or UI colour skill, such as the ux-system-principles or design skills, for the brand accent choice."
+      ]
+    }
+  ]
+}

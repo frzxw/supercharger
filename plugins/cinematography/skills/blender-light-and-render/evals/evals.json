@@ -1,0 +1,42 @@
+{
+  "skill_name": "blender-light-and-render",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm lighting a glass perfume bottle in Blender with EEVEE. The brightest thing in the frame is the wooden shelf behind the bottle, so the bottle disappears. I have a key light and a rim light already. What should I change?",
+      "expected_output": "A value-first fix that darkens the set before brightening the bottle, uses a large motivated key, and checks the separation on a desaturated render before any tweak to lamp strength.",
+      "files": [],
+      "expectations": [
+        "Says to fix value separation first by darkening the set (the shelf) before brightening the subject, rather than adding more light to the bottle.",
+        "Recommends checking the render desaturated, using value_study or analyse, and reads the verdict for surround separation before deciding the change worked.",
+        "Keeps the key a large source sized for the product and says a small bulb reads harsh texture, rather than shrinking the key.",
+        "Uses light_report or the key share check to confirm the key has the largest share on the subject and the world stays under 10 percent indoors.",
+        "Changes one thing at a time and re-renders to compare, instead of rebalancing several lamps at once."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Night interior in Blender, EEVEE. A warm practical lamp is the only motivated source. The render is noisy and the whole room looks blue-grey and muddy even though no light is aimed there. The final is due in two hours and Cycles is 40 minutes a frame, so I need EEVEE. What do I do?",
+      "expected_output": "An EEVEE interior fix built on a volume light probe with outer samples on the inner walls, a probe report, a bake, a sealed-room world-only test, a final EEVEE preset, and a Cycles preview reference.",
+      "files": [],
+      "expectations": [
+        "Diagnoses the muddy blue-grey look as light leaking through walls and uses volume_probe_for_room with outer samples placed on the inner walls.",
+        "Runs probe_report to check for flags and bake the probes with bake_probes before judging the render.",
+        "Runs a world-only test of the sealed interior and expects a near-black result, as the gate for a leak-free room.",
+        "Sets up the final with preset_eevee at quality final and renders a Cycles preview as the reference, since the skill says to check EEVEE finals against it.",
+        "Notes that in EEVEE the light linking and light groups are handled differently, and that light groups are Cycles only."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need a procedural noise bump map and a roughness map so my Blender stone wall looks weathered. Can you set the node tree for that stone material?",
+      "expected_output": "A response that declines to build the stone material with this skill and points to the sibling texturing and shading skill, without producing a lighting rig or render analysis.",
+      "files": [],
+      "expectations": [
+        "Does not build a material node tree or bump and roughness maps, because the skill covers lighting, rendering and compositing only.",
+        "Names scenario-blender-texturing-shading (the sibling skill for materials) as the place for the stone material work.",
+        "Does not propose a key, fill or rim light rig, or run the analyse, verdict or value_study functions, since no render exists yet."
+      ]
+    }
+  ]
+}

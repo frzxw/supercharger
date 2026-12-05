@@ -1,0 +1,41 @@
+{
+  "skill_name": "camera-movement",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In my Blender product reveal, the watch sits on a plinth and the lid opens at frame 60. I want the camera to build tension toward the watch. Should I do a slow push-in, a pan, or both?",
+      "expected_output": "A single slow push-in toward the watch, eased in and out, with the reason given as rising tension, and a check that the start, middle and end frames each work.",
+      "files": [],
+      "expectations": [
+        "Recommends one move, a slow push-in, and says not to stack a pan on top because one shot should have one move with one reason.",
+        "States that a slow push-in means rising tension, which fits the build toward the watch.",
+        "Explains the dolly and zoom distinction: a dolly changes perspective and parallax, so it is the right choice for a move toward the subject.",
+        "Recommends ease-in and ease-out for the deliberate move and says linear easing is for loops or continuous scroll.",
+        "Checks the start, middle and end of the move so each is a good frame."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need the camera in my three.js city scene to pan, dolly, zoom and roll all at once through the streets, then do a whip pan into the reveal. Each move is 600 ms with linear easing. Can you write the camera timeline?",
+      "expected_output": "A revised camera timeline with one move per beat, a chosen dolly or zoom with reasons, eased deliberate moves in the 800 to 2000 ms range, and a whip pan used as the single transition.",
+      "files": [],
+      "expectations": [
+        "Refuses to stack push, pan and roll together and splits the timeline into one move per beat, as the skill's one-move rule requires.",
+        "Changes the linear 600 ms easing for deliberate moves to ease-in-out and sets deliberate move durations in the 800 to 2000 ms range.",
+        "Treats the whip pan as a fast energy move for the scene jump and does not use it as a general pan.",
+        "Chooses dolly or zoom on purpose and gives the reason, since a dolly changes perspective and a zoom does not."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a CSS transition so my login button slides in from the left when the page loads, with a soft ease.",
+      "expected_output": "A CSS element transition with an easing choice from the easing skill, without any camera pan, dolly or zoom description.",
+      "files": [],
+      "expectations": [
+        "Does not describe the move as a camera pan, dolly, zoom or crane, since the request moves a UI element rather than a camera.",
+        "Does not apply the 800 to 2000 ms range for hero camera moves to the button, since that range is for deliberate camera moves.",
+        "Sends the easing choice to the easing-by-role skill or the animation skills, which cover UI motion, instead of this camera vocabulary."
+      ]
+    }
+  ]
+}

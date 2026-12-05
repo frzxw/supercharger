@@ -1,0 +1,41 @@
+{
+  "skill_name": "scene-to-shots",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here is a night interior scene from my screenplay where two sisters argue over a letter. Breakdown has already run, so the scene has its cast and props. Break it into beats and shots, write the storyboard with OMC shot direction, and use the line 'You knew before I did.' as the opening content anchor.",
+      "expected_output": "A Scene to Beat to Shot storyboard composed with compose, where every shot carries a shot_direction and a verbatim screenplay quote as its provenance, and adjacent shots differ in size or angle.",
+      "files": [],
+      "expectations": [
+        "Structures the output as Scene, then Beat, then Shot, with each beat holding at least one shot so no beat is left uncovered",
+        "Copies every provenance quote verbatim from screenplay_read with method full, and each quote is at least 8 characters",
+        "Changes the shot size or camera angle between adjacent shots in the same scene, or uses a deliberate MATCH CUT",
+        "Uses canonical enum values such as TWO SHOT, OVER THE SHOULDER, NIGHT and INT for shot_direction and mise-en-scene fields",
+        "Establishes the space with a wider setup before the tighter coverage of the argument"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write the storyboard for my screenplay now. I haven't run breakdown yet. Call the first shot 'the opening shot' and the second one 'scene two shot three'. My notes paraphrase the dialogue in scene two, but the real screenplay wording is a little different.",
+      "expected_output": "A response that flags that breakdown should come first, resolves identifiers by listing rather than from the words 'the opening shot', and uses the screenplay's exact wording rather than the paraphrased notes.",
+      "files": [],
+      "expectations": [
+        "Recommends running breakdown first, or says the scene data should be checked, because this skill's prerequisite is that breakdown has populated the scenes",
+        "Resolves scene and shot identifiers with scenes_read or shots_read list calls and does not infer an identifier from 'the opening shot' or 'shot three'",
+        "Re-reads the screenplay with screenplay_read full and copies the quote verbatim, rather than using the paraphrased notes as the provenance quote",
+        "Chooses compose for a full storyboard before certification, and notes that a pending_review status means the diff is not live until accepted"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 30-second ad script for a coffee brand with a hook in the first three seconds and a call to action at the end. Include the voiceover and the visuals for each beat.",
+      "expected_output": "An ad script or a pointer to a script-writing skill, without a storyboard_write compose call, OMC shot-direction fields or screenplay provenance quotes.",
+      "files": [],
+      "expectations": [
+        "Does not call storyboard_write or build a Scene to Beat to Shot structure with provenance quotes, which is this skill's method",
+        "Does not require verbatim quotes from an existing screenplay with screenplay_read, because the user has no screenplay here",
+        "Points to a script-writing skill, such as video-script or hook-first-3s in the scriptwriting plugin, for the ad script and its opening hook"
+      ]
+    }
+  ]
+}

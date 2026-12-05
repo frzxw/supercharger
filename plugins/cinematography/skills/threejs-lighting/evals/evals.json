@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-lighting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My three.js scene has a directional sun with shadows on. I see shadow acne on a flat floor, and the shadow gets clipped at the edges of the frame. The sun's shadow camera is at its default size. How do I fix it?",
+      "expected_output": "A fix that checks the three shadow switches, fits the shadow camera bounds and recomputes the projection, and tunes normalBias and bias for acne.",
+      "files": [],
+      "expectations": [
+        "Checks all three shadow switches: renderer.shadowMap.enabled, light.castShadow, and the mesh castShadow and receiveShadow flags",
+        "Fits the directional shadow camera's left, right, top, bottom, near and far values to the scene, and calls updateProjectionMatrix after changing them",
+        "Sets a small normalBias such as 0.02 and a tiny negative bias such as -0.0001 to fight the acne",
+        "States that every caster must lie between the shadow camera's near and far distances"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have an HDR environment on my product scene. The client wants the visible sky dimmed without changing the reflections on the product. I'm on WebGPU, and my point lights are set to an intensity of 1. What should I change?",
+      "expected_output": "A response that dims the background with backgroundIntensity while keeping environmentIntensity for lighting, and corrects the point-light intensity to candela scale with the WebGPU registration steps.",
+      "files": [],
+      "expectations": [
+        "Uses scene.backgroundIntensity to dim the visible sky, and leaves scene.environmentIntensity controlling the lighting contribution",
+        "Explains that environmentIntensity scales only the lighting contribution, so it would also change the reflections if used to dim the sky",
+        "Points out that point and spot intensity is in candela with inverse-square falloff, so a value of 1 contributes very little, and typical values run to the hundreds",
+        "Says that under WebGPURenderer, SunLight must be registered with renderer.library.addLight, and RectAreaLight needs THREE.RectAreaLightNode.setLTC if used"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I make a flat 2D coin sprite show up on my plain web page with a CSS background and no 3D scene at all?",
+      "expected_output": "A response that does not discuss lights, shadows or environment maps, and points to a simpler page or sprite approach outside this skill.",
+      "files": [],
+      "expectations": [
+        "Does not mention light types, shadow maps, shadow acne, PMREM or environment intensity, which are this skill's subjects",
+        "Does not recommend a DirectionalLight, SpotLight or any Three.js light for a flat 2D sprite on a plain web page",
+        "Points to a different approach, such as CSS or a simpler renderer or scene setup skill, rather than the lighting skill"
+      ]
+    }
+  ]
+}

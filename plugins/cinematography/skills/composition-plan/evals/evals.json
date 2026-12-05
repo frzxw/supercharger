@@ -1,0 +1,41 @@
+{
+  "skill_name": "composition-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a 16:9 app launch hero in three.js: a phone mockup on the right, a headline on the left, a soft gradient background, and parallax on three layers. Once the desktop version works, I need a 9:16 Reel version too. Plan the composition and the camera move.",
+      "expected_output": "A composition plan with one focal point on a thirds power point, a ranked hierarchy, bg/mid/fg layers with parallax speeds, one eased camera move, and a 9:16 restack with safe margins instead of a crop.",
+      "files": [],
+      "expectations": [
+        "Places one primary focal point on a rule-of-thirds power point (about 33 or 67 percent), not dead centre, and ranks the elements by size, then contrast, colour and position.",
+        "Assigns each element a depth layer with its role (background Ambient, midground Secondary, foreground Primary) and parallax speeds near 0.2x, 0.6x and 1.2x.",
+        "Specifies one camera move on its own, eased ease-in-out, with a duration in the 800 to 2000 ms range.",
+        "For 9:16 restacks the layout (headline above the phone, phone moved up) and does not crop the 16:9 sides.",
+        "Keeps critical content inside title-safe margins for the vertical format and states the margins used."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My 16:9 explainer slide has four equal-size boxes across the middle and the logo centred at the bottom. The client wants the same slide on TikTok in vertical format and says cropping the sides is fine. They also want the whole slide to push in and pan at once. What do you suggest?",
+      "expected_output": "A critique of the equal-weight layout with one focal point proposed, a restack for vertical instead of a crop, and a single camera move instead of a push plus pan.",
+      "files": [],
+      "expectations": [
+        "Flags the four equal-size boxes and the centred logo as having no hierarchy, and proposes one primary focal point with the rest as secondary elements.",
+        "Refuses the crop and restacks the vertical version, since the skill says a 16:9 layout cropped to 9:16 clips content.",
+        "Reserves negative space around the focal point and does not fill the frame edge to edge.",
+        "Replaces the combined push and pan with one camera move, because stacked moves read as chaos."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a Python script with Pillow that resizes a folder of JPEG thumbnails to 300 by 300 pixels and saves them as PNG.",
+      "expected_output": "A plain image-resizing script with no composition plan, no focal-point analysis and no layer map.",
+      "files": [],
+      "expectations": [
+        "Does not produce a composition plan, a frame spec with grid and margins, or a focal point ranking, since the request is a file conversion.",
+        "Does not assign background, midground or foreground layers or parallax speeds to the thumbnails.",
+        "Does not apply the 9:16 restack or safe-area rules to the resize."
+      ]
+    }
+  ]
+}

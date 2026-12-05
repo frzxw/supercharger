@@ -1,0 +1,40 @@
+{
+  "skill_name": "safe-areas",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a 16:9 explainer with a lower-third title across the bottom and a logo in the top-left corner. I need to repost it as a 9:16 Reel. Which margins should I respect, and what should I do with the horizontal layout?",
+      "expected_output": "A 9:16 reframing that gives the top, bottom and side margins, says the platform overlay covers the top and bottom, and restacks the horizontal layout vertically instead of cropping the sides.",
+      "files": [],
+      "expectations": [
+        "States the 9:16 safe margins as top 12-14%, bottom 18-20% and sides about 6%",
+        "Warns that platform UI covers the top and bottom of 9:16 and that the margins are starting values to check against the current overlay",
+        "Tells the user to restack the horizontal layout vertically rather than just cropping the sides",
+        "Says to keep the focal point centred enough to survive every crop"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The client wants the same video delivered in 16:9, 1:1 and 4:5. In the original the speaker's face sits off-centre to the left and the title touches the very edge of the frame. Which margins apply to each format, and what do I check before finalising?",
+      "expected_output": "A margin table for the three formats with the face and title moved inside the safe area, plus a check of the face and logo across every crop before the file is finalised.",
+      "files": [],
+      "expectations": [
+        "Gives about 5% on all sides for 16:9, noting the older broadcast figure of 10%",
+        "Gives 6-8% for the 1:1 feed format",
+        "Gives 6% on the sides and 8% on the top and bottom for 4:5",
+        "Tells the user to check text, logos and faces against each margin before finalising, and to keep the focal point centred enough to survive each crop"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a shot list for a 60-second interview filmed with three camera setups: a wide, a medium and a close-up of the speaker's hands. Include the shot sizes and cut order.",
+      "expected_output": "A shot list that picks shot sizes and cut order, which is outside this skill; the safe-area margin rules should not be the method used.",
+      "files": [],
+      "expectations": [
+        "Does not give safe-area margin percentages or aspect-ratio adaptation steps as the method for this request",
+        "Does not use the 9:16, 1:1 or 4:5 margin table to decide the shot list",
+        "Points to a shot-size or storyboarding skill, such as shot-size or scene-to-shots, for the size and cut-order decisions"
+      ]
+    }
+  ]
+}

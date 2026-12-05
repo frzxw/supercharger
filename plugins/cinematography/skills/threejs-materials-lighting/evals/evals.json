@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-materials-lighting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My imported sphere uses MeshStandardMaterial and renders pure black in three.js, even though a directional light is in the scene. What should I check first and what should I change?",
+      "expected_output": "A step-by-step check that rules out geometry with MeshNormalMaterial, then fixes the lighting with a key light near intensity 2 to 3 or an environment map, and checks colour texture tagging.",
+      "files": [],
+      "expectations": [
+        "Swaps the material for MeshNormalMaterial first to rule out geometry, camera or scale problems",
+        "Explains that a lit material with no light and no scene.environment renders black, and adds an environment or a light",
+        "Raises the key DirectionalLight to about 2 to 3 if the scene is too dark even with lights present",
+        "Checks that colour textures use SRGBColorSpace and that data maps such as normal and roughness stay linear"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The final image is dark and washed out after I added EffectComposer with bloom. My directional shadows also show acne, and the shadow is cut off at the edges of a 200-metre terrain. How do I fix all three?",
+      "expected_output": "A fix that ends the EffectComposer chain with OutputPass, tunes bias and normalBias, and fits or moves the directional shadow camera so the terrain is covered.",
+      "files": [],
+      "expectations": [
+        "Ends the EffectComposer chain with OutputPass so tone mapping and the sRGB conversion run",
+        "Tunes shadow.bias to a small negative value and adjusts shadow.normalBias to fix the acne",
+        "Fits the directional shadow camera's left, right, top, bottom, near and far, and raises shadow.mapSize, or moves the light and its target with the player instead of growing the frustum",
+        "Recommends viewing the frustum with a CameraHelper while tuning"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a custom GLSL fragment shader that gives my three.js plane a water ripple effect driven by a time uniform.",
+      "expected_output": "A response that declines to make the material and lighting setup the method, and points to a shader skill as the skill's Not for list directs.",
+      "files": [],
+      "expectations": [
+        "Does not give the material and lighting checks, such as the MeshNormalMaterial geometry test or the three-switch shadow check, as the answer to a custom shader request",
+        "Does not write the ripple shader inside this skill's method, and points to shader-programming for the custom GLSL technique",
+        "Does not recommend a tone-mapping or OutputPass step as the solution to the ripple request"
+      ]
+    }
+  ]
+}

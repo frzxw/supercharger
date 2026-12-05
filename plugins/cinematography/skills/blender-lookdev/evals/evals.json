@@ -1,0 +1,41 @@
+{
+  "skill_name": "blender-lookdev",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm finalizing a wooden dining chair in Blender for my portfolio. The textured render looks flat and I can't tell if the problem is the materials or the lights. Walk me through a lookdev pass I can follow.",
+      "expected_output": "A step-by-step lookdev loop starting with a grey clay pass, a neutral three-point rig in the lookdev collection, screenshots at each iteration, and a checklist for values, roughness, edges and emissive.",
+      "files": [],
+      "expectations": [
+        "Starts with a grey clay pass before any textured beauty pass, so form can be judged on its own.",
+        "Sets up a neutral three-point lookdev rig in COL_Lookdev_Lights with key, fill and rim, and a CAM_Lookdev_Hero camera.",
+        "Captures a screenshot at every iteration and changes only one major variable per pass (material, light or camera).",
+        "Works through the checklist: greyscale values read, roughness believable, edge highlights present, emissive controlled, and reference match if a reference exists.",
+        "Sets a cap of about three to five iterations and keeps a gap list rather than tweaking without end."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The metal on my sci-fi helmet reads like plastic. I've already added three roughness maps and it still looks wrong. The reference is a photo of brushed aluminium. Keep adjusting until it matches, no limit on iterations.",
+      "expected_output": "A response that refuses to keep stacking roughness maps, checks whether the problem sits in the model or the lighting, works from a gap list with a capped number of passes, and matches the brushed reference.",
+      "files": [],
+      "expectations": [
+        "States that modelling problems must not be fixed with roughness maps, and asks whether the helmet's geometry or bevels are causing the plastic read.",
+        "Replaces the open-ended tweak loop with a gap list and a cap of about three to five iterations, as the skill requires.",
+        "Checks that roughness reads believable and that edge highlights from bevels or normals are present, since the checklist lists those.",
+        "Changes one variable per pass and captures a screenshot each time, comparing against the brushed-aluminium reference palette."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a GLSL fragment shader for a glowing plasma ball that pulses on a web page, using a three.js canvas.",
+      "expected_output": "A shader-focused answer that does not set up a Blender lookdev rig, camera or screenshot loop, and that sends the work to shader or visual effects skills.",
+      "files": [],
+      "expectations": [
+        "Does not create COL_Lookdev_Lights, CAM_Lookdev_Hero or a Blender turntable, since the request is for a web shader.",
+        "Does not run the Blender screenshot-compare loop or the lookdev checklist as the method.",
+        "Points to a shader or visual effects skill, such as glsl-shaders or the Three.js skills, for the work instead of this Blender lookdev skill."
+      ]
+    }
+  ]
+}

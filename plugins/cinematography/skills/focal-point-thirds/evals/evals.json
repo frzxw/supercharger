@@ -1,0 +1,40 @@
+{
+  "skill_name": "focal-point-thirds",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm laying out a 1920 by 1080 title card: a 'Summer Sale' headline and a product photo. I want a 12-column grid with sensible margins and gutters, and the product placed well. What numbers should I use?",
+      "expected_output": "A 12-column grid for 1920 by 1080 with margin and gutter inside the skill's ranges, the column formula applied, spacing in multiples of 8, and the product on a third line.",
+      "files": [],
+      "expectations": [
+        "Sets a 12-column grid for the 16:9 frame, with margin inside the 80 to 120 px range and gutter in the 24 to 32 px range.",
+        "Computes the column width with the skill's formula, column = (frame - 2 x margin - 11 x gutter) / 12, rather than guessing a width.",
+        "Spaces elements in multiples of 8 px.",
+        "Places the product on a rule-of-thirds line or intersection (about 33 or 67 percent) and not dead centre."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I centred the product, the headline and a sale badge, all at 48 px bold, with the badge in the corner. It looks busy and nothing stands out. How should I fix the hierarchy?",
+      "expected_output": "A layout fix with one primary focal point, a ranked hierarchy of size, contrast, colour and position, a lower-weight secondary element, and reserved negative space.",
+      "files": [],
+      "expectations": [
+        "Names one primary focal point for the frame, and says the other elements support it.",
+        "Ranks the hierarchy in the skill's order of size, then contrast, then colour, then position, and uses it to reduce the headline and badge so they do not compete with the product.",
+        "Moves the product off dead centre onto a thirds point, since dead centre is for deliberate symmetry or stillness only.",
+        "Says negative space is an element to keep around the focal point and not leftover space to fill."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the SQL to pivot our sales table by region and by month for the dashboard.",
+      "expected_output": "A SQL pivot query for sales data, with no grid, thirds, negative space or hierarchy reasoning.",
+      "files": [],
+      "expectations": [
+        "Does not give any grid, column, margin, gutter or rule-of-thirds recommendation, since the request is a database query.",
+        "Does not apply the focal point hierarchy of size, contrast, colour and position to the query output.",
+        "Points the user to a data or SQL skill, such as data:sql-queries, for the pivot rather than this layout skill."
+      ]
+    }
+  ]
+}

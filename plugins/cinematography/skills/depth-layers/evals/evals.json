@@ -1,0 +1,39 @@
+{
+  "skill_name": "depth-layers",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a 2.5D parallax hero banner for a website from three PNG layers: sky, hills and foreground grass. Assign the parallax speeds and tell me which layer should carry the scroll move.",
+      "expected_output": "Parallax speeds per layer from the skill's ranges, a low-contrast background, and one primary layer that carries the move the eye follows.",
+      "files": [],
+      "expectations": [
+        "Assigns the sky (background) a speed in the 0.1 to 0.3x range and gives it low contrast, desaturated or blurred.",
+        "Assigns the hills (midground) a speed in the 0.5 to 0.7x range and mid contrast.",
+        "Assigns the foreground grass a speed in the 1.0 to 1.5x range, and says it is the primary layer that carries the move the eye follows.",
+        "Says never to give two layers competing primary motion."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The parallax on my flat illustration looks wrong. All the layers are drawn on one canvas and they move at the same speed. The foreground is set to 2.5x and the client says it looks too close. How do I fix this?",
+      "expected_output": "A fix that separates the art into real depth layers with distinct offsets, brings the foreground back within the range the skill gives, and removes the equal-speed movement.",
+      "files": [],
+      "expectations": [
+        "States that parallax only works when the layers are separated in depth, and that flat art needs real offsets, so the single canvas must be split into layers.",
+        "Says that a foreground speed above 1.0x reads as very close, and brings the 2.5x foreground back into the 1.0 to 1.5x range.",
+        "Gives each layer a distinct speed in its range so that the layers do not all move at one speed."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In my Photoshop file I have a portrait with several adjustment layers and masks. I want the skin tone warmer but the background left alone. Which layers should I change?",
+      "expected_output": "A masking and adjustment-layer answer for a photo edit, with no parallax speeds or background, midground and foreground assignment.",
+      "files": [],
+      "expectations": [
+        "Does not assign parallax speeds such as 0.1x, 0.6x or 1.2x, since the request is an image edit with no camera or motion.",
+        "Does not sort the portrait into background, midground and foreground motion layers.",
+        "Answers with adjustment layer and mask advice for the skin tone, rather than this skill's depth method."
+      ]
+    }
+  ]
+}

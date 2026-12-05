@@ -1,0 +1,40 @@
+{
+  "skill_name": "enter-exit-direction",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In my mobile app, a new card slides in when a user taps Add, and it leaves when they tap the close button. Which direction should each one move, and what easing should I use?",
+      "expected_output": "New content enters from the right or from below with ease-out and a slight overshoot allowed, and dismisses by exiting right or down with ease-in, through the nearest edge.",
+      "files": [],
+      "expectations": [
+        "Says new content should enter from the right or from below, as the skill's rule for new content states.",
+        "Says the dismiss exits right or down, or reverses the entrance, so the card leaves the way it came.",
+        "Uses ease-out for the entrance with a slight overshoot allowed, and ease-in for the exit.",
+        "Has the card enter and exit through the nearest frame edge."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In my app, tapping a list item drills down into a detail page and the back button returns to the list. Separately, in a short film, a character walks left to right in shot one and right to left in shot two. The client says the second shot should feel like going back. How should I stage these?",
+      "expected_output": "Drill-down done as a scale or push-in, back done by reversing the entrance or exiting right or down, and the film shot checked against reading direction and screen direction continuity.",
+      "files": [],
+      "expectations": [
+        "Stages the drill-down deeper by scaling up or pushing in, as the skill says drilling deeper uses scale or a push-in.",
+        "Stages the back action by reversing the entrance or exiting right or down, since reversing the reading direction signals back or undo.",
+        "Explains that the character's reversed direction in shot two reads as going back, and that screen direction should stay consistent across cuts unless the reversal is meant.",
+        "Points to the continuity-180 skill for screen direction across cuts."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pick a typeface and font size for the 'Welcome back' heading on our login page. It should feel friendly and be easy to read on a phone.",
+      "expected_output": "A typography answer covering typeface and size for the heading, with no entrance, exit, easing or direction advice.",
+      "files": [],
+      "expectations": [
+        "Does not specify an entry or exit edge, a reading direction, an overshoot or an ease for the heading.",
+        "Does not apply the enter-exit rules, since the request is about typography and not motion across the frame.",
+        "Sends the typography choice to a design or type skill, such as the ux-system-principles visual-foundations or writing skills, rather than this motion skill."
+      ]
+    }
+  ]
+}

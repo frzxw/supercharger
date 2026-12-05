@@ -1,0 +1,40 @@
+{
+  "skill_name": "camera-angle",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm storyboarding a scene where the villain walks into the hero's office. I want him to feel dominant, and when the camera is on the hero I want her to feel small and exposed. Which camera angles should I use for each character?",
+      "expected_output": "A shot plan that uses a low angle on the villain for power and threat, a high angle on the hero for vulnerability, pairs each angle with a shot size, and keeps the horizon level.",
+      "files": [],
+      "expectations": [
+        "Recommends a low angle on the villain and states it conveys power, threat or heroism.",
+        "Recommends a high angle on the hero and states it conveys smallness or vulnerability.",
+        "Pairs the angles with shot size as the skill's rules do: a low angle with a close-up feels dominant, and a high angle with a wide shot feels lost.",
+        "Keeps the horizon level unless the tilt is motivated by the story."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This is a 90-second dream sequence for my short film. The client wants a Dutch angle on every shot to make it disorienting, plus a top-down overview of the city. The flashback that follows must look normal. Can you plan the angles?",
+      "expected_output": "An angle plan that uses the Dutch tilt sparingly, keeps the flashback at eye level with a level horizon, and reserves a single top-down overview for a clear purpose.",
+      "files": [],
+      "expectations": [
+        "Advises against a Dutch angle on every shot and says the tilt should be used briefly, since it signals unease or instability.",
+        "Reserves the Dutch tilt for a few moments in the dream and warns that angle changes used as decoration weaken their story effect.",
+        "Keeps the flashback at eye level with a level horizon, as the skill says the horizon stays level unless the tilt is motivated.",
+        "Uses the top-down angle only where a map or overview view is the purpose, and treats a single angle change mid-sequence as a story beat."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In my three.js scene, set the camera field of view to match a 35 mm lens and turn on a depth of field pass with a focus distance of 4 metres.",
+      "expected_output": "A short redirect saying that lens and depth-of-field settings belong to the lens skills, with no camera-angle advice and no FOV or focus values from this skill.",
+      "files": [],
+      "expectations": [
+        "Does not set a field of view, focal length, f-stop or focus distance, since those are covered by lens-and-dof or threejs-camera-lenses.",
+        "Does not recommend a camera height or tilt for the shot, since the request does not ask about mood or power relation.",
+        "Points the user to lens-and-dof or threejs-camera-lenses for the lens and depth-of-field work."
+      ]
+    }
+  ]
+}

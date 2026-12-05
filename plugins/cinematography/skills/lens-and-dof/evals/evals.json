@@ -1,0 +1,41 @@
+{
+  "skill_name": "lens-and-dof",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm rendering a Blender shot of a chef plating food for a 1920 by 1080 delivery. I want the lens to compress the space a little, the hands in sharp focus, and the background soft. What focal length and f-stop should I use, and where does focus go?",
+      "expected_output": "A portrait or hero focal length in the 85 to 135 mm band, sensor size and aspect set to the delivery first, an f-stop that gives shallow focus, and a focus target empty on the hands.",
+      "files": [],
+      "expectations": [
+        "Recommends a focal length in the 85 to 135 mm portrait or hero band, and states that the longer lens compresses depth.",
+        "Sets the sensor size and aspect to the 16:9 delivery format before judging the field of view, since the skill says field of view depends on them.",
+        "Sets the focus to a target empty on the primary subject, here the hands, and keeps depth of field shallow because it is a hero shot.",
+        "Does not keep the default 50 mm lens without a stated reason."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My three.js scene uses the default 75 degree field of view and the edges look stretched. I want a dolly-zoom vertigo effect on the character when she realises something, and in the environment shots I want the background sharp. Can you set the lens and depth of field?",
+      "expected_output": "A lens plan that moves to a wider or longer lens as the intent requires, treats the dolly-zoom as the one motivated FOV change, and sets deeper depth of field for the environment shots.",
+      "files": [],
+      "expectations": [
+        "Explains that a wide lens exaggerates edge stretch, and suggests the 18 to 28 mm equivalent range for wide shots while watching the edges.",
+        "Allows the dolly-zoom as the motivated exception to not animating the field of view, and explains that it is the one reason to change FOV during a shot.",
+        "Notes that a longer lens compresses depth and makes parallax weaker, and that a wider lens exaggerates parallax.",
+        "Sets deeper depth of field for the environment shots and shallow focus for the character shot, as the skill's guidance on hero and environment shots says.",
+        "Says that focus should stay on the subject through the shot rather than hunting unless the change is motivated."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What lens should I buy for my mirrorless camera to shoot my kid's football games from the sideline?",
+      "expected_output": "A real-world camera gear answer about buying a telephoto lens, with no virtual-camera settings, sensor size fields or three.js and Blender steps.",
+      "files": [],
+      "expectations": [
+        "Does not set a virtual camera's field of view, sensor size, aspect or focus target, since the skill covers virtual cameras only.",
+        "Does not give Blender or three.js steps as the method for the lens purchase.",
+        "Does not present the skill's 35 mm equivalent focal length table as the answer, since that table is written for choosing virtual camera lenses."
+      ]
+    }
+  ]
+}

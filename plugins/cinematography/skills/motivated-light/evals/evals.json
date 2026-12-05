@@ -1,0 +1,40 @@
+{
+  "skill_name": "motivated-light",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My three.js kitchen at night has a warm overhead light and a blue fill coming from the right. The blue fill has no visible source, and the highlights on the cups face the wrong way for the overhead lamp. There is a white fridge lamp in the frame. What should I change?",
+      "expected_output": "A list that names a source for every light, gives the blue fill a visible origin, flips or aligns highlights and shadows to the named source, and matches the fridge lamp colour to its cast light.",
+      "files": [],
+      "expectations": [
+        "Asks for or assigns a named source to every light (lamp, window, screen, sun, fire) and gives the blue fill a visible origin such as a window or screen",
+        "Requires the shadow direction and highlight side to agree with the named source",
+        "States that a practical lamp in frame should match the colour of the light it casts, so the fridge lamp's colour must agree with the light it throws",
+        "Notes that if the source changes between shots, it should be recorded in the shot list"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In my Blender shot the moon is the only key light, but I also want a cool rim. The heroine is lit from the front by a hallway light that never shows on camera. The lighting feels wrong in the close-up that follows the wide shot. Can you sort out the sources?",
+      "expected_output": "A source-by-source review that asks which lights are real and visible, checks the close-up against the same sources, and flags the continuity risk of the hallway light and the rim.",
+      "files": [],
+      "expectations": [
+        "Names each light's source, including the moon and the off-camera hallway, instead of inventing a source for the rim",
+        "Checks that the close-up's shadow direction and highlight side agree with the moon and hallway sources used in the wide shot",
+        "Flags a continuity break if the source changes between the wide shot and the close-up, and says to note it in the shot list",
+        "Does not add more unexplained lights to fix the feel and asks where the rim light comes from"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What focal length should I use in a three.js camera for a dramatic close-up of a face, with the background blurred?",
+      "expected_output": "An answer that does not argue for source naming or shadow direction; it sends the lens and blur question to a lens or depth-of-field skill.",
+      "files": [],
+      "expectations": [
+        "Does not give steps that name each light's source or check shadow direction against a source, which is this skill's method",
+        "Does not recommend a light-colour matching rule as the answer to a lens question",
+        "Points to a lens or depth-of-field skill, such as threejs-camera-lenses or lens-and-dof, for focal length and blur"
+      ]
+    }
+  ]
+}

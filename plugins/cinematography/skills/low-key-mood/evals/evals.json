@@ -1,0 +1,43 @@
+{
+  "skill_name": "low-key-mood",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm lighting a scene where a detective searches an abandoned room and finds a letter. I want it to feel tense and uneasy. The only practical source is a desk lamp, and there is a thin crack of cold light under the door. Give me a lighting plan I can build in Blender or three.js.",
+      "expected_output": "A lighting plan built on high contrast and deep shadows, with the desk lamp as the single motivated source, a flicker option, a volumetric haze note, and a warm interior against cold exterior split.",
+      "files": [],
+      "expectations": [
+        "Specifies high contrast with deep shadows and rejects flat, even illumination",
+        "Keeps one motivated source, the visible desk lamp, as the main light",
+        "Offers flicker by adding noise to the light strength of the lamp",
+        "Suggests volumetric fog so the light shows as shafts",
+        "Mixes a warm interior with the cold exterior light to separate the two zones"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My horror game room looks too dark and players complain they can't read the furniture. The room has two window sources, a desk lamp and a flashlight the player carries. I want it to stay creepy. How do I make it low key without losing readability?",
+      "expected_output": "A response that names the conflict between readability and the single-source rule, cuts the window sources back to one motivated source or justifies each one, and keeps contrast instead of brightening everything.",
+      "files": [],
+      "expectations": [
+        "Points out that the skill calls for one motivated source, so the two windows and the lamp need to be reduced or each justified",
+        "Does not fix the darkness by raising every light evenly, because the skill says to avoid flat, even illumination",
+        "Keeps deep shadows and high contrast as the core of the answer rather than dropping them to solve readability",
+        "Explicitly names the trade-off between mood and readability and suggests a concrete compromise, such as keeping one source bright enough to read by",
+        "Mentions mixing warm interior light with cold exterior light to separate zones as a way to keep the room legible"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need a bright, evenly lit product photo of running shoes on a white seamless background for an online store listing. Clean and shadowless. Give me the light setup.",
+      "expected_output": "A flat, even product setup that does not follow the low-key method, and that points to a different method such as a key-and-fill arrangement with fill near the key.",
+      "files": [],
+      "expectations": [
+        "Does not recommend a single high-contrast source with deep shadows, which is this skill's method",
+        "Does not recommend flicker, volumetric fog or a dark mood for this request",
+        "Points to a different skill, such as three-point-lighting, and says that a flat look comes from fill near the key",
+        "Does not present low-key lighting as the goal for a clean product listing"
+      ]
+    }
+  ]
+}

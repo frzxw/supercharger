@@ -1,0 +1,42 @@
+{
+  "skill_name": "blender-lighting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a horror shot in Blender: an abandoned corridor with a row of flickering fluorescent tubes, and I want light shafts through the dust. Give me the lights, their placement, and the volumetric settings.",
+      "expected_output": "A corridor lighting setup with tube-shaped 6500K area lights spaced along the ceiling, a flicker on a few fixtures, minimal fill, and a light density and anisotropy for visible shafts, all named by the LGT convention.",
+      "files": [],
+      "expectations": [
+        "Uses the fluorescent corridor setup: tube-shaped area lights around 6500 K, roughly 1.2 m by 0.1 m, mounted on the ceiling about every 3 m.",
+        "Makes the flicker a noise modifier on light strength, random per fixture, and limits flicker to one or two lights at a time instead of all of them.",
+        "Sets fill to none or about 5 percent ambient, consistent with the rule against flat ambient and over-lit horror scenes.",
+        "Sets volumetric density to around 0.03 for the corridor and anisotropy in the 0.3 to 0.8 range so the light shafts are visible.",
+        "Names every light LGT_[Role]_[Descriptor] and keeps the lights in a separate lighting collection from the geometry."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have one HDRI loaded for two shots: a product turntable and a moody horror scene. The horror shot is over-lit and I'm not sure how to pick the key for the turntable. How do I set the HDRI for each?",
+      "expected_output": "Separate HDRI choices per shot: an overcast or dim map with a rotated brightest area for horror, and a neutral studio map with a camera-parented key and mid-grey background for the turntable.",
+      "files": [],
+      "expectations": [
+        "Selects a different HDRI per mood, an overcast or night map for the horror shot and a clear or neutral map for the hero or turntable, instead of reusing one map.",
+        "Rotates the HDRI so its brightest area becomes the key, then sets strength within the 0.5 to 2.0 typical range.",
+        "Supplements the HDRI with area lights for subject separation and hides the HDRI in the background when a solid colour or fog is used.",
+        "For the turntable, parents the key area light to the camera, uses a neutral world HDRI, keeps the rim subtle behind the asset, and uses a mid-grey background.",
+        "For the horror shot, avoids flat ambient light and cuts the fill to near zero so the scene is not over-lit."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm doing a Zoom call from my desk and I want my face lit better. I have a ring light and a desk lamp. Where should they go?",
+      "expected_output": "Practical webcam lighting advice given in plain language, without Blender node settings, LGT naming, volumetric values or HDRI steps.",
+      "files": [],
+      "expectations": [
+        "Does not use the Blender workflow, the LGT_[Role]_[Descriptor] naming, or any Blender volumetric or HDRI setting.",
+        "Does not treat the question as a Blender or game lighting job, and instead answers it as a real-world lighting problem.",
+        "Where it draws on a lighting method, it points to the general lighting skills such as three-point-lighting or motivated-light rather than this Blender skill."
+      ]
+    }
+  ]
+}

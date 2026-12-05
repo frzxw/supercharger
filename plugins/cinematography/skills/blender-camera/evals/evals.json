@@ -1,0 +1,42 @@
+{
+  "skill_name": "blender-camera",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a Blender scene with a ceramic mug on a wooden desk. The delivery is 1920x1080 for a website hero. I want a hero shot with a slow dolly-in over 120 frames, and the mug should sit on a third line, not dead centre. Can you set up the camera and name everything properly?",
+      "expected_output": "A named camera and target setup in Blender with a 16:9 aspect, a lens picked by intent for a hero product shot, a focus target on the mug, and an eased dolly-in checked at its start, middle and end.",
+      "files": [],
+      "expectations": [
+        "Names the camera CAM_[Shot]_[Angle] and the target empty EMPTY_CamTarget_[Shot], and places both in the COL_Cameras collection.",
+        "Sets the camera aspect to match the 16:9 delivery rather than leaving the default.",
+        "Chooses a focal length from the lens table by intent (the hero or portrait band of 85-135 mm, or 35-50 mm) and does not keep the default 50 mm without a reason.",
+        "Uses the target empty as the focus object and keeps depth of field shallow for the hero shot.",
+        "Eases both ends of the dolly and checks framing at the start, middle and end of the move."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My Blender camera is still the default 50mm. When I orbit it, the logo keeps getting clipped on the right edge. The client now also wants a 4:5 Instagram crop, and they want the 16:9 master kept. Can you fix the framing?",
+      "expected_output": "A revised camera plan that sets the aspect to each delivery format, reframes the logo inside the frame for every format, and explains why the critical silhouette is not cropped away.",
+      "files": [],
+      "expectations": [
+        "Replaces the default 50 mm with a focal length chosen by intent and states the reason for the choice.",
+        "Sets the camera aspect to the delivery format for each output and checks framing for both the 16:9 master and the 4:5 crop, not a silent crop of the master.",
+        "Checks the framing at the start, middle and end of the orbit so the logo stays inside the frame throughout.",
+        "States that critical silhouettes must not be cropped out of frame and reframes the camera or target empty to keep the logo visible.",
+        "Asks or flags which delivery format is primary when the two formats conflict, instead of choosing silently."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a Python snippet for Blender that sets the render output to 3840x2160, switches to Cycles, and turns on denoising for my final render.",
+      "expected_output": "A render-settings snippet for resolution, engine and denoising, with a pointer to the rendering skill for Cycles presets, and no camera framing or lens workflow.",
+      "files": [],
+      "expectations": [
+        "Does not apply the camera naming, lens selection or focus-target workflow to a render-settings request.",
+        "Points to blender-light-and-render for Cycles render presets (preset_cycles) and sample settings, since this skill covers cinematic camera work beyond basic render setup.",
+        "Does not set a focal length, sensor size or depth-of-field focus object in the output."
+      ]
+    }
+  ]
+}

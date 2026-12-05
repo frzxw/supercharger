@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-exposure-color-grading",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My three.js scene is too bright after I added a sun and an HDR environment. I want automatic exposure that adapts when the camera moves into a dark tunnel. The look also needs a 3D LUT at the end. What is the correct pipeline order?",
+      "expected_output": "A pipeline plan with one exposure owner, GPU-resident automatic exposure with a named target and current EV, and the LUT placed in its declared domain after tone mapping.",
+      "files": [],
+      "expectations": [
+        "Keeps the photographed signal scene-linear until the final chain, and names one exposure owner, one tone-map owner and one output-conversion owner",
+        "For automatic exposure, keeps targetEV and currentEV in GPU state and advances adaptation every rendered frame toward the last valid target",
+        "Taps the resolved, pre-bloom HDR for the meter by default, as the skill recommends",
+        "Places a tone-mapped-linear LUT after the tone map and before output conversion, and when output is explicit sets RenderPipeline.outputColorTransform to false and marks needsUpdate after the change"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to cut from an indoor shot to an outdoor shot and keep the exposure preserved. My LUT looks wrong in the highlights, my fixed EV is set to 2 stops, and bloom is on. Where do I start?",
+      "expected_output": "A response that gives an explicit cut policy, the EV shift for a pure scale change, a calibration fixture for fixed exposure, and a check that bloom shares the same radiance scale.",
+      "files": [],
+      "expectations": [
+        "Gives the cut an authored hold, reseed or fixed-EV policy rather than leaving the exposure to jump",
+        "For a pure positive scale change L_new = k * L_old, shifts the fixed EV or both automatic states by -log2(k), and says this is not a shortcut for normal lighting changes",
+        "Says a change of radiance basis, working primaries or exposure key is a new exposure epoch, and that other incompatible changes reset or reseed automatic exposure",
+        "Asks that lights, environment, atmosphere, emissive materials and bloom sources share one physical or perceptual radiance scale, and suggests a calibration card to prove the fixed EV"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make a three.js cube spin with a red material and add a toggle that switches it to wireframe.",
+      "expected_output": "A response that does not add exposure, tone-map or LUT steps, and points to a materials or scene setup skill.",
+      "files": [],
+      "expectations": [
+        "Does not describe metering, EV adaptation, tone mapping or 3D LUT placement for a simple spinning cube",
+        "Does not mention outputColorTransform, renderOutput or the identity 3D LUT example",
+        "Points to a materials or scene skill, such as threejs-materials-lighting or threejs-scene-setup, for the material and scene setup"
+      ]
+    }
+  ]
+}

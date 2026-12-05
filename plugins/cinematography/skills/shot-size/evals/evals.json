@@ -1,0 +1,40 @@
+{
+  "skill_name": "shot-size",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm storyboarding a 45-second explainer for a phone app. The opening should show the whole phone in a hand, the reveal should be the button press, and the ending should return to the hand. Pick a shot size for each moment and tell me how to cut between them.",
+      "expected_output": "A three-part shot plan that opens wide, goes to an extreme close-up on the button press, and returns wide, with a note that each cut steps about two sizes.",
+      "files": [],
+      "expectations": [
+        "Assigns an extreme close-up (ECU) to the button press, matching the table row 'one detail'",
+        "Opens on a wide shot to establish and returns wide to release, as the rule 'Open wide to establish, go tight on the payoff, return wide to release' requires",
+        "Tells the user to step by about two sizes when cutting, for example wide to medium close-up and not wide to knees-up",
+        "Favours medium close-up and closer for this short vertical video, because wide shots lose the subject on a phone"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My 9:16 video shows a whole room in each shot and viewers drop off in the first few seconds. The client also wants a microscope cell as the hero object. Which sizes should I use, and what does 'face' mean for a cell?",
+      "expected_output": "A revised size plan that moves to medium close-up and closer for the vertical format, treats the key feature of the cell as its face, and varies the size from shot to shot.",
+      "files": [],
+      "expectations": [
+        "Recommends medium close-up (MCU) and closer for the vertical video, citing that wide shots lose the subject on a phone",
+        "Explains that for an object such as a cell the key feature takes the place of the face in the size definitions",
+        "Tells the user to vary sizes shot to shot so that two neighbouring shots are not the same size",
+        "Suggests opening wide to establish the room or the setting, then going tight on the cell"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Which camera focal length gives the best depth of field when I shoot a portrait with a blurred background in three.js?",
+      "expected_output": "An answer that routes the focal length and depth-of-field question to a lens skill instead of ranking shot sizes.",
+      "files": [],
+      "expectations": [
+        "Does not rank or choose shot sizes such as ECU, CU or MCU as the answer to a focal length question",
+        "Does not use the 'Says' column of the shot-size table to justify a lens choice",
+        "Points to a lens or depth-of-field skill, such as threejs-camera-lenses or lens-and-dof, for focal length and blur"
+      ]
+    }
+  ]
+}

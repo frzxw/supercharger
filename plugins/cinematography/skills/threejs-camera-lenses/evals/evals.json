@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-camera-lenses",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want a three.js shot where the camera stays in one place and the focal length eases from 24 mm to 58 mm on a bird on a branch. The bird should stay sharp and the background should go soft. How do I set this up?",
+      "expected_output": "A fixed-position lens setup that animates millimetres separately from the camera pose, computes the vertical field of view from a 36 by 20.25 mm gate, and places the focus plane on the bird.",
+      "files": [],
+      "expectations": [
+        "Keeps camera pose, focal length, focus distance and aperture as separate controls, and holds the camera position fixed while the millimetres change",
+        "Computes the vertical field of view as 2 * atan(sensorHeight / (2 * focalLength)) with the 36 mm wide, 20.25 mm high 16:9 gate, and converts it to degrees for camera.fov",
+        "Sets the focus plane in metres along the camera's local forward axis, using the nearer visible eye of the bird",
+        "Animates the millimetres and the camera motion independently, on the same fixed-step clock when exporting film"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want a dolly zoom that matches a 35 mm look on a 9:16 phone portrait frame, and I need a deterministic 4K film export for an offline render. Sometimes the render comes out a frame off. What should I check?",
+      "expected_output": "A checklist covering the dolly versus zoom distinction, the gate-fit policy for portrait framing, blur recomputed at the actual 4K backing-buffer height, and a fixed-step clock for export.",
+      "files": [],
+      "expectations": [
+        "Explains that a dolly changes the camera position and a zoom at a fixed position only crops the same perspective, so the two must not be confused",
+        "Chooses a gate-fit policy for the portrait framing and uses the same convention for presets and the displayed millimetres",
+        "Recomputes the signed blur radius at the actual backing-buffer height for 4K rather than reusing a fixed value",
+        "Advances the camera and the subject on the same fixed-step clock for film export so frames are repeatable"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a three.js function that loads a glTF character and plays its idle animation clip on a loop.",
+      "expected_output": "Guidance that does not add a sensor gate, focus plane or depth-of-field step, and points to a model-loading or animation skill instead.",
+      "files": [],
+      "expectations": [
+        "Does not add a sensor gate, vertical field of view calculation or focus plane, which this skill's method requires for lens work",
+        "Does not recommend a signed blur radius or depth-aware shallow focus for the character",
+        "Points to a loading or animation skill, such as threejs-gltf-loading named in the materials-lighting skill, for the glTF and clip work"
+      ]
+    }
+  ]
+}

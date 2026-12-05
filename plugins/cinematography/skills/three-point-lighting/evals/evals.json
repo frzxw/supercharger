@@ -1,0 +1,40 @@
+{
+  "skill_name": "three-point-lighting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm lighting a three.js character model in a dark studio. I want a key light from the front left, a fill, and a rim light behind the figure. Give me starting positions and intensities for each light.",
+      "expected_output": "Three named lights, Key, Fill and Rim, each with a starting angle and an intensity relationship to the key, with the rim kept below the key.",
+      "files": [],
+      "expectations": [
+        "Names the lights by role as Key, Fill and Rim, as the skill recommends for tuning",
+        "Starts the key at about 45 degrees above and 30 degrees to the side of the subject",
+        "Places the fill opposite the key at half to a quarter of the key intensity",
+        "Places the rim behind the subject to give a bright edge, and says it must not outshine the key"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My character's face looks flat and washed out, but I also want strong contrast. My fill is at 90 percent of the key and the rim is brighter than the key. What should I change to fix it?",
+      "expected_output": "A fix that lowers the fill toward a quarter to half of the key, and lowers the rim so it stays under the key and only outlines the figure.",
+      "files": [],
+      "expectations": [
+        "Explains that more contrast means lower fill, so the 90 percent fill should be reduced",
+        "Notes that a flat look comes from fill near the key intensity, which is why the face looks washed out",
+        "Says the rim must be reduced below the key, because it outlines the subject and does not light the face",
+        "Gives a target fill range of half to a quarter of the key rather than an arbitrary value"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up the lighting for a sunlit desert landscape with long shadows running across a dune field in three.js. The sun is low in the sky.",
+      "expected_output": "A response that does not assign key, fill and rim roles to a sun, and that routes the sun-shadow setup to a sun or directional light approach.",
+      "files": [],
+      "expectations": [
+        "Does not assign key, fill and rim roles to the sun, because this skill is for lighting a subject",
+        "Does not use the 45-degree key and 30-degree side placement for the landscape",
+        "Points to the light-types skill or a sun or directional light approach for the long shadows"
+      ]
+    }
+  ]
+}

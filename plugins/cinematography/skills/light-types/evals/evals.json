@@ -1,0 +1,43 @@
+{
+  "skill_name": "light-types",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a three.js scene of a ceramic mug on a wooden desk. The room has a daylight-style sun coming in from the upper right, a large soft window on the left, and I want a small desk lamp near the mug. Which light type should I use for the sun, the window and the desk lamp, and how should the shadows differ between them?",
+      "expected_output": "A short mapping that assigns a sun or directional light to the sun, an area light to the soft window, and a point or spot light to the desk lamp, with a note on how light size changes shadow softness.",
+      "files": [],
+      "expectations": [
+        "Assigns a sun or directional light to the outdoor-style sun, because the skill's table lists sun for outdoor, one parallel direction",
+        "Assigns an area light to the large soft window, matching the table row 'Area: soft studio light, windows'",
+        "Assigns a point light to the desk lamp (bulb row) or a spot light if the lamp is focused into a cone, and gives a reason tied to the table",
+        "States that a bigger area light gives softer shadows and a smaller one gives harder shadows",
+        "Advises using the fewest lights that give the look, and says each light needs a job"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need a stage spotlight on a singer in a dark club, a glowing neon sign behind her that should also throw light onto the floor, and a bright sun-like beam from the ceiling. I haven't decided whether I'm working in Blender or three.js yet. Just tell me which light types to use for each.",
+      "expected_output": "A per-light list naming a spot light for the stage light, a point light for the neon glow, and a sun-type light for the beam, with the engine left open because the table applies to both.",
+      "files": [],
+      "expectations": [
+        "Assigns a spot light to the stage spotlight, citing the table row 'Spot: flashlight, stage, focused drama'",
+        "Assigns a point light to the neon sign, citing the table row 'Point: bulbs, glow, emissive-style fill'",
+        "Does not give engine-specific settings or a Blender-only or three.js-only instruction, because the skill gives light types, not software steps",
+        "Does not treat the ceiling beam as a sun unless it is one parallel direction, and states the reasoning for whichever type it picks",
+        "Applies the fewest-lights rule by questioning whether every light listed has a separate job"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a three.js loader that brings in a glTF character with its textures and plays the walk animation clip on load. Which light should I add so the model is visible?",
+      "expected_output": "Guidance that is routed away from this skill's light-type choice: it should say that the loading and animation request belongs to a model-loading or animation skill, and it should not run the light-type table.",
+      "files": [],
+      "expectations": [
+        "Does not pick a sun, area, spot or point light for the character as a light-type decision",
+        "Does not apply the light-type table rows or the bigger-area-means-softer rule to the answer",
+        "Names a different skill for the glTF loading and animation work, such as threejs-gltf-loading, which the materials-lighting skill lists as the related model-loading skill",
+        "Keeps any lighting remark to a generic note that the model needs some light, without choosing a light type from this skill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "staging-one-action",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My motion graphic opens with a title, a logo, three icons flying in and a counter all moving at once in the first 4 seconds. Viewers miss the headline, which is nine words long. How should I fix the staging and the on-screen text timing?",
+      "expected_output": "A revised opening with one main action at a time, pauses between beats, and a headline held on screen for up to three times its read-aloud time.",
+      "files": [],
+      "expectations": [
+        "Reduces the opening to one main action at a time and says the other elements should not compete for stage presence",
+        "Inserts pauses so the viewer can process the headline",
+        "Sets the headline on screen for up to three times the time it takes to read it aloud, and shows how the nine-word line gives that duration",
+        "Suggests using the camera to move toward the area of interest instead of adding more elements"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In my 3D explainer a character dances in the foreground while a car crashes in the background. I want the audience to notice the crash, but I can't cut the dance. What staging should I use?",
+      "expected_output": "A staging plan that picks one main focus, sequences the two actions rather than running them together, and uses the camera rather than extra elements to draw the eye.",
+      "files": [],
+      "expectations": [
+        "Names one main action to lead, and says the dance and crash should not both compete at the same time",
+        "Uses the camera to move toward the crash rather than adding more elements or effects",
+        "Suggests holding the key pose long enough to register, and avoids fast cutting",
+        "Gives a sequencing option, such as a pause or a short hold so the crash lands on its own, instead of ignoring the request to keep the dance"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give me a colour palette for a dark fantasy poster with a warm torch against cold stone.",
+      "expected_output": "A palette answer that does not use this skill's staging, pause or on-screen text rules, and points to a colour or lighting skill instead.",
+      "files": [],
+      "expectations": [
+        "Does not apply the one-action, pause or on-screen text duration rules to a poster palette request",
+        "Does not give a text-reading time or a 3x-read-aloud duration",
+        "Points to a colour or light skill, such as color-temperature, for warm and cool colour choices"
+      ]
+    }
+  ]
+}

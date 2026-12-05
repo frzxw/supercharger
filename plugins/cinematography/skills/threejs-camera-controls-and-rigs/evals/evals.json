@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-camera-controls-and-rigs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a three.js turntable viewer for a car model. The camera should frame the whole model automatically with perspective, then let the user orbit. After they stop, I want a six-second scripted dolly that starts from wherever the orbit left the camera. How should I structure the rig?",
+      "expected_output": "A rig plan with one writer per camera channel, a bounds-fit perspective framing with orbit controls, and an explicit handoff into and out of the scripted dolly.",
+      "files": [],
+      "expectations": [
+        "Assigns exactly one writer for the semantic pose, which is the active controls or the authored shot at any moment, as section 1 requires",
+        "Uses a bounds-fit perspective view with orbit controls for the asset inspection branch",
+        "Describes the handoff as capturing the start pose once, writing a positional lerp and a shortest-path quaternion slerp, and copying the exact target at completion",
+        "States that on return to orbit controls the controls are recreated and the delivered pose is reapplied after the constructor update, with input held until the first update(0)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My camera jitters and snaps when I switch from orbit controls back to my scripted shot. The scene is placed about six million metres from its origin and vertices wobble. I also use TRAA for anti-aliasing. What is causing this and how do I fix it?",
+      "expected_output": "A diagnosis that covers the controls handoff, the large-coordinate precision path, and the TRAA history reset, each with the specific fix the skill gives.",
+      "files": [],
+      "expectations": [
+        "Says that OrbitControls must be recreated and the pose reapplied, and that input is held until the first update(0) so the position does not jump",
+        "Keeps global positions in CPU double precision or a high/low representation, and rebases only at a declared precision threshold",
+        "Notes that the stock TRAANode has no public history reset, so it should be recreated at an incompatible epoch or replaced by a separately owned node",
+        "Says a cut or teleport increments the affected history epoch before rendering, so stale history is not reused"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make the 3D model of my chair spin in a loop with keyframed rotation and spring easing so the motion looks bouncy. The camera stays fixed.",
+      "expected_output": "A response that does not build a camera rig for the chair and instead points to a procedural motion skill for scene-object motion.",
+      "files": [],
+      "expectations": [
+        "Does not describe camera handoffs, orbit recreation or the single-writer camera channel table, because the request is about object motion, not the camera",
+        "Does not give a camera projection, support-set or safe-frame calculation for this request",
+        "Points to threejs-procedural-motion-systems for scene-object motion, as the skill's Routing section names it"
+      ]
+    }
+  ]
+}
