@@ -1,0 +1,40 @@
+{
+  "skill_name": "explain-one-claim",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My explainer script says 'Our battery lasts 14 hours on a single charge.' Our presenter stands at a desk. What's the shot plan for that line?",
+      "expected_output": "A one-shot plan for the battery line: one presenter action, a directional entrance, a B-roll cutaway that matches the sentence, and a cut during motion.",
+      "files": [],
+      "expectations": [
+        "Limits the shot to one presenter action and does not stack several at once",
+        "Plans the entrance by reading direction, for example the device entering from the left toward the presenter",
+        "Puts a B-roll cutaway that matches the sentence about battery life, using the 14 hours figure from the user's own script",
+        "Cuts during motion between the presenter and the cutaway",
+        "Names the upstream skills in order: staging-one-action, enter-exit-direction, a-roll-b-roll, easing-by-role and cut-on-action"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My claim is one sentence with three points: 'it's faster, cheaper and safer than the old model.' I want it all in one 15-second shot with a transition, a speed ramp and a logo.",
+      "expected_output": "A reply that splits the three points across separate shots and rejects stacking everything into one shot.",
+      "files": [],
+      "expectations": [
+        "Splits the three points into separate shots rather than one shot for the whole sentence",
+        "Keeps each shot to one action and one idea",
+        "Does not add any figure that is not in the script"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 500-word blog post explaining how batteries work.",
+      "expected_output": "A written blog post, with no shot list, B-roll plan or cut rules.",
+      "files": [],
+      "expectations": [
+        "Does not produce a shot list, B-roll plan or cut rules",
+        "Does not apply the one-idea-per-shot rule to the prose",
+        "Points to a writing or docs skill such as anthropic-skills:docs for the blog post rather than an editorial skill"
+      ]
+    }
+  ]
+}

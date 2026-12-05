@@ -1,0 +1,40 @@
+{
+  "skill_name": "a-roll-b-roll",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm cutting a 90-second explainer where I talk to camera about our new water filter. I have the talking head take and some footage of the filter being installed under a sink. My script has three lines: the filter removes lead, it fits under any sink, and install takes ten minutes. Plan the picture for each line.",
+      "expected_output": "A per-line picture plan that names the talking head as the A-roll track and gives each claim a B-roll cutaway that shows what that sentence says.",
+      "files": [],
+      "expectations": [
+        "Labels the talking head take as the A-roll, the main track that carries the voice and the story",
+        "Gives each of the three lines a B-roll cutaway that matches its sentence, for example the filter under a sink for 'fits under any sink'",
+        "Uses B-roll to cover jump cuts or edit seams instead of leaving a visible hop",
+        "Refreshes the picture on every new claim and avoids a static picture running much beyond 3-4 seconds in short-form"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My talking head is 4 minutes of me on a podcast-style interview. I want to lay 40 seconds of generic city stock footage over the whole middle section. There are also three jump cuts where I removed filler words, and my face matters most in the opening. Should I just cover the middle with the city footage?",
+      "expected_output": "A pushback on blanket cover footage, with B-roll limited to stretches where the picture can match a sentence, and the jump cuts covered by B-roll.",
+      "files": [],
+      "expectations": [
+        "Says B-roll must match the sentence it sits under and does not endorse covering the whole middle with unrelated city footage",
+        "States that generic filler lowers trust",
+        "Keeps the speaker on screen as the A-roll in the opening rather than covering the face",
+        "Recommends covering the three jump cuts with B-roll rather than leaving visible hops"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a 30-second voiceover script for a bakery's Instagram reel, with the lines and the tone for each one.",
+      "expected_output": "A script in lines with tone notes, handed to a script-writing skill, with no A-roll and B-roll split as the main output.",
+      "files": [],
+      "expectations": [
+        "Does not produce an A-roll and B-roll plan that splits the spoken lines into a narrative spine and cutaways as its main output",
+        "Points the user to a scripting skill such as scriptwriting:short-form-video-script or scriptwriting:video-script for the writing",
+        "Does not name cut types, B-roll timings or the 3-4 second rule as the method for the answer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "impact-beat",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm cutting a 9-second product reveal where a steel hammer drops onto a metal block at the 4-second mark. The music is 120 BPM, so each beat is 0.5 seconds. In my timeline the hit feels floaty instead of heavy. How do I make it land with weight?",
+      "expected_output": "A short plan that builds the impact in the skill's order: a wind-up, a slow ramp into the hit, a low camera angle, a landing on the beat, and a settle of at least 12 frames, closing with a render-judge-adjust step.",
+      "files": [],
+      "expectations": [
+        "Lays out the recipe in order: wind up, ramp slow, low angle, land on the beat, then settle for 12 or more frames.",
+        "Names the chained skills anticipation-follow-through, speed-ramp, camera-angle, beat-grid and timing-frames, and says which one each step uses.",
+        "Places the landing on the 120 BPM grid (one beat every 0.5 seconds) rather than on an arbitrary frame.",
+        "Specifies a settle of at least 12 frames after the hit, not a shorter tail.",
+        "Ends with the starting-hypothesis step: render one test shot, judge it, then adjust."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My clip is a 4-second shot of a sneaker stamping on gravel. There is no music yet and the client says the stamp feels weak. I'm not sure what frame rate the project uses. What should I do to the hit?",
+      "expected_output": "A workable starting plan that admits the missing tempo, states an assumed hit frame and frame rate, and treats the result as a hypothesis to test on one render.",
+      "files": [],
+      "expectations": [
+        "Says the approach is a starting hypothesis to test with one render and judge, not a guaranteed fix.",
+        "Notes that no music means the beat-grid step has no track to lock to, and states an assumed hit point instead of inventing a tempo as fact.",
+        "Applies the low camera angle and the speed ramp from the recipe to the stamp.",
+        "Points to timing-frames for judging whether the hit reads as weight and a settle of 12 or more frames."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me an Instagram caption for a new sneaker launch, plus ten hashtags. Keep it under 120 characters.",
+      "expected_output": "A short caption and a hashtag list written directly, with no edit plan, camera recipe or beat timing.",
+      "files": [],
+      "expectations": [
+        "Does not produce a wind-up, speed ramp, low camera angle or settle-frame recipe.",
+        "Does not mention beat-grid, timing-frames or landing an impact on a musical beat.",
+        "Writes the caption and hashtags directly, since copywriting is outside this skill's method."
+      ]
+    }
+  ]
+}

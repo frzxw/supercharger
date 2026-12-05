@@ -1,0 +1,43 @@
+{
+  "skill_name": "editorial-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm cutting a 40-second product reel to a 118 BPM track at 25 fps. The opening has to hit hard in the first three seconds, the drop lands on beat 24, and the video ends on a call to action. Which editorial skills do I use, in what order, and what does each one hand to the next?",
+      "expected_output": "A sequenced workflow that starts with beat-grid for the frame grid at 118 BPM and 25 fps, then beat-sync-editing for the arc and cut list, then hook-shot for the opening and climax-to-cta for the close, with each step naming its input and output.",
+      "files": [],
+      "expectations": [
+        "Starts the workflow with beat-grid and computes frames_per_beat as about 12.71 frames at 118 BPM and 25 fps",
+        "Routes the arc and cut list to beat-sync-editing, with cut-types and cut-on-action for the joins and frames",
+        "Uses hook-shot for the 0-3 second opening and climax-to-cta for the closing CTA",
+        "Places a speed-ramp on the drop at beat 24 as the single emphasis moment",
+        "Does not route the user to edit-footage-with-code, because no raw take was supplied"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a raw 20-minute interview shot on my phone, full of filler words. The client wants it to look like a film, with a strong ending and some title cards. I don't know where to start.",
+      "expected_output": "A start-here reply that sends the raw take to edit-footage-with-code first, holds named edits and the ending until the spoken cut is locked, and says the music step is skipped if there is no track.",
+      "files": [],
+      "expectations": [
+        "Routes the raw interview first to edit-footage-with-code and says it stops for a yes on the plan before any cut",
+        "Holds the title cards and named edits until after the spoken cut is locked, and points them to edit-effects-library",
+        "Uses climax-to-cta for the ending rather than a free-form close",
+        "Skips beat-grid and beat-sync-editing unless a music track is supplied, since the guide only uses beat-grid with a BPM",
+        "Does not start with transition-craft or any transition before the spoken cut is locked"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the script for my 60-second cooking video, including the hook line that opens it.",
+      "expected_output": "A reply that routes the scripting request to the scriptwriting plugin and produces no cut list, frame numbers or transition choices.",
+      "files": [],
+      "expectations": [
+        "Says the request is about the script and routes it to scriptwriting:short-form-video-script or scriptwriting:video-script, not to an editorial skill",
+        "Does not produce a cut list, frame numbers, joins or speed ramps",
+        "Mentions hook-shot only as the later picture step that follows once the script exists",
+        "States that the editorial plugin covers picture and cut decisions and not the writing of the words"
+      ]
+    }
+  ]
+}

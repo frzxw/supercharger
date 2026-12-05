@@ -1,0 +1,40 @@
+{
+  "skill_name": "continuity-180",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Two people sit across a cafe table, A on the left of frame and B on the right. I have a wide shot and then a close-up of A, and in the close-up A looks left toward B. Can the next shot put the camera on the other side of the table?",
+      "expected_output": "An answer that draws the 180-degree axis, says the far-side camera crosses it, and gives the options that keep screen direction and eyeline.",
+      "files": [],
+      "expectations": [
+        "Draws the 180-degree axis between A and B and says a camera on the opposite side of the table crosses it",
+        "Explains that crossing the axis flips left and right, so A would no longer stay on the left",
+        "Lists the ways to cross on purpose: a neutral shot on the axis, a visible camera move across it, or a cutaway",
+        "Checks the eyeline of the close-up against where B sits in the wide, since the looked-at thing must be on the side the character looked toward"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In my chase shot a car moves right to left across a street in the wide, then the close-up of the driver is shot from the other side, so the car now moves left to right. I shot the close-up from a 15-degree move. What do I fix?",
+      "expected_output": "A diagnosis that the reversed travel is an axis crossing and the 15-degree move is too small, with a fix that changes the camera position or size.",
+      "files": [],
+      "expectations": [
+        "Identifies the reversed travel direction as a 180-rule crossing and says the axis follows the direction of travel",
+        "Notes that 15 degrees falls short of the roughly 30 degrees the 30 rule asks for between shots of the same subject, so it reads as a jump",
+        "Recommends moving the camera at least about 30 degrees or changing the shot size clearly",
+        "Asks whether the story says the car turns back, because a subject leaving frame right enters the next shot from the left unless the story turns them back"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set the white balance for a cafe interior that has tungsten lamps and daylight from a window.",
+      "expected_output": "A reply about light colour that does not discuss camera position, axis or eyeline.",
+      "files": [],
+      "expectations": [
+        "Does not discuss the 180-degree axis, the 30-degree rule or eyeline",
+        "Points to cinematography:color-temperature for the mix of warm and cool sources",
+        "Explains the light colour question in terms of Kelvin and warm or cool light rather than shot placement"
+      ]
+    }
+  ]
+}

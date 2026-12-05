@@ -1,0 +1,41 @@
+{
+  "skill_name": "reveal",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm filming a 10-second shot of a cathedral for a travel reel. I want the viewer to feel how huge the nave is before they see the whole thing. How should I stage the reveal?",
+      "expected_output": "A staged reveal that opens on a close-up, pulls back to a wide shot, keeps negative space, holds after the reveal, and times the music to swell and then drop.",
+      "files": [],
+      "expectations": [
+        "Starts on a close-up and pulls back to a wide or extreme wide shot, matching the recipe's order.",
+        "Leaves negative space in the frame during the reveal.",
+        "Holds on the frame after the reveal rather than cutting away at once.",
+        "Specifies that the music swells and then drops under the reveal.",
+        "Names the chained skills camera-movement, shot-size, focal-point-thirds, pacing-arc and audio-hierarchy."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The reveal at the end of my product video is a bottle, but the bottle is already in the first frame. I can't decide between a slow dolly and a crash zoom, and I only have one take, so there's no second wide shot to pull back into.",
+      "expected_output": "A corrected sequence that stops showing the answer early, picks one camera move, and accounts for the missing wide framing before any render.",
+      "files": [],
+      "expectations": [
+        "Says the answer should not appear before the reveal and that the shot should open on a close-up.",
+        "Notes that the recipe needs a pull back to a wide or extreme wide shot and that the single take does not yet provide one.",
+        "Chooses between the dolly and the crash zoom with a reason drawn from camera-movement, or asks for the one choice it needs.",
+        "Ends with a starting hypothesis to render once and judge, not a final claim."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the opening voiceover script for my sales explainer. I need a hook in the first three seconds that makes people want to keep watching.",
+      "expected_output": "A written voiceover script with a hook in the opening three seconds, with no camera, framing or music-timing instructions.",
+      "files": [],
+      "expectations": [
+        "Does not discuss shot size, pull-back moves, negative space or focal-point placement.",
+        "Does not propose a music swell and drop or any audio timing for a reveal.",
+        "Writes the script as copy and says that a script or hook skill, not reveal, is the right tool for this request."
+      ]
+    }
+  ]
+}

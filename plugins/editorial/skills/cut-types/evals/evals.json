@@ -1,0 +1,39 @@
+{
+  "skill_name": "cut-types",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm joining a talking reaction into a product demo. The new clip's voice starts before its picture appears. Which cut should I use and by how many frames?",
+      "expected_output": "A J-cut recommendation with the audio offset in frames, using the cut-types table.",
+      "files": [],
+      "expectations": [
+        "Picks a J-cut because the audio of the new clip starts before its picture",
+        "Gives the audio offset as 4 to 12 frames early at about 30 fps",
+        "States that a hard cut is the default and any other transition needs a reason"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want a match cut from a spinning coin to a spinning globe, and a whip on top of it. The coin shot is 60 fps slow motion and the project runs at 25 fps.",
+      "expected_output": "A match cut with zero offset plus a note on whether the whip is motivated, with timings re-derived for 25 fps.",
+      "files": [],
+      "expectations": [
+        "Describes the match cut as aligned on a shared shape or motion vector, at zero offset with a 1 to 2 frame tolerance",
+        "Says the offsets are frame counts at about 30 fps and must be re-derived for 25 fps",
+        "Notes that a whip needs matched blur direction and about 6 to 10 frames of blend, and that it needs a reason",
+        "Flags that the 60 fps slow motion needs its timing re-derived before the cut is set"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set the exposure so the sky doesn't blow out on my drone shot.",
+      "expected_output": "A reply that does not recommend a cut type and says the exposure question is outside this plugin.",
+      "files": [],
+      "expectations": [
+        "Does not recommend a hard cut, match cut, J-cut, L-cut or whip for this request",
+        "States that exposure is outside the editorial plugin and points to a cinematography or camera-setting skill instead",
+        "Does not present an offset in frames or a join type, since no two shots are being joined"
+      ]
+    }
+  ]
+}

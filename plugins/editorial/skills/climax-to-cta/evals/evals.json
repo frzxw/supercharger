@@ -1,0 +1,41 @@
+{
+  "skill_name": "climax-to-cta",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My product video is 20 seconds at 30 fps and 120 BPM. The drop lands at 12 seconds, and the final card carries the CTA 'Get it at shop.example.com'. How do I close it?",
+      "expected_output": "A closing plan that shortens shots to the drop at 12 seconds, uses one speed ramp, holds the final frame and keeps the CTA inside the safe margins.",
+      "files": [],
+      "expectations": [
+        "Shortens shots toward the drop at 12 seconds so the climax has the shortest shots",
+        "Uses exactly one speed ramp, landing on the drop",
+        "Holds the final frame and keeps the URL inside the safe margins, 10 percent from the edges on 16:9",
+        "Names the skills in order as pacing-arc, beat-grid, speed-ramp, safe-areas and audio-hierarchy",
+        "Says to render one test shot, judge it and adjust"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm closing a 60-second brand film. The client wants a CTA, a logo, a tagline and a QR code all on the last frame, and they want a fast whip into it. There is no music yet, so I don't know the BPM.",
+      "expected_output": "A close plan that flags the missing BPM before timing the shots, and keeps the final frame's elements within the safe margins.",
+      "files": [],
+      "expectations": [
+        "Notes that without a track there is no BPM, so the drop-timed shot lengths and beat grid cannot be set yet, and asks for the track or the BPM",
+        "Keeps the logo, tagline, CTA and QR code inside the safe margins instead of placing them at the frame edges",
+        "Plans one speed ramp that lands on the drop rather than one ramp per element",
+        "Holds the final frame as the close, rather than treating the whip as the closing move"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the closing line and call to action for my newsletter sign-up email.",
+      "expected_output": "Email copy for the closing line and CTA, with no video timing.",
+      "files": [],
+      "expectations": [
+        "Does not mention shot length, speed ramps, BPM, frames or safe margins as its method",
+        "Writes the copy for the email rather than a video close",
+        "Names a copy skill such as ux-system-principles:writing-for-users or design:ux-copy for the CTA wording"
+      ]
+    }
+  ]
+}

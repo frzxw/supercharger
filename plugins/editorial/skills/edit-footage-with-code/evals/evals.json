@@ -1,0 +1,42 @@
+{
+  "skill_name": "edit-footage-with-code",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a 14-minute raw talking-head take from my phone at 29.97 fps, and I want a clean six-minute version with the pauses and retakes removed. Give me the plan first and don't cut anything yet.",
+      "expected_output": "An intake report and a short plan that waits for a yes before any cut is made.",
+      "files": [],
+      "expectations": [
+        "Runs an ffprobe intake and conforms the phone footage to a constant 30 fps with fps=30, format yuv420p and fps_mode cfr, without using -r 30",
+        "Transcribes with word timestamps, runs analyze_take.py, and reads the transcript and review.md before proposing any cut",
+        "Writes a plan of 4 to 8 plain sentences and stops for a yes before cutting",
+        "States that cuts go only in the silence between words, never inside a word",
+        "Writes new files and never overwrites the source take"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here's a 9-minute podcast raw with two speakers. There's a retake in the middle of the intro, and I say '$400' in one joke that I want to keep. Just make the cut, don't ask me anything.",
+      "expected_output": "A cut plan that separates the two speakers and keeps the price exactly as spoken, with the no-questions request handled under the plan rule.",
+      "files": [],
+      "expectations": [
+        "Separates the two speakers before choosing content, as the skill requires for several speakers",
+        "Keeps '$400' exactly as spoken and does not invent or change any figure",
+        "Handles the no-questions request against rule 4: either shows the plan and waits for a yes, or proceeds only because the person asked for no stops, and says which",
+        "Chooses the retake on completeness and cleanliness and cuts a retake only when the repeat covers most of the earlier attempt",
+        "Lists the pauses that sit right before a number or punchline and flags them for the person to hear, and reports loudness numbers rather than claiming how the audio sounds"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Mix the background music under my podcast voice so the voice stays loud and the music ducks when I speak.",
+      "expected_output": "A reply that does not run the cut workflow and routes the sound mix to the sound design skills.",
+      "files": [],
+      "expectations": [
+        "Does not run the transcribe, edit-list or build_cut.py cut workflow for a sound-mix request",
+        "Points to sound-design:video-sound or sound-design:audio-hierarchy for ducking and the mix, as the skill routes any mix beyond a plain voice-and-bed mix to video-sound",
+        "States that it cannot hear the mix and reports only the loudness it measures"
+      ]
+    }
+  ]
+}

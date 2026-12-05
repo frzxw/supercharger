@@ -1,0 +1,40 @@
+{
+  "skill_name": "scale-comparison",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm shooting a 15-second clip to show that a 2-metre robot is taller than a parked bicycle. I'm using a 50 mm lens and the robot and bike are in the same room. How do I frame it to make the size felt?",
+      "expected_output": "A shot plan that pulls back or pedestals up, layers foreground, midground and background for parallax, uses a wide lens, and ends on an extreme wide shot.",
+      "files": [],
+      "expectations": [
+        "Uses a pull back or pedestal up as the camera move, matching the recipe.",
+        "Describes layered parallax with foreground, midground and background elements.",
+        "Recommends a wider focal length than the 50 mm lens, as the recipe's wide lens step calls for.",
+        "Ends the shot on an extreme wide shot."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to show a toy car next to a full-size sedan in one room. I only have a handheld phone and there's no space to walk backwards, so I can't pull back.",
+      "expected_output": "A workable alternative to pulling back, using pedestal up with layered depth and an extreme wide ending, with a note on the phone limits.",
+      "files": [],
+      "expectations": [
+        "Offers pedestal up as the replacement for pulling back when there is no room to move backwards.",
+        "Keeps the layered parallax from the recipe, with the toy car and sedan placed at different depths.",
+        "Still ends on an extreme wide shot to hold the comparison.",
+        "States the starting-hypothesis step: render one test, judge the size read, and adjust."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make a bar chart comparing my company's Q1 and Q2 sales for a slide deck. I need the axis to start at zero.",
+      "expected_output": "Advice on building or choosing a chart for the sales comparison, pointing to a chart-selection skill, with no camera, lens or shot-size guidance.",
+      "files": [],
+      "expectations": [
+        "Does not recommend a camera move, lens choice, depth layers or an extreme wide ending.",
+        "Points to a chart-type skill such as infographics:chart-choice, or to chart-building guidance, for the bar chart.",
+        "Does not apply the scale-comparison method to the chart at all."
+      ]
+    }
+  ]
+}

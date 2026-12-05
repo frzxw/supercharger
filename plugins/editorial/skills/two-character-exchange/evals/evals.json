@@ -1,0 +1,39 @@
+{
+  "skill_name": "two-character-exchange",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Two friends are talking at a cafe table. One sits to the left of the other. I have two cameras, both placed on the same side, pointed at them. How do I cut between them for a dialogue scene?",
+      "expected_output": "A coverage plan that keeps the axis with both cameras on one side, moves from over-the-shoulder to close-up, and uses a J or L cut for overlap.",
+      "files": [],
+      "expectations": [
+        "Names keeping the axis first and says both cameras stay on one side of the line between the speakers, as the continuity-180 step requires.",
+        "Recommends over-the-shoulder shots moving to close-ups during the dialogue.",
+        "Uses a J or L cut to overlap the audio between the two speakers.",
+        "Lists the step sizes between consecutive shots as part of the sequence, using the shot-size skill."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I shot an interview with one camera. In take one the subject looks screen-left, and in take two the subject looks screen-right, and the subject barely moves. I want to cut between the takes as a conversation. What do I do?",
+      "expected_output": "A diagnosis of the screen-direction mismatch and a fix that keeps the axis, either by reshooting or by using a close-up coverage change.",
+      "files": [],
+      "expectations": [
+        "Flags the screen-direction mismatch between the two takes as the problem to fix before cutting.",
+        "Says the fix keeps the axis, either by reshooting from the matching side or by changing coverage.",
+        "Proposes moving from an over-the-shoulder shot to a close-up as the coverage fix."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a script where two characters argue and then settle the argument, with a line for each character.",
+      "expected_output": "A written dialogue script with lines for each character, with no camera, axis or edit guidance.",
+      "files": [],
+      "expectations": [
+        "Does not give camera-axis, over-the-shoulder, close-up or J-cut instructions.",
+        "Writes the dialogue lines as script copy rather than applying the two-character-exchange coverage method.",
+        "Does not name continuity-180 or shot-size as steps for this request."
+      ]
+    }
+  ]
+}

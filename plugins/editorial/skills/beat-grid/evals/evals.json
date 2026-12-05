@@ -1,0 +1,40 @@
+{
+  "skill_name": "beat-grid",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My track is 124 BPM and I'm editing at 30 fps. I want to cut on every bar of the chorus. Give me the frame numbers for the first eight bars, starting at frame 0.",
+      "expected_output": "A frame list for eight bars at 124 BPM and 30 fps, computed from frames_per_beat and rounded to whole frames only at the end.",
+      "files": [],
+      "expectations": [
+        "Uses frames_per_beat = (60 / BPM) * fps, giving about 14.52 frames per beat at 124 BPM and 30 fps",
+        "Treats a bar as four beats, about 58.06 frames, so bar 2 starts at frame 58 and bar 3 at frame 116",
+        "Rounds each cumulative beat to a whole frame at the end rather than rounding frames_per_beat at each step",
+        "Keeps structural cuts on the bar rather than cutting on every beat"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My track has a 0.4 second silent intro before the first beat, it runs at 96 BPM, and the footage is 25 fps PAL. For the last eight bars I want a flash sequence cut on eighth notes. Give me the frame list.",
+      "expected_output": "A frame grid anchored to the beat-1 offset, with eighth-note frames at 96 BPM and 25 fps and the eighth-note cuts limited to the flash sequence.",
+      "files": [],
+      "expectations": [
+        "Captures the beat-1 offset as 10 frames (0.4 s at 25 fps) and anchors the grid there instead of at frame 0",
+        "Computes an eighth note as 7.8125 frames at 96 BPM and 25 fps, and a beat as 15.625 frames",
+        "Keeps the structural cuts on beat or bar and uses the eighth-grid accents only in the flash sequence",
+        "Rounds to whole frames at the end and checks the cumulative frame list for drift"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I sync my podcast audio to the video so the lips match? The camera and the microphone were on different clocks.",
+      "expected_output": "An answer about aligning speech audio with picture, without any musical beat grid.",
+      "files": [],
+      "expectations": [
+        "Does not state a BPM value or use the frames_per_beat formula, since the request has no music tempo",
+        "Does not recommend cutting to beats, bars or eighth notes as the method",
+        "Keeps the answer on picture-to-sound sync of speech rather than musical timing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "pacing-arc",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My 60-second brand film has eight shots, and every shot is cut at a steady 4 seconds. It feels like a flat ad. The track is 96 BPM. How should I change the shot lengths across the film?",
+      "expected_output": "A phase-by-phase plan that splits the film into establish, develop, climax and resolve, gives a cut frequency for each in beats and converts those beats to seconds at 96 BPM.",
+      "files": [],
+      "expectations": [
+        "Splits the film into establish, develop, climax and resolve phases, with each phase's cut frequency stated in beats.",
+        "Gives the cut frequencies from the table: 8-16 beats in establish, 8 to 4 in develop, 1-2 at the climax, and one long hold in resolve.",
+        "Converts beats to seconds at 96 BPM, where one beat is 0.625 seconds.",
+        "Explains that uniform pacing reads flat and tells the editor to vary shot lengths on purpose.",
+        "Calls for one beat of rest after the climax."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm cutting a 3-minute documentary. The director wants it to feel premium at the start and energetic at the end, but the middle keeps dragging. The music isn't chosen yet, so I don't have a tempo. How do I set the pacing?",
+      "expected_output": "A pacing plan that maps the premium and energetic personalities to the arc, shortens the develop section, and states the missing tempo as an assumption needed before beats can be converted to seconds.",
+      "files": [],
+      "expectations": [
+        "Maps the premium personality to 8-16 beat cuts with long holds, as the skill's personality note describes.",
+        "Maps the energetic personality to 1-2 beat cuts at the climax.",
+        "Says that beat counts cannot become seconds until a tempo is chosen, and asks for the tempo or states an assumed one.",
+        "Shortens the develop section from 8 beats down to 4 beats, so the middle accelerates rather than drags."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm colour grading my wedding video. I want the skin tones warmer and the sky a little less blue. Which LUT or curve should I use?",
+      "expected_output": "Colour-grading guidance on skin tones and sky, without any shot-length phases, cut frequencies or beat counts.",
+      "files": [],
+      "expectations": [
+        "Does not assign cut frequencies in beats, shot-length phases or a climax and resolve structure.",
+        "Does not mention beat-grid or converting beats to seconds.",
+        "Treats the request as a colour question and gives grading advice, or points to a colour-grading skill, instead of applying the pacing-arc method."
+      ]
+    }
+  ]
+}

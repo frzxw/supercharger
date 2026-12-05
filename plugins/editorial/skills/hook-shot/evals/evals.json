@@ -1,0 +1,41 @@
+{
+  "skill_name": "hook-shot",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My 30-second Reel opens on a 2-second logo animation. It's a skincare product filmed on a phone. How should the first 3 seconds open instead?",
+      "expected_output": "A replacement opening that starts on motion in the first 3 seconds, with a close-up, a push-in or whip-in, one action, a hit sound on frame 0 and text in the safe area.",
+      "files": [],
+      "expectations": [
+        "Replaces the logo open with motion in the 0 to 3 second window, and says the logo does not open the piece",
+        "Specifies an ECU or CU with a push-in or whip-in and one action",
+        "Places a hit SFX on frame 0 and keeps any on-screen text inside the safe area",
+        "Names the upstream skills in order: shot-size, camera-movement, safe-areas, staging-one-action and audio-hierarchy",
+        "Points to short-form-video-script or video-script for the script side of the opening"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The hook is me talking to camera for six seconds, saying 'so today I want to tell you about why...', and then the product appears. The phone was held at arm's length and I have no sound budget. What do I change?",
+      "expected_output": "A hook rebuilt inside 0 to 3 seconds with a close framing, one action and a frame-0 hit, plus a note that the spoken lead-in belongs to the script.",
+      "files": [],
+      "expectations": [
+        "Flags that a six-second spoken lead-in misses the 0 to 3 second hook window and moves motion into the first 3 seconds",
+        "Recommends an ECU or CU with one action in place of the arm's-length framing",
+        "Keeps the hit SFX on frame 0, the recipe's element, and flags that it still needs a source",
+        "Notes that the spoken lead-in is a script question for short-form-video-script or video-script"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the title card for my YouTube video: a lower third that reads 'Part 2: Budgeting'.",
+      "expected_output": "A reply that routes the lower-third title to a title-design skill and does not use the hook recipe.",
+      "files": [],
+      "expectations": [
+        "Does not apply the 0 to 3 second hook recipe (ECU, push-in, frame-0 hit) to the lower-third title",
+        "Points to animation:title-design for lower third and title templates",
+        "Does not describe the first three seconds of an edited opening"
+      ]
+    }
+  ]
+}

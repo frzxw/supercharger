@@ -1,0 +1,40 @@
+{
+  "skill_name": "speed-ramp",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My footage runs at 30 fps. A bat hits a ball at frame 28 of a 40-frame clip. I want the swing to run at full speed, slow down into the hit, then snap back to normal speed. Can you give me the ramp keyframes?",
+      "expected_output": "A keyframe plan at 30 fps with full speed to frame 20, an ease down to 25 percent between frames 20 and 28, the impact on frame 28, and an ease back to 100 percent by frame 40.",
+      "files": [],
+      "expectations": [
+        "Gives the timing 0-20 at 100 percent, 20-28 easing down to 25 percent, impact at frame 28, and 28-40 easing back to 100 percent.",
+        "Says to keep motion blur or shutter setting constant through the ramp, so the slow part does not strobe.",
+        "States that the impact lands on the beat.",
+        "Suggests frame blending or optical flow for the slow sections of footage."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want a speed ramp on every hit in my 3-minute sports montage, about 40 hits in total. The clip is 25 fps and I haven't worked out the beat yet. Can you set them all up?",
+      "expected_output": "A pushback on ramping every hit, a recommendation of a few emphasis ramps, a request for the beat positions, and a note that the 30 fps example must be recalculated for 25 fps.",
+      "files": [],
+      "expectations": [
+        "Pushes back that one ramp per beat of emphasis is the rule, so 40 ramps would dilute the effect.",
+        "Notes that the skill's example is set at 30 fps, so the frame numbers must be recalculated for 25 fps rather than copied.",
+        "Asks for or requires the beat positions before setting the impact frames, because the impact must land on the beat.",
+        "Recommends choosing only a few hits as ramps."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Speed my two-minute lecture recording up to 1.5 times so it fits a 90-second slot.",
+      "expected_output": "A plain constant-speed change, with no run-up, ease-down, impact frame or snap-back curve.",
+      "files": [],
+      "expectations": [
+        "Does not design a curve with a run-up, an ease down to a slow section, an impact frame and an ease back.",
+        "Does not place any frame on a beat, since no emphasis moment is being built.",
+        "Treats the request as a uniform speed change rather than an emphasis ramp, and says that the ramp method does not apply here."
+      ]
+    }
+  ]
+}

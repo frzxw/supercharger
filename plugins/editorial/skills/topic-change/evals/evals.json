@@ -1,0 +1,39 @@
+{
+  "skill_name": "topic-change",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My explainer moves from the problem section to the solution section. The narrator says 'so here's how it works', and the B-roll is a locked-off shot of a laptop on both sides of the cut. What is the cleanest way to change the topic?",
+      "expected_output": "A section change built from a match cut or J-cut, a whip pan, a pace reset and a new musical phrase, with the cut-types and camera-movement steps named.",
+      "files": [],
+      "expectations": [
+        "Recommends a match cut or J-cut as the first step of the transition.",
+        "Suggests a whip pan as the camera move that carries the change.",
+        "Advises resetting the pace with the pacing-arc approach at the section change.",
+        "Calls for a new musical phrase at the topic change, or says what audio change marks the new section."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My three-chapter cut has no music yet, and chapter two is only 8 seconds long. Chapters two and three both use the same locked-off shot of a desk. What do I do at the chapter break?",
+      "expected_output": "A chapter-break plan that handles the missing musical phrase honestly, varies the locked-off shot with a camera move, and resets pace for the short chapter.",
+      "files": [],
+      "expectations": [
+        "States that there is no musical phrase to cut to, and does not invent music as a given.",
+        "Flags the repeated locked-off desk shot and proposes a camera move, such as a whip pan or a match cut, to differentiate the two chapters.",
+        "Applies the pace reset from the recipe, with pacing-arc deciding how the short chapter is cut."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a transition sentence for my essay that moves from the introduction into the methods section.",
+      "expected_output": "One or two sentences of written prose that link the introduction to the methods section, with no picture-edit terms.",
+      "files": [],
+      "expectations": [
+        "Does not recommend a match cut, J-cut, whip pan or any picture edit.",
+        "Does not mention a musical phrase, pace reset or audio hierarchy.",
+        "Writes the transition as prose, since the skill covers video section changes and this is a written document."
+      ]
+    }
+  ]
+}

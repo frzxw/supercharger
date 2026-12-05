@@ -1,0 +1,41 @@
+{
+  "skill_name": "edit-effects-library",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a lower third for my talking head that reads 'Dana Ruiz, Head of Ops', and an end card with a call-to-action button. I'm using FFmpeg on a 1920x1080, 30 fps file.",
+      "expected_output": "A named lower third and a named end card from the library, each with an FFmpeg recipe and timings from its reference file.",
+      "files": [],
+      "expectations": [
+        "Names the Clean Lower Third take from the titles reference and opens that file before building",
+        "Keeps the name text inside the safe zone, 10 percent from the edges on 16:9",
+        "Uses the Action Line with CTA Button take from the end cards reference for the end card, with its timing",
+        "Gives FFmpeg recipes and does not switch to HyperFrames or Remotion for these two effects",
+        "Normalises the clips before joining with fps=30, scale=1920:1080, setsar=1, settb=AVTB and format=yuv420p"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want a whip, a glitch and a page curl between my five clips in a HyperFrames project, plus a zoom into the terminal screen. Build all of them.",
+      "expected_output": "A reply that narrows the request to one transition family, keeps most joins as plain cuts, and builds in the existing HyperFrames project.",
+      "files": [],
+      "expectations": [
+        "Warns against mixing whips, glitches and page curls in one edit and recommends one transition family",
+        "Recommends plain cuts for most joins and reserves a transition for a change of place, time or idea",
+        "Keeps the transition at or under 12 frames at 30 fps so it does not read as a scene of its own",
+        "Uses the HyperFrames recipe in the project rather than switching to FFmpeg or Remotion"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the brand voice for our app's onboarding screens.",
+      "expected_output": "A reply that does not build any edit and points to a copy skill.",
+      "files": [],
+      "expectations": [
+        "Does not give FFmpeg, HyperFrames or Remotion build steps or transition timings",
+        "Does not name any take from the library index",
+        "Points to a UI copy skill such as ux-system-principles:writing-for-users or design:ux-copy for onboarding copy"
+      ]
+    }
+  ]
+}

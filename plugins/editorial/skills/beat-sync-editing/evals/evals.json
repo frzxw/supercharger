@@ -1,0 +1,41 @@
+{
+  "skill_name": "beat-sync-editing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a 30-second sneaker spot at 30 fps and 128 BPM, and the drop is at beat 32. Plan the edit: the arc, the cut list and where the one big speed ramp goes.",
+      "expected_output": "An edit-timing plan with a track spec, arc phases with frame ranges, a cut list in frame numbers, and one speed ramp landing on the drop.",
+      "files": [],
+      "expectations": [
+        "Produces a track spec with BPM, fps, beat-1 offset, drop frame and frames_per_beat (about 14.06 frames at 128 BPM and 30 fps)",
+        "Shapes the arc as Establish, Develop, Climax and Resolve, with shot length shortening toward the climax and a hold after it",
+        "Places the biggest visual on the drop at beat 32 and expresses every cut as an absolute frame number",
+        "Specifies one speed ramp into the hit as eased time-remap keyframes with optical flow or frame blending enabled"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My edit feels flat and I put a cross-dissolve on every beat because I wanted it smooth. The track is 110 BPM, but the first beat lands about 0.2 seconds late. It is a 9:16 video I'm building in Remotion. Fix it.",
+      "expected_output": "A diagnosis of the every-beat cutting and dissolves, a hard-cut-by-default fix on phrases, and a Remotion-ready timing plan once the frame rate is confirmed.",
+      "files": [],
+      "expectations": [
+        "Names cutting on every beat and a dissolve on every cut as the causes, and recommends cutting on 2, 4 or 8 beat phrases instead",
+        "Recommends hard cuts by default and says a dissolve is not a fix for a bad cut",
+        "Asks for or states the frame rate before converting the 0.2 second offset to frames, and anchors the cumulative beat math to that offset",
+        "Maps the plan to Remotion as Sequence from and durationInFrames values, an eased interpolate for each ramp, and an offset audio element for J or L cuts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Cut a 20-minute interview to remove the ums and the dead air.",
+      "expected_output": "A reply that routes the job to transcript-based cutting, not a beat-timed edit plan.",
+      "files": [],
+      "expectations": [
+        "Does not build a BPM grid, a beat-based cut list or a speed ramp for this request",
+        "Points the user to edit-footage-with-code for transcript-based cutting of filler words and dead air",
+        "Says cuts go only in the silence between words and never inside a word",
+        "States that the source file is left untouched and the cut is written to new files"
+      ]
+    }
+  ]
+}

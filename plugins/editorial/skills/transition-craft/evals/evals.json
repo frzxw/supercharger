@@ -1,0 +1,40 @@
+{
+  "skill_name": "transition-craft",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a hard impact cut between a racing car crossing a finish line and a crowd shot. The music is 128 BPM and I want a camera shake that hides the cut and lands on the downbeat. Which template and preset should I use?",
+      "expected_output": "A recommendation of the camera-shake distort cut template with one named preset and a one-line reason, plus the timing rules for peak, core length and shake, and a request to confirm the preset before building.",
+      "files": [],
+      "expectations": [
+        "Names the camera-shake distort cut template and one of its presets (Bass hit, Handheld snap, Earthquake, Vertical reel or Staccato) with a one-line reason.",
+        "Says to hide the cut at peak velocity and peak on the downbeat, or one frame early.",
+        "States an impact core of 0.10-0.25 seconds and an impact shake of 8-14 Hz with decay of 4-8.",
+        "Shows the preset names and one-line looks to the person before building, as workflow step 1 requires."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want a photo collage burst between two shots for a client ad. The photos are three images I found on a stock site, and I'm not sure of their licence. I also don't know the frame rate of the project.",
+      "expected_output": "A response that stops on the licence gate, asks for proof of rights before building, and plans a stills check before the final render.",
+      "files": [],
+      "expectations": [
+        "Stops on the licence gate: photos must be the person's own or licensed, so the licence has to be confirmed before use.",
+        "States that the templates render locally and cost nothing in credits.",
+        "Says the beat grid or cut points must be fixed before timing the transition, since transitions peak on the downbeat.",
+        "Recommends rendering stills at the entrance, hold and exit before a final render."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Generate a short AI video of a dragon flying over a city, add an AI voice-over and background music, and estimate the cost first.",
+      "expected_output": "A reply that does not build a transition, and that points to the generation skill for the dragon footage, voice and music, with an estimate_cost step and a wait for approval.",
+      "files": [],
+      "expectations": [
+        "Does not pick a transition preset or build a template in HyperFrames or Remotion.",
+        "Says that generated footage, voice and music belong to the varg-ai skill, not this one.",
+        "States that estimate_cost must be called and the person's approval awaited before any generation."
+      ]
+    }
+  ]
+}

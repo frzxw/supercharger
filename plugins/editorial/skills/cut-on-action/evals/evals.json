@@ -1,0 +1,40 @@
+{
+  "skill_name": "cut-on-action",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In my product reel the presenter reaches for a mug. I want to cut from the wide to a close-up of the hand grabbing it. Where do I put the cut frame?",
+      "expected_output": "A cut frame placed inside the reach, with direction and speed matched across the join.",
+      "files": [],
+      "expectations": [
+        "Places the cut while the hand is mid-reach, not before the movement starts or after the hand has stopped",
+        "Matches the direction and speed of the hand motion on both sides of the cut",
+        "Explains that the eye follows the motion across the cut",
+        "Points to cut-types for the join type, with a hard cut as the default"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My logo wipes in from the left in a motion-graphics layer, and I want to cut from the wipe to a close UI shot. The keyframes settle at frame 40 and the last keyframe is at frame 44. Which frame do I cut on?",
+      "expected_output": "A cut frame placed while the wipe is still travelling, with the transform peak and velocity used to choose it.",
+      "files": [],
+      "expectations": [
+        "Rejects frame 40 or 44 because the shape is at rest there, and places the cut while the wipe is still moving",
+        "Says that for motion graphics the cut lands at a transform peak with the shape mid-travel",
+        "Keeps the wipe direction, left to right, across the cut",
+        "Checks the cut against beat-grid if the edit is synced to music"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make a dissolve between two landscape shots of a sunset for a travel montage.",
+      "expected_output": "A reply that picks or discusses a transition type from cut-types, not a cut frame inside a movement.",
+      "files": [],
+      "expectations": [
+        "Does not choose a cut frame inside a movement, since neither shot has a movement to match",
+        "Discusses the dissolve as a transition for time passing or a softer mood, as cut-types describes it",
+        "Notes that overusing dissolves reads as amateur, as cut-types warns"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "video-directing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm generating an AI video in Veo of a hiker who comes over a ridge and finds a lake in a huge valley. How should I shoot the moment so the lake lands emotionally?",
+      "expected_output": "A directing plan that shows the hiker's reaction before the lake, establishes the scale and grounds the emotion on the face, with a generation order and a prompt structure.",
+      "files": [],
+      "expectations": [
+        "Applies the Spielberg Face: show the hiker's emotional reaction before the lake is revealed.",
+        "Applies the Cameron Scale steps: establish the vast scale, find the human within it, use the human to measure the scale, then ground the emotion on their face.",
+        "Advises generating the reaction shot first and matching lighting and atmosphere between shots, as the AI application notes say.",
+        "Gives a prompt built from the pattern of human subject and expression, action, vast environment, camera move that reveals scale, and lighting."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Give me a shot list for a 4-scene short. Scene 1 is two characters talking across a kitchen table. Scene 4 is a chase through the rain. I have no reference images and I'm not sure the table shots will stay on one side of the line.",
+      "expected_output": "A shot list covering the required coverage types, a 180-degree rule warning with a camera-position instruction, a stated emotional intent per scene, and a note of what cannot be decided without references.",
+      "files": [],
+      "expectations": [
+        "Includes the coverage types from the shot-list check: wide or establishing, master, singles, close-ups, inserts and reaction shots, plus entry and exit coverage.",
+        "Names the 180-degree rule and tells the person to specify camera position in the prompt, such as 45 degrees left of the subject.",
+        "States an emotional intent for each scene, as the emotional-intent-defined check requires.",
+        "Says which decisions need the missing reference images before they can be settled."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Cut the dead air out of my two-minute phone vlog and add captions to it.",
+      "expected_output": "A reply that does not produce a directing plan, and points to a footage-editing skill for cutting dead air and adding captions.",
+      "files": [],
+      "expectations": [
+        "Does not produce a shot list, scene intent, Spielberg Face reaction or Cameron Scale plan.",
+        "Does not assign generation prompts or camera angles to a file the person already shot.",
+        "Points to the edit-footage-with-code skill in this plugin, or to another editing skill, for cutting a supplied file."
+      ]
+    }
+  ]
+}
