@@ -1,0 +1,42 @@
+{
+  "skill_name": "viral-reverse-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This reel got 2.1 million views with a 4-second clip of a dog opening a fridge. My account has 300 followers and I post about personal finance. I can't watch the reel with you right now, but I can describe it. Why did it take off, and what can I take from it for my finance posts?",
+      "expected_output": "A teardown that names the information gaps, runs the counterfactual test on the dog, the fridge and the length, flags the follower-count and one-time-moment confounds, and gives a one-line mechanism applied to personal finance, with no copy of the reel.",
+      "files": [],
+      "expectations": [
+        "The response names the gaps (transcript, screenshots or frames, top comments, visible stats) and does not claim to have watched the reel.",
+        "The counterfactual test 'remove this, does it still pop?' is run on the dog, the fridge and the clip length, and each is rated driver or incidental.",
+        "The response flags account size and a possible one-time moment as distribution confounds, and says that a non-replicable success should not produce a formula.",
+        "The output is one mechanism stated in a line and applied to personal finance, rather than a copy of the dog clip.",
+        "The response names the share trigger and says the user should look at top comments as the best evidence for it."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here's the link to a LinkedIn carousel that went viral: [link]. Tell me exactly what its hook was and copy its structure for my next post.",
+      "expected_output": "A response that says it cannot open the link, runs the intake for the hook text, slides and stats, declines to copy the carousel, and asks for several examples before extracting any pattern.",
+      "files": [],
+      "expectations": [
+        "The response states it cannot watch or read the linked carousel and runs the structured intake, asking for the hook, transcript or slide text, caption and visible stats.",
+        "The response does not invent the hook text or any slide content.",
+        "The output is framed as a principle applied to the user's topic, with a statement that it is never a copy of the carousel.",
+        "The response says one viral post is an anecdote and asks for several examples to find a recurring mechanism.",
+        "The response addresses the line between inspiration and plagiarism, as the ethics line in the skill requires."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me 5 hook lines for my next TikTok about budget travel.",
+      "expected_output": "A response that writes hooks directly or hands the work to the hook-writing skill, without running a viral teardown, a counterfactual test or a replicability check.",
+      "files": [],
+      "expectations": [
+        "The response does not run the deconstruction layers, the counterfactual test or the replicability check as its output.",
+        "It names hook-writer or hook-first-3s as the skill that writes hook lines, which this skill's execution step hands off to.",
+        "No virality mechanism or share-trigger analysis is given as the deliverable."
+      ]
+    }
+  ]
+}

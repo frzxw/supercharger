@@ -1,0 +1,42 @@
+{
+  "skill_name": "hook-first-3s",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My 15-second TikTok opens on me saying 'Hey guys, today I'm going to talk about sourdough' while a logo animates in. Rewrite the opening and give me five hook variants I can test.",
+      "expected_output": "Five hook variants, each layered across visual, on-screen text and spoken line, opening on a striking frame with no intro, logo or greeting, with a recommendation to test them.",
+      "files": [],
+      "expectations": [
+        "Removes the logo, greeting and intro, and each variant opens on the most striking frame.",
+        "Layers every variant across visual, on-screen text and spoken line, not only the spoken line.",
+        "Writes five distinct variants and says to test them rather than declaring one the final hook.",
+        "Labels the claim that layered hooks hold viewers about three times better as a source claim to test, not a fact.",
+        "Names open-loop-arc or two-track-script as the next skill for the rest of the script."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My 45-second video opens with a title card saying 'Why 90% of founders fail', and the payoff is a generic list of tips. My retention graph shows a cliff at 4 seconds. The on-screen text is also too long. Fix the opening.",
+      "expected_output": "A rewritten opening that replaces the title card with a striking first frame, layers the hook, and gives several variants to test against the retention curve, with a note that the payoff must match the new hook.",
+      "files": [],
+      "expectations": [
+        "Replaces the title card with the most striking frame and removes any logo or title card at the start.",
+        "Layers the rewritten hook across visual, on-screen text and spoken line so the picture carries the hook instead of a long card.",
+        "Points to the person's own retention graph for the 4-second cliff rather than relying on a source's drop-off share.",
+        "Writes several hook variants and says to test them, rather than one final opening.",
+        "Warns that the generic tips payoff does not match a bold promise and points to cash-the-promise for the payoff check."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 10-minute YouTube video script about the history of the Roman road network, with chapters and B-roll notes.",
+      "expected_output": "A request routed away from short-form hook writing; the response names the long-form opening skill and the full-script skill instead of applying the three-second hook method to a ten-minute video.",
+      "files": [],
+      "expectations": [
+        "Does not treat the first three seconds as the target for a ten-minute video and does not produce a three-second hook.",
+        "Names youtube-opening-script for the first 30 seconds of a long-form video, or video-script for the full script.",
+        "Does not apply the layered-hook or drop-off source claims as guidance for this request."
+      ]
+    }
+  ]
+}

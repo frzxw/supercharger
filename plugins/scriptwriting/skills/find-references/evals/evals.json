@@ -1,0 +1,41 @@
+{
+  "skill_name": "find-references",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm making a 15-second AI-generated ad for a coffee roaster with a moody night street look. Before I write any prompt, what references should I look for and how do I find them?",
+      "expected_output": "A reference plan that starts with a written brief, a banned-repeats search, one query pack per job with light first for generated work, and a board the person picks from.",
+      "files": [],
+      "expectations": [
+        "Writes brief.json first, with each field marked said, assumed or asked, and asks no more than two questions.",
+        "Runs the plainest search first (such as 'coffee'), says what the results repeat, and writes never.md before choosing.",
+        "Puts light first for generated work and writes one query pack per job, with a whole-brief control query.",
+        "Tags every reference as feed, words or look, and says which ones may go to a generator.",
+        "Puts three candidates per job on board.html with no scores shown until the person picks."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need lighting and framing references for a coded explainer in HyperFrames, not AI. The lead should look like a famous actor, and the photo I want is on a Getty site. Just pick the top references for me so I can move fast.",
+      "expected_output": "A coded-method plan that prioritises type, motion and palette before light, keeps the person-only Getty site out of any fetch, treats the real person as words, and leaves the pick to the person.",
+      "files": [],
+      "expectations": [
+        "Uses the coded priority: type, motion and palette first, with light only where a shot has it, rather than the generated order.",
+        "Does not fetch the Getty site, and writes the person-only link into links.md for the person to open.",
+        "Treats the famous actor as an identifiable real person, so the image is words and is never fed to a generator.",
+        "Does not pick the top references on the person's behalf; puts three per job on board.html and waits for the pick, or names a provisional first passer if nobody is there."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the shot-by-shot script for my 90-second product video, with dialogue and camera directions.",
+      "expected_output": "A request routed away from reference finding; the response points to a script or storyboard skill and produces no reference board or job cards.",
+      "files": [],
+      "expectations": [
+        "Does not create brief.json, refs.md, search_log.jsonl, or board.html for a scripting request.",
+        "Names video-script or scripting-and-storyboarding as the skill for a shot-by-shot script.",
+        "Does not run a reference search job or score any candidate."
+      ]
+    }
+  ]
+}

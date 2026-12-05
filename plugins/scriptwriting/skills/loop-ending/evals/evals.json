@@ -1,0 +1,40 @@
+{
+  "skill_name": "loop-ending",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My 20-second Reel ends with 'So yeah, that's the trick. Like and subscribe for more!' over a black frame, and the first frame is me holding up the jar. Can you rewrite the ending so it loops and has one good call to action?",
+      "expected_output": "A rewritten ending whose last frame flows back into frame one, with a single CTA of about two seconds tied to the value delivered, and no like-and-subscribe line.",
+      "files": [],
+      "expectations": [
+        "Removes the rote 'like and subscribe' line and the black frame, and replaces them with a final beat that flows back into the first frame, the jar shot.",
+        "Writes exactly one call to action, about two seconds long, tied to the value the video delivered.",
+        "States that replays add reach as a source claim, not a proven result.",
+        "Names open-loop-arc or cash-the-promise as the companion skill to check the ending against the structure."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My cooking short ends with three different calls to action: follow for recipes, buy my cookbook, and comment your favourite spice. The last frame is a wide shot of the finished dish, and the first frame is a close-up of raw onions. The client wants a sale push at the end. Fix the ending.",
+      "expected_output": "A single ending that keeps one fitting call to action, reconnects the last frame to the first, and explains that three competing CTAs dilute the close.",
+      "files": [],
+      "expectations": [
+        "Cuts the three calls to action down to one fitting CTA of about two seconds tied to the value delivered.",
+        "Explains how the wide dish shot can cut or dissolve back to the close-up of the raw onions so the last frame flows into the first.",
+        "Handles the sale push by keeping it to the one CTA, not by adding a second call to action.",
+        "Does not invent a conversion figure or a claim that the ending will raise sales."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 60-second voiceover script for a bank's annual report video, with a formal close on the chairman's signature.",
+      "expected_output": "A request routed away from short-form loop endings; the response names a script-writing skill and does not design a flow-back loop.",
+      "files": [],
+      "expectations": [
+        "Does not design the last frame to flow back into the first frame and does not add a loop for an annual report.",
+        "Names video-script as the skill that writes a voiceover script sized to the clock before generation.",
+        "Does not impose a one-CTA-of-two-seconds rule on the formal sign-off."
+      ]
+    }
+  ]
+}

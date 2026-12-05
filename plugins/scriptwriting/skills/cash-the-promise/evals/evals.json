@@ -1,0 +1,41 @@
+{
+  "skill_name": "cash-the-promise",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My Reel hook says 'I tested 5 standing desks for a week and my back pain went away.' The payoff is a 40-second montage of desks with no mention of back pain or any result. Can you check whether the payoff delivers what the hook sold, and tell me what to change?",
+      "expected_output": "A clear verdict that the payoff breaks the hook's promise, one specific fix to the payoff or the hook, and a note that the retention graph is the final verdict.",
+      "files": [],
+      "expectations": [
+        "Names the mismatch: the hook promises a result (back pain went away) that the payoff never shows, and states that the payoff must deliver the promise the hook made with no bait and switch.",
+        "Says over-promising lowers average view duration and labels that as a source claim rather than a proven fact.",
+        "Proposes a concrete fix that either adds the promised result to the payoff or narrows the hook to what the footage shows, rather than a generic tip about engagement.",
+        "States that watch-through is the verdict and tells the person to read the retention graph after posting.",
+        "Does not invent a retention figure, a view count, or a promise that the Reel will go viral."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our brand video opens with 'Cut your electricity bill in half.' The middle is a tour of our solar install process, and the ending is a 15% discount code. We cannot promise halving the bill because it depends on the house. The video is for Reels. Check the payoff.",
+      "expected_output": "A payoff audit that flags the halved-bill promise and the discount-code ending as not delivered, offers a hook and payoff the footage can truthfully carry, and stays within the payoff check.",
+      "files": [],
+      "expectations": [
+        "Identifies that the body and ending never deliver the halved-bill promise, and that the 15% discount code does not pay off that promise.",
+        "Offers a corrected pairing of hook and payoff that the install footage can actually show, instead of keeping the unverifiable halving claim.",
+        "Does not add a new savings percentage, bill figure, or result that the brief did not supply.",
+        "Hands the hook wording to hook-first-3s or the rest of the outline to open-loop-arc, naming those skills, rather than rewriting the whole script."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a 10-minute YouTube video script about how solar panels work, with an intro, three chapters, and an outro.",
+      "expected_output": "A request routed away from payoff auditing; the response points to a script-writing skill for a full long-form script rather than checking a hook against a payoff.",
+      "files": [],
+      "expectations": [
+        "Does not run a payoff audit, does not compare a hook with a payoff, and does not cite the view-duration source claim as the basis for the script.",
+        "Names video-script as the skill that writes a full script sized to the clock before generation, or youtube-opening-script for the opening of a long video.",
+        "Does not treat the first three seconds as the target for a ten-minute video."
+      ]
+    }
+  ]
+}

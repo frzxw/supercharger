@@ -1,0 +1,41 @@
+{
+  "skill_name": "open-loop-arc",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to outline a 30-second Short on five mistakes new runners make with their shoes. Structure it with a hook, body, payoff and CTA, and tell me where to open a question and how often to change the visual.",
+      "expected_output": "An outline in hook, body, payoff and CTA order, with an early open question, numbered points, and a visual change about every two to four seconds.",
+      "files": [],
+      "expectations": [
+        "Lays out the outline as hook, body, payoff and CTA (or loop back), in that order.",
+        "Opens a question early in the hook and numbers the five mistakes in the body.",
+        "Sets a visual change about every two to four seconds and labels that as source guidance.",
+        "Cuts or flags any line that does not grab, teach or set up the payoff.",
+        "Names hook-first-3s and loop-ending as the companion skills for the opening and the ending."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My 60-second explainer on how credit scores work has a 25-second intro about the history of credit cards, then a list of five factors, then a sign-off. People drop off around second 25. Restructure it with open loops.",
+      "expected_output": "A restructured outline that moves the payoff earlier, opens a loop in the first seconds, numbers the five factors, and cuts the history intro.",
+      "files": [],
+      "expectations": [
+        "Cuts or moves the 25-second history intro, using the rule that any line not grabbing, teaching or setting up the payoff gets cut.",
+        "Restructures the outline into hook, body, payoff and CTA, with the five factors as numbered points.",
+        "Opens a question or loop in the first seconds that the payoff later closes.",
+        "Keeps the drop-off at second 25 as the reason for the restructure without quoting any benchmark as fact, and names hook-first-3s for the opening."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a long-form podcast-style episode script of about 45 minutes, with a cold open, sponsor read and a full guest interview on climate policy.",
+      "expected_output": "A request routed away from short-form outlining; the response points to a long-form scripting skill rather than a short hook, body, payoff structure with a visual change every few seconds.",
+      "files": [],
+      "expectations": [
+        "Does not apply the every-two-to-four-seconds visual change rule to a 45-minute audio-led episode.",
+        "Does not produce a numbered short-form outline or a Reel-length arc.",
+        "Names video-script or scripting-and-storyboarding for a full-length script instead."
+      ]
+    }
+  ]
+}

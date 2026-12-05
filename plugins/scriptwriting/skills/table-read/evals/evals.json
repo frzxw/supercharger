@@ -1,0 +1,41 @@
+{
+  "skill_name": "table-read",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My YouTube Short explainer is about 90 seconds long, I estimated it at 2:10, and I want to check that before I shoot. Here is the script: 'Most people think sourdough needs a lot of kneading. It doesn't. Fold it four times over two hours. Here's why the gluten does the work. Bake at 250 for 40 minutes.' Tell me how to run the table read with a stopwatch and what to cut.",
+      "expected_output": "A step-by-step table read plan: read the script aloud with a stopwatch, record the real runtime against the 2:10 estimate, mark breath points, cut the middle, and run an honesty pass before building.",
+      "files": [],
+      "expectations": [
+        "The response instructs the user to read the script aloud against a stopwatch and to record the real runtime, rather than trusting the 2:10 estimate.",
+        "Breath points are marked as part of the read, and the response checks runtime against those points.",
+        "The response proposes cutting the middle while keeping the spine, meaning the opening and ending beats stay and the middle is trimmed.",
+        "An honesty pass is included, checking for staged-as-candid lines and lifted scripts.",
+        "The read is placed before building, as the last pass before production."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are doing a table read with four people for a 3-minute brand film. Everyone has a slightly different version of the script and the timer says 4:20. Give me the cut plan.",
+      "expected_output": "A cut plan that cuts the middle of the film while keeping its spine, names what to trim from the timed read, and flags the honesty check before anything is built.",
+      "files": [],
+      "expectations": [
+        "The cut plan removes middle beats and keeps the spine, so the film's opening and ending beats are protected.",
+        "The response states the runtime gap to 3:00 from the 4:20 read and says what must come out to close it.",
+        "The response calls for the honesty pass, naming staged-as-candid footage and lifted lines as things to remove.",
+        "The response flags that the table read is only useful against one version of the script, and asks which version is the one to time."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a hook for my cooking video that makes people stop scrolling in the first second.",
+      "expected_output": "A response that does not run a timed read-through or a cut pass, and that routes the hook writing to the skill built for the first 3 seconds.",
+      "files": [],
+      "expectations": [
+        "The response does not run a stopwatch read-through, cut the middle or perform the honesty pass as its main output.",
+        "It names hook-first-3s, or the hook-writer skill, as the skill that writes the hook.",
+        "No runtime total or breath-point list is given as the deliverable."
+      ]
+    }
+  ]
+}

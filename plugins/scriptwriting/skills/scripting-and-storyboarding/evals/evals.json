@@ -1,0 +1,41 @@
+{
+  "skill_name": "scripting-and-storyboarding",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm shooting a 60-second talking-head explainer about home composting, with three B-roll inserts and a sponsor card at the end. I have a 380-word script. Help me plan the shoot: the AV script, the shot list and the batch plan.",
+      "expected_output": "A two-column AV script with tags, a runtime check that flags the 380-word script as too long for 60 seconds, a numbered shot list regrouped by setup, and a batch plan with buffer takes.",
+      "files": [],
+      "expectations": [
+        "Writes a two-column AV script with [VO], [SFX] and [Action] tags, and avoids two talking-head beats in a row.",
+        "Runs the runtime math at about 130 to 150 words per minute, showing that 380 words is roughly 2.5 to 2.9 minutes, far over a 60-second target, and flags it before the shoot.",
+        "Numbers every shot and regroups the shots by setup, such as location, framing or outfit, rather than by video, for the batch shoot.",
+        "Adds buffer takes and a labelled footage map.",
+        "Leaves the shooting and every take judgement to the person, and does not claim that a take works."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to storyboard a 20-second AI-generated video with three characters, two locations and a slow dolly-in. I want AI previz frames for the board so I don't waste credits on bad generations. The characters are based on my friends, who haven't agreed to appear.",
+      "expected_output": "A storyboard plan that turns each panel into a generation shot brief with explicit camera intent and a character bible, flags the friends' likeness as needing consent, and keeps the board directional.",
+      "files": [],
+      "expectations": [
+        "Writes each storyboard panel as a generation shot brief with explicit camera intent, and adds a character bible.",
+        "Flags that the friends' likeness requires consent and that no unpermitted likeness may be used, with disclosure if the frames are published.",
+        "Keeps the board directional rather than final art, and notes that previz frames cost cents where generations cost credits.",
+        "Groups the shots by setup and produces a numbered shot list."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the voiceover and on-screen text for a 30-second product ad for a cordless drill, including the hook and the call to action.",
+      "expected_output": "A request routed away from pre-production; the response gives the copy as a script task and does not produce a storyboard, shot list or batch plan.",
+      "files": [],
+      "expectations": [
+        "Does not produce a two-column AV script, a storyboard, or a numbered shot list for a copy-only request.",
+        "Names video-script, which writes the script sized to the clock, as the skill for this ad copy.",
+        "Does not add a batch-shoot plan or buffer takes to a copy request."
+      ]
+    }
+  ]
+}

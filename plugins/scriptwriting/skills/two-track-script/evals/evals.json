@@ -1,0 +1,42 @@
+{
+  "skill_name": "two-track-script",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I am posting a 25-second product demo of a kettle to Instagram and TikTok. Most viewers watch with the sound off. Write the muted version first, with on-screen text carrying the story and captions from the first word, then add the audio cues after.",
+      "expected_output": "A muted-first script where on-screen text carries the message from the first word, followed by audio cues added on top, and a step that tests the cut with the sound off.",
+      "files": [],
+      "expectations": [
+        "The muted version is written first, and on-screen text is the carrier of the message at each beat.",
+        "The response states that audio adds to the picture and does not carry the story alone.",
+        "Captions appear from the first word, not after the hook.",
+        "A test on mute is included, checking the cut with the sound off before the audio is added.",
+        "The response names hook-first-3s and spine-and-av-columns as the paired skills for the next steps."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My script is a 60-second talking-head voice-over about a sourdough recipe. The voice is the whole point of the video. Should I write it silent-first? Give me the version I should post.",
+      "expected_output": "A reasoned answer that still writes the muted version first, keeps on-screen text carrying the message, and gives a post-ready version with captions and a mute test.",
+      "files": [],
+      "expectations": [
+        "The response keeps the sound-off rule: the muted version is written first and on-screen text carries the message, even though the voice matters.",
+        "It explains that audio adds to the picture and does not carry alone, so the voice is not relied on as the only channel.",
+        "Captions from the first word are included in the post-ready version.",
+        "The response includes a test on mute for the finished cut.",
+        "The response does not invent a platform statistic to justify the choice."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the voice-over for my 3-minute podcast-style documentary about the history of the wine trade. It is one long audio track with no picture changes, so the listener only hears it.",
+      "expected_output": "A voice-over written for the ear as a single audio track, using the spoken-writing rules of the video-script skill, and not a muted-first on-screen text script.",
+      "files": [],
+      "expectations": [
+        "The response does not build an on-screen text track or captions as the carrier of the message, since the piece is audio only.",
+        "It applies the rule to write for the ear, with one idea per sentence and words a listener follows without seeing them, as video-script prescribes.",
+        "The response does not present the muted-first method of this skill as the controlling structure."
+      ]
+    }
+  ]
+}

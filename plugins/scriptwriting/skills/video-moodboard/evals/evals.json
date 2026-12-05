@@ -1,0 +1,41 @@
+{
+  "skill_name": "video-moodboard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm making a 20-second spec ad for a ceramic mug brand, generated as AI video on Seedance. I have three reference photos: a warm north-window kitchen interior, a close macro shot of glaze, and a wide kitchen shot. Build the moodboard in ranked order before I generate anything.",
+      "expected_output": "A ranked moodboard.md starting with the three references, each with one job, followed by checkable light, subject, framing, palette and motion lines, and a stop for approval before any video is generated.",
+      "files": [],
+      "expectations": [
+        "The board lines are in ranked order with References first, and each of the three references is given one job such as light, palette, framing or texture.",
+        "The light line names one source, its direction, hardness, Kelvin value and motivation, as the ranking table requires.",
+        "The palette hex values are taken from a reference frame with scripts/palette.py extract, and no hex is invented.",
+        "Three test stills of the hero shot are planned and checked in a checks table, and the response stops for the person's approval before any video is generated.",
+        "The response avoids the banned words cinematic, 8k, stunning, premium and moody unless each is given a number."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My moodboard keeps coming out generic. It says: cinematic, moody, premium, 8k, Inter font, purple gradient. I don't have a reference picture yet. Fix it.",
+      "expected_output": "A rewritten set of board lines with each vague adjective replaced by a measurable value, the banned font and gradient removed, and a request for references before any palette is written.",
+      "files": [],
+      "expectations": [
+        "The words cinematic, moody, premium and 8k are flagged as lines without numbers and are rewritten as checkable values such as Kelvin, mm or hex.",
+        "Inter and the purple gradient are flagged as items in the Never list and removed.",
+        "The response does not invent a hex palette, and asks for or runs the find-references step to get a real reference first.",
+        "The response does not generate or propose any video, and keeps the test on stills before video."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the screenplay for my short film, a dialogue between two sisters about a family house sale.",
+      "expected_output": "A response that does not build a moodboard, palette or still-test plan, and that hands the dialogue writing to a script-writing skill.",
+      "files": [],
+      "expectations": [
+        "The response does not produce moodboard.md, a palette.py extraction or a hex palette.",
+        "It points the screenplay and dialogue writing to the video-script skill or another writing skill, rather than the look-and-feel method.",
+        "No check table or stills plan is given as the deliverable."
+      ]
+    }
+  ]
+}

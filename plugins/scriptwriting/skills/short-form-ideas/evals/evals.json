@@ -1,0 +1,40 @@
+{
+  "skill_name": "short-form-ideas",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm launching a $39 reusable cold-brew maker and want hooks and a short script for TikTok. I'm not sure yet whether the goal is saves or sales. Give me hooks first.",
+      "expected_output": "Six to ten hooks, each labelled by archetype and payoff-first, spread across different archetypes, with an offer to build the strongest into a script and a question on the goal only if needed.",
+      "files": [],
+      "expectations": [
+        "Returns a labelled set of six to ten hooks across different archetypes, not variations of one hook.",
+        "Keeps each hook payoff-first and concrete, with specific nouns and numbers taken from the brief.",
+        "Does not lead with the brand and does not promise that the video will go viral.",
+        "Offers to build the strongest hook into a script, and asks about the goal only as a short clarifying step, not as a long interview."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is my draft Reel hook: 'Doctors hate this one trick that cured my back pain in a week.' The rest of the script is a list of stretches with no mention of a week or a cure. Critique it and rewrite the weak beats.",
+      "expected_output": "A critique that diagnoses where and why attention drops against the three failure modes, flags the cure and week claims as a promise the payoff does not keep, and rewrites the weak beats with an honest hook run through the checklist.",
+      "files": [],
+      "expectations": [
+        "Diagnoses the mismatch in critique mode, saying where and why attention drops, not only that the hook is weak.",
+        "Flags the cure and one-week claim as a promise the payoff does not keep, which breaks the rule to match the promise to the payoff.",
+        "Rewrites the weak beats and runs the hook through the hook checklist before returning it.",
+        "Does not invent a clinical claim or a stat to make the hook stronger."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 10-minute YouTube video script about the history of the Roman road network, with chapters and B-roll notes.",
+      "expected_output": "A request routed away from short-form ideas; the response points to a long-form script skill rather than writing a Shorts or Reel structure.",
+      "files": [],
+      "expectations": [
+        "Does not produce a 15 to 60 second Short or Reel structure with a hook, escalation and loop-back CTA for a ten-minute video.",
+        "Names video-script for a full long-form script, or youtube-opening-script for the opening.",
+        "Does not reuse the platform-specific Reels and Shorts guidance for the ten-minute video."
+      ]
+    }
+  ]
+}

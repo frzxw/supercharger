@@ -1,0 +1,42 @@
+{
+  "skill_name": "shot-numbering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a finished 2-minute script with 14 beats. Three beats are shot in my kitchen on a tripod, four are in the car on a handheld phone, and the rest are at my desk. Turn it into a numbered shot list, grouped by setup so I can batch the shoot, and check the total runtime against the 2:00 target.",
+      "expected_output": "A numbered shot list grouped under the kitchen tripod, car handheld and desk setups, with each asset labelled in the video#-shot# form and a runtime total checked against 2:00.",
+      "files": [],
+      "expectations": [
+        "Every shot is numbered and lists its setup (camera, set and character), with the kitchen, car and desk beats each identified.",
+        "The shots are regrouped by setup so the three setups can be batched, and the response says why batching is done.",
+        "Each asset label follows the video#-shot# pattern, for example video1-shot3.",
+        "The runtime math is shown and the total is compared against the 2:00 target, with a feasibility pass before any building.",
+        "Extra takes are buffered on the hook shots, as the skill prescribes for hooks."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My script is 60 seconds long but I have no shot durations. Some beats are one line of voice-over over stock b-roll, and I can't tell which shots need a second camera. Give me the shot list and tell me whether it fits in 60 seconds.",
+      "expected_output": "A numbered shot list with setups, with durations stated as assumptions because none were given, and a clear yes or no on whether the runtime fits 60 seconds.",
+      "files": [],
+      "expectations": [
+        "The response flags that shot durations are missing and states the durations it assumed, rather than presenting them as measured.",
+        "Every shot is numbered with its setup, and the b-roll beats are listed as their own setup.",
+        "Shot labels follow the video#-shot# pattern.",
+        "The runtime math is done explicitly, so the response gives a clear fits or does-not-fit answer against 60 seconds.",
+        "The response suggests which shots might need a second camera and explains that the setup grouping decides it."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the actual two-column script for this 45-second explainer, with the narration in one column and the visuals in the other, for each beat.",
+      "expected_output": "A response that does not write the audio and visual columns, and that names the skill which does, instead of producing a numbered shot list or a runtime check as its main output.",
+      "files": [],
+      "expectations": [
+        "The response does not write the two-column audio and visual script, and it names spine-and-av-columns as the skill for that step.",
+        "The response does not present a numbered shot list as the main deliverable for a request that asks for a two-column script.",
+        "If it gives next steps, it points to shot numbering only after the script exists, since this skill starts from a finished script."
+      ]
+    }
+  ]
+}

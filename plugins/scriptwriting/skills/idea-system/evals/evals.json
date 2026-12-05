@@ -1,0 +1,42 @@
+{
+  "skill_name": "idea-system",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I post four times a week for my bakery's Instagram and I run out of ideas every week. I stare at a blank calendar. Build me a system so I never run out, and tell me how to keep it going.",
+      "expected_output": "A SPARK-based idea system with an audience-first input diet, a scored bank of 100 or more ideas across three to five pillars, a weekly thinking block separate from creation days, and a clear split of human and agent roles.",
+      "files": [],
+      "expectations": [
+        "Runs the five SPARK steps in order: stock the inputs, produce in volume, angle to the brand, rank and bank, then kick-test before production.",
+        "Starts the input diet with audience signals such as comments, DMs, FAQs and polls, clustered into confusion, objections and requests.",
+        "Sets a bank target of 100 or more ideas across three to five pillars, about 20 to 30 per pillar.",
+        "Separates a weekly ideation block from creation days, so creation executes from the bank and does not ideate on the day.",
+        "States that the human supplies the proprietary signals and makes every invest or kill call, and that the agent clusters, expands and scores."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My niche is municipal water testing, which everyone calls boring. I asked an AI for 10 ideas twice and got the same generic list both times. I have six client calls a month and a poll tool. Give me an idea system and tell me which ideas to probe first.",
+      "expected_output": "An idea system that replaces the generic prompt with real proprietary signals from the client calls, uses the probe ladder to test expensive ideas cheaply, and invents no audience questions or results.",
+      "files": [],
+      "expectations": [
+        "Explains that a naked 'give me 10 ideas' prompt returns the same consensus list, and feeds specific real signals from the client calls to the AI for expansion instead.",
+        "Notes that the agent cannot hear the client calls, so the human supplies those signals and the agent works from what the person pastes.",
+        "Recommends the probe ladder (poll, text post, carousel, video, series), starting with a cheap poll before any month of video.",
+        "Does not invent audience questions, competitor posts, probe results or urgency to make the niche look exciting.",
+        "Treats the boring-niche concern through real audience signals and the POV filter, not through a trend the person has not verified."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the caption and the hook for our product announcement video for the new kettle, going out on Tuesday.",
+      "expected_output": "A request routed away from the idea system; the response points to the hook and script skills for one known launch rather than building an idea bank.",
+      "files": [],
+      "expectations": [
+        "Does not build an idea bank, a SPARK scoring table, or a probe ladder for a single known launch.",
+        "Names hook-first-3s for the opening line and short-form-ideas or video-script for the script.",
+        "Does not add the kettle launch to a scored bank of 100 or more ideas."
+      ]
+    }
+  ]
+}

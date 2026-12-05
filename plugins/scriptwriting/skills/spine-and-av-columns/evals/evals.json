@@ -1,0 +1,42 @@
+{
+  "skill_name": "spine-and-av-columns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want a 30-second Instagram Reel for my bike repair shop. The job is to get commuters who ride every day to book a free brake check. Give me the spine first, then a two-column script with [VO] and [Action] lines side by side.",
+      "expected_output": "A spine stating the one job, audience, format target and beat outline, followed by a two-column script where each beat has a [VO] or [SFX] line beside an [Action] line.",
+      "files": [],
+      "expectations": [
+        "The spine comes before any words and states one job (booking a free brake check), the audience (commuters who ride daily), the format (30-second Reel) and a beat outline.",
+        "The script is in two columns: audio marked [VO] or [SFX] and visual marked [Action], side by side for each beat.",
+        "Every beat has a written visual, so none of the picture is left to be improvised.",
+        "No two talking-head beats appear in a row, as the skill prescribes.",
+        "The response names shot-numbering or table-read as the next pass after the script is written."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My idea is a 'day in the life' of a nurse. I have nine loose facts and a voice-over I already wrote, but no visuals at all, and I am not sure which facts are accurate. Turn it into a script with the audio and visual columns.",
+      "expected_output": "A two-column script where the voice-over is split into beats with a visual written for each, and a request for the one job and audience if they are missing, with no facts added beyond the nine given.",
+      "files": [],
+      "expectations": [
+        "The response confirms or asks for the one job and the audience before writing words, instead of inventing them.",
+        "Each voice-over line is given a matching [Action] visual, so no beat is left without a written picture.",
+        "The response does not add facts beyond the nine the user gave, and it does not state the uncertain facts as true.",
+        "Two talking-head beats are not placed in a row in the resulting script.",
+        "The voice-over is kept as the user wrote it, and any split is shown as a column change rather than a rewrite."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Score the sound design for my 20-second trailer. Tell me which moments get a whoosh, when the music should duck under the narration, and what loudness the mix should hit.",
+      "expected_output": "A response that does not write audio and visual columns and that routes the mix and sound-cue questions to a sound-design skill.",
+      "files": [],
+      "expectations": [
+        "The response does not produce a two-column AV script as its output.",
+        "It names a sound-design skill such as audio-hierarchy for the ducking and mix questions, rather than applying this skill's column method.",
+        "It does not give a loudness target from this skill, since this skill does not cover mixing."
+      ]
+    }
+  ]
+}

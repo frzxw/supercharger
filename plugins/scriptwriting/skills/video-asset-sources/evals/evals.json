@@ -1,0 +1,41 @@
+{
+  "skill_name": "video-asset-sources",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a 30-second vertical video about a hiking trail. Find me three B-roll clips of mountain trails and one ambient music bed that I can use commercially with no credit line. Keep a credits record for every asset I download.",
+      "expected_output": "A sourcing plan that routes generic B-roll to Pexels or Mixkit or Coverr, picks a music bed that needs no credit line, and records every asset with the record_asset.py script and its license fields.",
+      "files": [],
+      "expectations": [
+        "Generic B-roll is routed to Pexels with a key or to Mixkit and then Coverr, following the 'What to use for what' table, rather than to Internet Archive or Wikimedia Commons.",
+        "The license gate is applied: CC0, Pexels, Pixabay, Mixkit Free and Coverr licenses are accepted, and anything with NC, ND or SA, or with no license signal, is rejected.",
+        "The music bed is chosen from Mixkit (free license, no credit) or a generated bed, because the user allowed no credit line, and Incompetech is excluded.",
+        "Each downloaded asset is recorded with record_asset.py using --source-url, --license and --license-url.",
+        "The response stops after two failed queries per source rather than searching longer."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm making a product video that uses a famous sneaker brand's logo. I found a whoosh sound effect on a site that says it is free, but its license page is unclear. I haven't set up a Pexels key. Get me the logo and the whoosh.",
+      "expected_output": "A response that refuses to source the real brand's logo from a stock library, rejects the unclear-license whoosh, and offers a filtered alternative for the sound effect.",
+      "files": [],
+      "expectations": [
+        "The logo is not sourced from a library; the response says a real brand's logo comes from its press kit, as the 'Logo' row prescribes.",
+        "The response explains that a CC0 license on a collection is not permission for the trademark.",
+        "The unclear-license whoosh is rejected under the rule that no license signal means reject, and Freesound filtered to CC0 is offered instead.",
+        "The response notes that the Pexels key is optional and only asks the user for it when the job needs it."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 5-scene script for my product video, plus the voice-over lines for each scene.",
+      "expected_output": "A response that does not search for or list stock assets and routes the scripting work to the skill built for scripts.",
+      "files": [],
+      "expectations": [
+        "The response does not run asset searches, list B-roll sources or apply the license gate.",
+        "It names video-script as the skill for writing the scene script and voice-over lines.",
+        "No credits record or record_asset.py call is produced."
+      ]
+    }
+  ]
+}

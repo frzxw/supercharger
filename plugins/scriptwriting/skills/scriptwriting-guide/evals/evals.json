@@ -1,0 +1,40 @@
+{
+  "skill_name": "scriptwriting-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm planning a 30-second Reel about my pottery studio. I have the idea and a rough script, but I don't know which scripting skills to use or in what order. Which ones, and in what order?",
+      "expected_output": "The short-form Reel sequence from this plugin, in order, with the input and output of each step, ending with a stopwatch read before production.",
+      "files": [],
+      "expectations": [
+        "Gives the short-form sequence in order: an idea or hook step first, then open-loop-arc, hook-first-3s, two-track-script, cash-the-promise and loop-ending, then shot-numbering and table-read.",
+        "States the input each step needs and the output it hands to the next step, rather than only listing skill names.",
+        "Places table-read last, as the stopwatch pass before production.",
+        "Describes short-form-video-script as the master craft these steps implement, and names no skill that is not in this plugin."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A client wants a 3-minute animated explainer on how vaccines train the immune system, built in 3D, with a citation for every claim. The deadline is next week. They sent me two AI-written stat sheets. Where do I start?",
+      "expected_output": "A sequence that starts with verifying the AI-written stats, then a fact sheet and critic before any 3D build, with a warning that the one-week deadline must still leave room for both.",
+      "files": [],
+      "expectations": [
+        "Starts with research-and-sourcing to verify the two AI-written stat sheets before any 3D work, since AI-supplied citations must be tested before they are used.",
+        "Routes the 3D build to code-3d-explainer and requires its sourced fact sheet and critic pass before the build starts.",
+        "Places scripting-and-storyboarding or video-script before the build, so the plan exists before the 3D work.",
+        "Warns that the one-week deadline must still allow the critic pass and render time, citing that software rendering without a GPU runs at about one frame per second."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you colour grade my wedding film so it looks warm and filmic, and make me a LUT for it?",
+      "expected_output": "A response that says colour grading and LUT creation are outside this plugin and points to the plugins that cover them, without producing any script, hook or board.",
+      "files": [],
+      "expectations": [
+        "States that colour grading and LUT creation are outside this scriptwriting plugin and does not name a scripting skill as the route.",
+        "Points to the cinematography plugin, or the editorial plugin family, as the place to look, without inventing a skill name.",
+        "Does not produce a script, hook, shot list or reference board for the grading request."
+      ]
+    }
+  ]
+}

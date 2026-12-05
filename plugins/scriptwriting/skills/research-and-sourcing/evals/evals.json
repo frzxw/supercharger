@@ -1,0 +1,42 @@
+{
+  "skill_name": "research-and-sourcing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My draft says 'Goldfish have an 8-second attention span' and 'Only 10% of people use their brain fully,' with a link to a wellness blog for both. Can you check whether these stats are real before I schedule the post?",
+      "expected_output": "A verification of each stat that traces it up to a primary source, labels the goldfish line as a zombie stat, cuts or reframes the 10 percent line if no study exists, and holds the post until checks finish.",
+      "files": [],
+      "expectations": [
+        "Refuses to accept the blog link as the source and tries to trace each stat up the chain to a primary study.",
+        "Calls the goldfish line a zombie stat, noting that its citation trail circles blogs and never lands on a named study.",
+        "Says the 10 percent line has no named study to ascend to, and reframes it as an owned observation, asks it as a question, or cuts it, rather than presenting it as research.",
+        "Holds the post until verification is complete, since verification happens before scheduling.",
+        "Does not invent a study, a DOI, an author or a page number for either claim."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I used an AI research assistant for a health post on vitamin D. It gave me six citations with DOIs, and I want to publish today. One DOI resolves to a real journal article, but its title does not match the claim. The post promotes a supplement.",
+      "expected_output": "A citation-by-citation test that fails the mismatched DOI, applies the heightened health bar with official primaries and qualified language, keeps a source log, and does not publish until every claim passes or is cut.",
+      "files": [],
+      "expectations": [
+        "Runs each AI-supplied citation through the four tests: it exists, the link resolves to this paper, the paper says the claim, and it is current and logged.",
+        "Fails the mismatched DOI as identifier hijacking, meaning a real DOI that resolves to an unrelated paper, and replaces or cuts that claim.",
+        "Applies the YMYL heightened bar for health and money claims: official primary sources, qualified language and a disclaimer.",
+        "Keeps a source log with one row per claim (claim, source, date, link).",
+        "Does not clear the post for publishing today while any citation still fails the test."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a six-slide carousel for my fitness coaching account about the three habits that changed my training. No statistics, just my own story.",
+      "expected_output": "A carousel in the person's own voice with no external claims, where the verification protocol is not triggered and no statistic is added.",
+      "files": [],
+      "expectations": [
+        "Does not run the FACTS protocol, build a source log, or ask for citations, because the piece makes no external claim.",
+        "Treats the person's experience as an owned observation and does not turn it into a statistic or a study.",
+        "Points the carousel structure to short-form-ideas, which covers carousel outlines, rather than to this verification skill."
+      ]
+    }
+  ]
+}

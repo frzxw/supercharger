@@ -1,0 +1,42 @@
+{
+  "skill_name": "youtube-opening-script",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My long-form video is titled 'I rebuilt my failing bakery menu in 30 days'. Viewers leave in the first 20 seconds. I have run this bakery for 9 years and cut 14 items from the menu. Write the spoken opening for the first 30 seconds with timestamps, restating the promise and opening a loop.",
+      "expected_output": "A 30-second spoken opening with timestamps for each beat, restating the title promise by 0:10, opening a loop by 0:18, giving a watch-contract by 0:28 and pivoting into the body, with only the user's own figures used.",
+      "files": [],
+      "expectations": [
+        "The opening restates the title's promise (rebuilding the menu in 30 days) by 0:10, as the retention beats table prescribes.",
+        "A loop is opened by 0:18 with an unresolved stake, and a watch-contract line such as 'by the end you will' appears by 0:28.",
+        "There is no greeting, intro animation or logo before the first spoken line, and the response does not use 'hey guys' or 'welcome back'.",
+        "Only the user's own figures appear (9 years, 14 items, 30 days), and no other number is invented.",
+        "The spoken pause uses two dots '..' rather than a dash, and the response ends with an approval card showing the timestamps and the title it keeps."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a YouTube Short opening for my 'bread science' clip. The title says 'Why your bread is flat', but the video is only about yeast temperature, not flour or water. No intro, please. Open by promising 'the one secret bakers hide', and end with a loop.",
+      "expected_output": "A 3-second frame-one hook with on-screen text and a loop line, where the promise is narrowed to what the yeast-temperature video actually delivers and the 'one secret' claim is removed.",
+      "files": [],
+      "expectations": [
+        "The 'one secret bakers hide' promise is softened or removed because the opening can never promise more than the video delivers.",
+        "The payoff or tension lands on frame one, between second 0 and 1, with on-screen text so it works muted.",
+        "The response designs the ending so the final line flows back into the opening, as the Shorts rules require.",
+        "No greeting, logo, slow zoom or intro is included in the first second.",
+        "The response flags the mismatch between the title's promise of flour and water problems and the video's yeast-only content."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the thumbnail text, the title and the description for my long-form video about a 30-day menu rebuild.",
+      "expected_output": "A response that declines to write the spoken opening as its output and routes the title, thumbnail text and description to the skills built for packaging.",
+      "files": [],
+      "expectations": [
+        "The response does not write a spoken on-camera opening with timestamps as its deliverable.",
+        "It states that this skill writes the words said on camera rather than the metadata, and names yt-title-optimizer or yt-thumbnail-brief as the packaging skills.",
+        "No retention-beat table for the first 30 seconds is produced."
+      ]
+    }
+  ]
+}

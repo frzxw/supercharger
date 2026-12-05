@@ -1,0 +1,43 @@
+{
+  "skill_name": "video-script",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a 30-second UGC-style ad script for my ceramic knife sharpener, aimed at home cooks who hate dull knives. It is 9:16 and I will make the video with AI. Facts: it sharpens a knife in 60 seconds, costs $39, and has 90-day returns. Give me the script.md with ten hooks, the three best kept, and the beat table.",
+      "expected_output": "A script.md with the header lines, a beat table with time, spoken, on-screen, visual and sound columns, a Hooks section of three from ten, and a Sources section, with spoken words held to about 75 for 30 seconds.",
+      "files": [],
+      "expectations": [
+        "The script.md header includes format, length, ratio, wpm, max_shot, facts, viewer, promise, strategy and cta, and the beat table has the time, spoken, on screen, visual and sound columns.",
+        "The spoken lines total no more than 75 words for 30 seconds, with 60 to 70 preferred as the skill suggests.",
+        "The Hooks section lists the three best of ten first lines with the chosen one first.",
+        "Only the facts given (60 seconds, $39, 90-day returns) appear as claims, and each is listed in the Sources section or facts.md.",
+        "The response ends on one action, the call to action, and states that check_script.py was run and reports 0 FAIL before the script is shown."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want a 60-second YouTube intro for my channel about a note-taking tool. I don't have the price or any results yet, and the product claims it 'saves hours every week'. My partner wants 'Hey guys, welcome back' as the opener. Write it.",
+      "expected_output": "A 60-second intro that uses placeholders where figures are missing, replaces the greeting with a result or conflict, and does not state the hours-saved claim as fact without a source.",
+      "files": [],
+      "expectations": [
+        "Missing figures such as the price are written as [TK] placeholders and the response asks the user for them, instead of inventing numbers.",
+        "The greeting 'Hey guys, welcome back' is replaced with a result, conflict or strange true detail, as the Defaults to replace table prescribes.",
+        "The claim that the tool saves hours every week is not stated as fact unless it is in facts.md with a source.",
+        "The spoken length stays within 90 to 120 words, since the product has to be watched, rather than the 150 word maximum.",
+        "The hook is set to land by 5 seconds for a YouTube video, as the skill's timing rule requires."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give me a 10-minute sourdough tutorial script in chapters, with a shot-by-shot board for my camera operator for each chapter.",
+      "expected_output": "A response that splits the tutorial into chapters of 3 to 5 beats each, and that points the shot-by-shot board to a storyboarding skill rather than writing it inside the 30-second beat table.",
+      "files": [],
+      "expectations": [
+        "The response does not produce a single 30 to 60 second beat table for a 10-minute tutorial.",
+        "It structures the work in chapters of 3 to 5 beats, as the Fit the clock table prescribes for 3 minutes and longer.",
+        "It names scripting-and-storyboarding as the skill for the shot-by-shot board, as the short-form skill's routing section does.",
+        "It does not apply the UGC ad opener or the 30-second social short structure to the tutorial."
+      ]
+    }
+  ]
+}
