@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use these skills, please cite them as below.
+title: skills
+type: software
+authors:
+  - alias: frzxw
+repository-code: https://github.com/frzxw/supercharger
+license: MIT
+abstract: Claude skills and plugins organised by field, each with evals and a recorded source and license.
+keywords: [agent-skills, claude-code, plugin-marketplace]
