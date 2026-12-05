@@ -1,0 +1,42 @@
+{
+  "skill_name": "skill-creator",
+  "evals": [
+    {
+      "prompt": "I want a skill that checks our Terraform modules against our naming and tagging rules before they get merged. I haven't written the rules down yet. Where do we start?",
+      "expected_output": "The agent works through the intent questions before writing any SKILL.md: what the skill should enable, when it should trigger, the expected output format, and whether test cases are worth setting up. It does not draft test prompts yet.",
+      "expectations": [
+        "Asks the intent questions from Capture Intent: what the skill should enable Claude to do, when it should trigger, the expected output format, and whether to set up test cases.",
+        "Says a rule check with objectively verifiable output benefits from test cases, and leaves the final choice to the user, per Capture Intent item 4.",
+        "Waits until the requirements are settled before writing test prompts, rather than writing the SKILL.md in the first reply.",
+        "Notes that the user's naming and tagging rules are needed before the description is drafted, because the description is the main triggering mechanism."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "I have an existing skill called invoice-parser, 320 lines of SKILL.md. It keeps missing PDFs that were scanned at an angle. I'd like it improved but can't spend a week on it. Also it never seems to trigger when I ask it to read invoices. Can you help?",
+      "expected_output": "The agent snapshots the existing skill before editing, keeps the name invoice-parser, drafts two or three realistic test prompts without assertions, and proposes about 20 mixed trigger queries for the description loop, noting that it needs the claude CLI and is skipped on Claude.ai.",
+      "expectations": [
+        "Copies the current skill to a snapshot folder before editing, and keeps the name invoice-parser in the directory and the frontmatter.",
+        "Writes two or three realistic test prompts into evals/evals.json with no assertions yet, as the Test Cases section says.",
+        "Proposes about 20 trigger queries, roughly half should-trigger and half should-not-trigger, and makes the should-not cases near-misses rather than obvious mismatches.",
+        "Handles 'never triggers' through the description optimization loop (run_loop.py) rather than by editing the body, and notes that this loop needs the claude CLI and is skipped on Claude.ai.",
+        "Uses the old version as the baseline for comparison, as the improving-an-existing-skill guidance says."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Write a system prompt for our support chatbot that answers refund questions using the attached policy text, and keeps answers under 80 words.",
+      "expected_output": "The agent writes the system prompt directly as text, without creating a skill folder, SKILL.md frontmatter, evals/evals.json or running the eval viewer, because the request is a chatbot prompt rather than a reusable skill.",
+      "expectations": [
+        "Does not create a skill folder, a SKILL.md file or name and description frontmatter, since the request is for a system prompt and not a skill.",
+        "Does not write evals/evals.json or run generate_review.py or the benchmark steps, which the skill prescribes for skills under test.",
+        "Does not run run_loop.py for description optimization, since no skill description is involved.",
+        "Delivers the prompt text directly and keeps the 80-word limit the user set."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}
