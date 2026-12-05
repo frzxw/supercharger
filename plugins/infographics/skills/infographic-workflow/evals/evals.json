@@ -1,0 +1,40 @@
+{
+  "skill_name": "infographic-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We found that customers who finished our onboarding checklist churn about three times less than those who did not (9% vs 27%, from our CRM export in June 2026, 4,120 customers). Turn it into an infographic for LinkedIn.",
+      "expected_output": "A viz spec built in CHART order, with a bar chart, a takeaway title, a zero-based scale, reduced design, source and date, and alt text, handed to a design tool, with the human approving before publish.",
+      "files": [],
+      "expectations": [
+        "Walks through the CHART letters in order: choose a bar for the comparison, headline the takeaway, anchor to a zero-baseline scale, reduce to the signal, and tag the source and date.",
+        "Writes a spec with chart type, takeaway title, honest scale, direct labels and alt text, and says a design or chart tool renders the image and the human approves it.",
+        "Uses only the 9%, 27%, 4,120 and June 2026 figures given, and invents no other data point or source.",
+        "States that the agent specs the visual and does not generate the finished image itself."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our old infographic has a pie chart with eight slices and 3D shading, titled 'Market share by region'. The trend chart's y-axis is cut at 40%. Fix it for tomorrow using only the data already on the chart, and don't change any values.",
+      "expected_output": "A corrected spec that keeps every original value, replaces the truncated axis and 3D pie with honest versions, rewrites the title as a takeaway, and notes that a source and date are needed before publishing.",
+      "files": [],
+      "expectations": [
+        "Keeps every existing value unchanged and works only from the data already on the chart.",
+        "Flags the cut y-axis as a scale failure and sets the bar scale to start at zero, and flags the 3D pie as a distortion to remove.",
+        "Replaces the title 'Market share by region' with a takeaway title drawn from the data, not a chart-name label.",
+        "Notes that the source and date must be added and cited before the infographic is published."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design a logo for my bakery, with a whisk in the mark and a warm, cream and brown palette.",
+      "expected_output": "A response that does not run the CHART framework, since a logo is brand identity rather than a data visualization, and suggests a brand or identity approach instead.",
+      "files": [],
+      "expectations": [
+        "Does not apply the CHART letters, the zero-baseline rule or the alt-text rule, since no data is being visualized.",
+        "Does not ask for a data source, a date or a sample size for the logo.",
+        "Says that brand identity or logo design belongs to a design or brand skill rather than the data-visualization plugin."
+      ]
+    }
+  ]
+}

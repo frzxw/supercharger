@@ -1,0 +1,40 @@
+{
+  "skill_name": "maps-and-data-motion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want a 9:16 video for TikTok showing our bike courier's route across Lisbon, from Alfama to Belem, with the route drawing itself on a clean vector map. I have the stop coordinates in a spreadsheet. Which template and preset should we use, and what do you need from me?",
+      "expected_output": "A match to the vector route map template, a short list of its three presets with one-line looks, a request for the stop data and its source, and a note on credits and the local render.",
+      "files": [],
+      "expectations": [
+        "Matches the request to the vector route map template and lists its presets (Clean light, Night transit, Multi-stop itinerary) with a one-line look for each before building, as the workflow requires.",
+        "States that a vector map built from Natural Earth needs no credit, and that satellite or street tiles would need the provider's credit string on screen.",
+        "Asks for the stop data and the source it comes from, since the skill requires charts and counters to show data the person gives with its source.",
+        "Says the video renders locally with HyperFrames or Remotion and costs no credits."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a count-up video that says our app hit 2.4 million users, plus a bar chart of user growth from 2019 to 2025 in the same clip. I think the total is roughly 2.4M, and I don't have the exact yearly figures or a source yet. Just make something plausible for the bars.",
+      "expected_output": "A response that refuses to invent the yearly bar values, asks for the yearly figures and a source, and offers to build the count-up on the 2.4M only once that figure is sourced.",
+      "files": [],
+      "expectations": [
+        "Does not invent yearly bar values, and asks for the yearly figures and their source before building the bar chart.",
+        "States that counters and charts must show data the person gives, with its source, so the 2.4M figure needs a source before it appears on screen.",
+        "Plans the count-up with the count-up statistic template, a short label such as 2.4M users, and a hold on the final value.",
+        "Notes that the bars must start at zero if the chart is built."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build an interactive map for our website where visitors can click each of our 40 store locations, filter by opening hours, and get directions.",
+      "expected_output": "A response that says this is an interactive web map, which is outside this skill's video templates, and points to a web mapping tool or library instead of a rendered animation.",
+      "files": [],
+      "expectations": [
+        "Does not produce a HyperFrames or Remotion video or choose one of the eight animation presets as the deliverable.",
+        "Points to a web mapping skill or library for an interactive site, since this skill renders video only.",
+        "Does not apply the seek-safe timeline rules as the way to build the site's interactivity."
+      ]
+    }
+  ]
+}

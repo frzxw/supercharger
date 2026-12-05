@@ -1,0 +1,40 @@
+{
+  "skill_name": "chart-choice",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have monthly active users for 18 months, going from 4,100 in January last year to 9,850 in June this year. I need one chart for my investor update and I'm building it in Canva. Which chart type should I use and why?",
+      "expected_output": "A single recommendation of a line chart for the monthly trend, with a short reason tied to the message, plus a note that the slide carries one chart with one message.",
+      "files": [],
+      "expectations": [
+        "Recommends a line chart because the message is a trend over time, following the skill's mapping of trend to line.",
+        "States the one message the chart carries in one sentence, following the rule one chart, one message.",
+        "Does not propose a second series or a second axis for unrelated metrics.",
+        "Does not recommend a 3D chart, an area chart or a pie chart for this data."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have revenue share across six product categories, and I also need to show our total revenue of 2.3M on the same slide. I was going to use a pie chart with six slices for the shares, but I'm not sure that's right. What should the slide look like?",
+      "expected_output": "A plan that uses a bar for the six-category comparison, shows the 2.3M total as a big stat or table rather than a chart, and flags that two messages on one slide conflict with the one chart, one message rule.",
+      "files": [],
+      "expectations": [
+        "Recommends a bar chart for comparing the six categories, since the skill maps comparison to bar and defaults to bar when unsure.",
+        "Shows the 2.3M total as a big stat or a table, because the skill says one or two numbers need a big stat or table rather than a chart.",
+        "Advises against a six-slice pie or donut, since the skill allows composition charts only sparingly.",
+        "Flags that the slide carries two messages and proposes splitting the content so each part has one chart or stat."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our sales team wants an interactive dashboard in Power BI where they can filter sales by region, rep and quarter, and drill into each deal. Can you tell me what chart each panel should be?",
+      "expected_output": "A response that says this is a dashboard or BI build outside the chart-choice method, and points to a BI tool for the interactive filtering rather than producing a single chart spec.",
+      "files": [],
+      "expectations": [
+        "Does not give a single chart type as the deliverable for an interactive, filterable dashboard.",
+        "Points the user to a BI or dashboard tool for filtering and drill-down, which the chart-choice skill does not cover.",
+        "Does not invent sales figures, regions or rep names to fill the dashboard."
+      ]
+    }
+  ]
+}

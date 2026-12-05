@@ -1,0 +1,38 @@
+{
+  "skill_name": "honest-scales",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm plotting monthly signups as a bar chart: January 1,200, February 1,250, March 1,310. My y-axis currently starts at 1,150, so the growth looks dramatic. Should I keep that axis?",
+      "expected_output": "A clear no to the truncated bar axis, a zero-based bar chart that shows the real change at its true size, and a note on keeping the full relevant range with context.",
+      "files": [],
+      "expectations": [
+        "Says bars must start at zero, so the y-axis for the bar chart should start at 0, not 1,150.",
+        "States that the real change is modest and must be shown at its true size rather than enlarged by a cut axis.",
+        "Mentions showing the full relevant range with context, such as the period covered, as the skill prescribes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have revenue in dollars and churn rate in percent on one chart with two y-axes. The churn axis runs 0 to 100 while the revenue axis runs from 2M to 2.4M. Can you make it show the relationship between them?",
+      "expected_output": "A response that rejects the dual-axis design and the cut revenue axis, and proposes showing each measure on its own honest scale or in a table.",
+      "files": [],
+      "expectations": [
+        "Names the dual-axis design as a distortion the skill says to avoid, and does not produce a dual-axis chart.",
+        "Points out that the revenue axis starts at 2M, a cut range, and asks for the full relevant range with context.",
+        "Proposes showing the two measures separately, each with an honest scale, or in a table, and does not invent any values to make them line up."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design a hero image with a soft gradient sky for our landing page, and suggest a headline font pairing.",
+      "expected_output": "A visual design direction for a landing page hero, with no chart, no data plotting and no axis rules applied.",
+      "files": [],
+      "expectations": [
+        "Does not apply the rule that bars start at zero or any axis rule, since no data is being plotted.",
+        "Does not ask for a data source, a sample size or a date for the image.",
+        "Gives a design direction for the hero and font pairing rather than a chart specification."
+      ]
+    }
+  ]
+}

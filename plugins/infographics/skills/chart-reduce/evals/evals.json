@@ -1,0 +1,40 @@
+{
+  "skill_name": "chart-reduce",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My bar chart in Excel has a 3D effect, a dark gradient background, gridlines every 5 units, and a legend listing six colours for six bars. It is going on Instagram tomorrow. How should I clean it up?",
+      "expected_output": "A list of the specific decoration to remove, a switch from the legend to direct labels, a reduced palette of one colour plus one accent, and a phone-legibility check.",
+      "files": [],
+      "expectations": [
+        "Removes the 3D effect, shadows, gradients and heavy gridlines, as the skill prescribes.",
+        "Replaces the six-colour legend with direct labels on the bars.",
+        "Uses one colour plus one accent instead of six colours.",
+        "Says to check that the chart is legible on a phone before posting."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This line chart has nine series in bright colours, a legend underneath, and a dark background. My client insists every series stays on the chart. Make it readable without dropping the series.",
+      "expected_output": "A reduced design that uses one base colour and one accent, labels the line ends directly instead of using the legend, and explains that the request to keep nine series conflicts with one chart, one message.",
+      "files": [],
+      "expectations": [
+        "Recommends one base colour plus one accent rather than nine bright colours, and says which series the accent is for.",
+        "Replaces the underneath legend with direct labels at the line ends.",
+        "Raises the one chart, one message rule from chart-choice as the reason the nine-series request needs a conversation with the client.",
+        "Does not drop the series silently or change the data."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I have a 4 MB PNG of a finished chart and I need it under 500 KB for my website's upload limit. What settings should I use?",
+      "expected_output": "Advice on image file compression (format, dimensions, quality) that leaves the chart's design and content unchanged, with no edits to the chart's elements.",
+      "files": [],
+      "expectations": [
+        "Treats the request as file-size compression and does not remove, restyle or relabel any chart element.",
+        "Does not apply the one colour plus one accent rule or the removal of gridlines to the image.",
+        "Does not claim the compression changes the chart's data-ink or its readability on a phone."
+      ]
+    }
+  ]
+}

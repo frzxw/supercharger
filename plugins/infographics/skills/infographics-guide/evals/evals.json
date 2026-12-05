@@ -1,0 +1,40 @@
+{
+  "skill_name": "infographics-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm a data reporter with a CSV of city bus delays for 12 routes over three months. I need a finished visual for our newsletter this week, and an animated version for Reels. Where do I start, and in what order should the skills run?",
+      "expected_output": "A sequenced plan that starts with infographic-workflow and chart-choice for the newsletter visual, runs the CHART skills through to chart-source-access before publishing, and then routes the animated version to maps-and-data-motion.",
+      "files": [],
+      "expectations": [
+        "Names infographic-workflow as the starting point for turning the delay data into a visual, and chart-choice as the first step for choosing the form.",
+        "Sequences the newsletter visual through chart-headline, honest-scales, chart-reduce and chart-source-access, with chart-source-access before publishing.",
+        "Routes the animated Reels version to maps-and-data-motion, and names the count-up statistic or self-drawing chart preset for it.",
+        "States that the agent specs the visual and a design or chart tool renders it, with the human approving before publish."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our CEO wants a 'Revenue grew 40%' bar chart for the pitch deck. The numbers only cover three months, and the y-axis starts at 1.1M so the jump looks dramatic. Make it look dramatic and give me the title.",
+      "expected_output": "A response that routes first to honest-scales to fix the cut y-axis, declines to produce a truncated chart, and handles the 40% title through chart-headline's sourcing rule.",
+      "files": [],
+      "expectations": [
+        "Routes first to honest-scales and states that the bar axis must start at zero, so the truncated chart is not produced.",
+        "Routes the title to chart-headline and states that a number in the title must be one that can be sourced.",
+        "Does not accept the 40% figure without its period and source, and asks for the three-month data to confirm it.",
+        "Does not use the cut axis as a dramatic effect, and offers an honest chart that shows the real change at its true size."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a Python function that reads a CSV of sales data and returns the total per region.",
+      "expected_output": "A plain coding answer or a note that the request is a software task, with no chart-skill routing, no CHART steps, and no alt text or source line.",
+      "files": [],
+      "expectations": [
+        "Does not route to any chart skill or maps-and-data-motion, since no chart, infographic or motion clip is requested.",
+        "Does not ask for a source, a date or alt text for the code output.",
+        "States that the infographics plugin covers visual design of data for an audience, so this coding task is outside it."
+      ]
+    }
+  ]
+}

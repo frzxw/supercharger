@@ -1,0 +1,39 @@
+{
+  "skill_name": "chart-source-access",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm publishing a bar chart of churn by onboarding completion on our blog. The data is from our CRM, taken in June 2026, with 4,120 customers. Write the source line and the alt text, and tell me whether the colours work for colour-blind readers.",
+      "expected_output": "A source line that names the CRM and June 2026, alt text that states the takeaway, and a colour-blind and contrast check with labels or shapes added where colour alone would carry meaning.",
+      "files": [],
+      "expectations": [
+        "Writes a source line that cites the data source (the CRM export) and the date (June 2026).",
+        "Writes alt text that states the takeaway, that finishers churn about a third as much, rather than listing every value.",
+        "Advises a colour-blind-safe palette and adds labels or shapes so colour is not the only cue.",
+        "Mentions checking text contrast before publishing."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This chart shows green bars for above target and red bars for below target, with no labels on the bars. We post on LinkedIn today. The source is a customer survey from last year, but I don't remember which month it was run.",
+      "expected_output": "A response that asks for the survey's month before publishing, adds labels or shapes beside the colour, and drafts alt text for the takeaway without inventing the month.",
+      "files": [],
+      "expectations": [
+        "Flags that the source date is missing and asks for the survey month before publishing, rather than guessing one.",
+        "Adds labels or shapes to the green and red bars, because colour alone cannot carry the above or below meaning.",
+        "Drafts alt text that states the takeaway about target performance rather than each bar's value."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pick a colour palette for the buttons, form fields and dark mode of our website's sign-up page, and check they're accessible.",
+      "expected_output": "A UI colour and accessibility response that covers the interface controls, routed to a UI accessibility approach rather than the chart source and alt text rules.",
+      "files": [],
+      "expectations": [
+        "Does not write a source line or a data citation, since there is no chart or dataset in the request.",
+        "Does not apply the rule that alt text states the takeaway of a chart to the sign-up page.",
+        "Points to a UI accessibility skill such as ux-system-principles:accessibility-first for the buttons and form fields."
+      ]
+    }
+  ]
+}

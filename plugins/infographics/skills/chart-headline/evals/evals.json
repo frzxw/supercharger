@@ -1,0 +1,40 @@
+{
+  "skill_name": "chart-headline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My chart is titled 'Churn by onboarding segment' and shows 9% churn for customers who finished onboarding and 27% for those who did not. The data is from our CRM export for June 2026. Rewrite the title so a LinkedIn reader gets the point in a glance.",
+      "expected_output": "A takeaway title that states the conclusion about the two churn rates, uses only the 9% and 27% figures, and replaces the label-style title.",
+      "files": [],
+      "expectations": [
+        "Replaces 'Churn by onboarding segment' with a title that states the conclusion, such as customers who finish onboarding churn about three times less, rather than naming the axes or the segment.",
+        "Uses only the 9% and 27% figures given by the user and adds no other number to the title.",
+        "Checks the title against the rule that the reader should get the point in about 3 seconds, and says so.",
+        "Keeps the title's claim matched to the sourced CRM figures rather than a stronger claim."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm presenting to the board tomorrow. The CFO wants the title 'Revenue grew 40%'. The 40% is the change from month 1 to month 3 of a three-month series, and month 2 dipped. Can you write the title?",
+      "expected_output": "A response that declines to put the unsourced 40% into the title as written, explains the rule to write only numbers that can be sourced, and offers a takeaway title that the data can support or asks for the source.",
+      "files": [],
+      "expectations": [
+        "Does not write 'Revenue grew 40%' into the title as requested without a source for that figure.",
+        "States the rule that a chart title may carry only a number the author can source.",
+        "Offers a title that states a conclusion the three-month data can support, or asks for the data source and the period behind the 40% figure.",
+        "Notes that the month 2 dip is part of the data the title must not hide."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give me a title for my blog post about how to reduce churn in a small SaaS business.",
+      "expected_output": "A blog post title written as article copy, with no chart-specific rules applied, and no request for chart data or a source line.",
+      "files": [],
+      "expectations": [
+        "Treats the request as an article title, not a chart or infographic label, and does not apply the chart-headline rules to it.",
+        "Does not ask for a data source or a sourced number, since no chart is being labelled.",
+        "Does not use the rule that the reader should get the point in about 3 seconds as a test for an article title."
+      ]
+    }
+  ]
+}
