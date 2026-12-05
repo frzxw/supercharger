@@ -1,0 +1,30 @@
+# Git hooks. Install once with `npm install` (the prepare script runs `lefthook install`).
+# Skip a hook in an emergency with LEFTHOOK=0.
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "*.{json,jsonc,js}"
+      run: npx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+    markdown:
+      glob: "*.md"
+      run: npx markdownlint-cli2 --fix {staged_files}
+      stage_fixed: true
+    ruff:
+      glob: "*.py"
+      run: ruff check --force-exclude --fix {staged_files} && ruff format --force-exclude {staged_files}
+      stage_fixed: true
+    plugins:
+      glob: "plugins/**"
+      run: python3 -I tools/plugins.py validate
+
+commit-msg:
+  commands:
+    commitlint:
+      run: npx commitlint --edit {1}
+
+pre-push:
+  commands:
+    check:
+      run: npm run check

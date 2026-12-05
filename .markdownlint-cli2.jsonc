@@ -1,0 +1,32 @@
+{
+  // markdownlint-cli2 configuration. Docs: https://github.com/DavidAnson/markdownlint-cli2
+  "config": {
+    "default": true,
+    // SKILL.md files state pattern numbers across sections (1-40), so
+    // each list deliberately continues the previous one.
+    "MD029": false,
+    // Skill files may open with YAML frontmatter, not a heading.
+    "MD041": false,
+    // Inline HTML is occasionally needed in skill references.
+    "MD033": false,
+    "MD013": {
+      "line_length": 110,
+      "heading_line_length": 110,
+      "code_block_line_length": 110,
+      "tables": false,
+    },
+    "MD024": { "siblings_only": true },
+    // Generated tables are not column-aligned; that is a formatter's job and none runs on Markdown.
+    "MD060": false,
+  },
+  "globs": ["**/*.md"],
+  // Vendored upstream text is kept verbatim, so it is excluded from lint checks.
+  "ignores": [
+    "node_modules/**",
+    // Skill bodies are prompts for agents, not documentation; their prose and layout are not linted.
+    "plugins/*/skills/**",
+    "plugins/*/LICENSES/**",
+    "CODE_OF_CONDUCT.md",
+    "LICENSE",
+  ],
+}

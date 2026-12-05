@@ -1,0 +1,6 @@
+* text=auto eol=lf
+catalog/inventory.json linguist-generated=true
+catalog/builtin.json linguist-generated=true
+.claude-plugin/marketplace.json linguist-generated=true
+plugins/*/.claude-plugin/plugin.json linguist-generated=true
+plugins/**/LICENSES/** linguist-vendored=true
