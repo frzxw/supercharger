@@ -82,10 +82,11 @@ META = {
         ["tdd", "debugging", "git", "testing", "security", "api-design", "ci-cd", "mcp"],
     ),
     "ui-design": (
-        "0.1.0",
+        "0.2.0",
         "design",
-        "UI design skills: distinctive frontend design, design-system audits, web artifact building and accessibility engineering and review.",
-        ["frontend", "design-system", "artifacts", "accessibility"],
+        "UI design and interface motion: visual direction, design systems, accessibility, animation, layout, "
+        "typography, colour, UI review and web artifacts.",
+        ["frontend", "design-system", "animation", "accessibility"],
     ),
     "data-analysis": (
         "0.1.0",
@@ -335,6 +336,69 @@ SOURCES = {
         ),
     },
 }
+# UI skill collections, vendored unedited. repo: {skill: upstream commit of its folder}
+UI_COLLECTIONS = {
+    "emilkowalski/skills": {
+        "animate": "0f2e23b",
+        "animate-expo": "0f2e23b",
+        "animation-performance": "0f2e23b",
+        "animation-vocabulary": "0f2e23b",
+        "apple-design": "0f2e23b",
+        "ask-emil": "cbf2854",
+        "ask-sonner": "0f2e23b",
+        "break-ui": "0f2e23b",
+        "choreograph": "0f2e23b",
+        "emil-design-eng": "0f2e23b",
+        "find-animation-opportunities": "0f2e23b",
+        "fix-layout-shift": "f2a50de",
+        "gestures": "3fea8f7",
+        "improve-animations": "0f2e23b",
+        "learn-taste": "0f2e23b",
+        "mobile-native": "0f2e23b",
+        "pick-ui-library": "3fea8f7",
+        "prototype": "0f2e23b",
+        "remove-animations": "0f2e23b",
+        "review-animations": "0f2e23b",
+        "write-swift": "0f2e23b",
+    },
+    "ibelick/skills": {
+        "baseline-ui": "1018bb9",
+        "component-canvas": "1018bb9",
+        "create-canvas": "1018bb9",
+        "create-design-md": "1018bb9",
+        "device-frames": "1018bb9",
+        "extract-taste": "354dab8",
+        "filming-software": "1018bb9",
+        "fixing-accessibility": "1018bb9",
+        "fixing-metadata": "1018bb9",
+        "fixing-motion-performance": "1018bb9",
+        "improve-ui": "1018bb9",
+        "photographing-software": "1018bb9",
+        "session-reels": "2a33968",
+        "ui-skills-root": "1018bb9",
+    },
+    "jakubkrehel/make-interfaces-feel-better": {
+        "make-interfaces-feel-better": "27355fc",
+    },
+    "jakubkrehel/skills": {
+        "afk": "19ab1fa",
+        "better-accessibility": "8d4b209",
+        "better-colors": "19ab1fa",
+        "better-interface": "8d4b209",
+        "better-layout": "8d4b209",
+        "better-motion": "4e8a06c",
+        "better-typography": "8d4b209",
+        "better-ui": "8d4b209",
+        "better-writing": "19ab1fa",
+        "break": "19ab1fa",
+        "build-design": "4e8a06c",
+        "explain-interface": "19ab1fa",
+        "interface-review": "8d4b209",
+        "state-machine": "19ab1fa",
+        "upskill": "547d415",
+        "variant": "19ab1fa",
+    },
+}
 NOTES = {
     "engineering-workflow": [
         "Vendored skills are unedited copies; each keeps its upstream LICENSE in its own folder.",
@@ -343,7 +407,13 @@ NOTES = {
         "`playwright` fuses three upstream skills; `licenses/ATTRIBUTION.md` inside it says what came from where. "
         "`git-conventions` is written here; its sources are in `licenses/ATTRIBUTION.md`.",
     ],
-    "ui-design": ["Vendored skills are unedited copies; each keeps its upstream LICENSE.txt or LICENSE."],
+    "ui-design": [
+        "Vendored skills are unedited copies; each keeps its upstream LICENSE.txt or LICENSE. The MIT license "
+        "of emilkowalski/skills, ibelick/skills and the jakubkrehel repositories sits at each repo root, so a "
+        "copy of it is placed in each of their skill folders.",
+        "The transitions.dev skills are not copied here: their license does not allow redistributing the "
+        "library. Install them from upstream with `npx skills add Jakubantalik/transitions.dev`.",
+    ],
     "data-analysis": [
         "Vendored skills are unedited copies. The anthropics/knowledge-work-plugins license sits at its repo root, "
         "so a copy of it is placed beside each skill as LICENSE."
@@ -354,6 +424,12 @@ NOTES = {
         "`caveman` is an unedited copy and keeps its upstream LICENSE.",
     ],
 }
+
+
+for _repo, _skills in UI_COLLECTIONS.items():
+    for _skill, _commit in _skills.items():
+        SOURCES["ui-design"][_skill] = (_repo, f"skills/{_skill}", "2026-12-05", "MIT", "LICENSE")
+        COMMITS[_skill] = _commit
 
 
 def wrap(text, first="", rest=""):

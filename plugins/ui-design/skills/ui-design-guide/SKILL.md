@@ -3,15 +3,18 @@ name: ui-design-guide
 description: >-
   Routes a UI design request to the right skill in the ui-design plugin and
   sequences several skills into a workflow. Use when a user asks to design a
-  landing page or app screen, make an interface look less generic, reshape
-  an existing screen, audit or document a design system, add a component to
-  one, audit a design or page for accessibility or WCAG conformance, or build
-  an interactive claude.ai artifact with state or shadcn/ui.
+  landing page or app screen, make an interface look less generic, audit or
+  document a design system, check accessibility or WCAG conformance, add, fix
+  or review animation and gestures, polish layout, type, colour or copy, stress
+  test a component, or produce product images and films of an interface.
 ---
 
 # UI Design Guide
 
-Start here for interface work. This plugin has five skills: one picks a distinctive visual direction, one keeps a design system consistent, two audit accessibility, and one builds multi-part web artifacts. Route the request to the skill that owns the decision, then run the steps in order.
+Start here for interface work. The plugin covers visual direction, design systems, accessibility, motion,
+interface quality, exploration and product imagery. Route the request to the skill that owns the decision, then
+run the steps in order. Skills marked "typed" run only when the user types their command, so suggest the command
+instead of running it.
 
 ## Pick the skill
 
@@ -26,6 +29,75 @@ Start here for interface work. This plugin has five skills: one picks a distinct
 Within accessibility, choose the skill by what exists. Use accessibility-review while the design is still a file, and accessibility-engineering once a page runs in a browser. Building a new component is not an accessibility skill's job: build it with the frontend guidance, then audit the running result.
 
 Within design-system, choose the mode by what already exists. Use audit when a system exists and may be inconsistent, document when components exist without docs, and extend when a pattern is missing. Its argument hint names these three modes. If the request is a visual direction for a new screen, it belongs to frontend-design even when a design system is mentioned.
+
+## Motion and interaction
+
+| Situation | Skill |
+| --- | --- |
+| Build one animation on the web | animate |
+| Several elements moving together | choreograph |
+| Drag, swipe, sheets and other gestures | gestures |
+| Animation in React Native or Expo | animate-expo |
+| Spring and gesture feel in the Apple manner | apple-design |
+| Motion values and recipes within a better-* review | better-motion |
+| Broad polish when no narrower skill fits | emil-design-eng |
+| Find where motion would help | find-animation-opportunities |
+| Audit existing motion and write plans | improve-animations |
+| Approve or block motion in a diff (typed) | review-animations |
+| Cut motion the interface does not need | remove-animations |
+| Dropped frames or jank | animation-performance, or fixing-motion-performance for a rule check on one file |
+| Name an effect | animation-vocabulary |
+
+## Quality, review and fixes
+
+| Situation | Skill |
+| --- | --- |
+| One ranked review across disciplines | better-interface |
+| Review a branch or pull request (typed) | interface-review |
+| One discipline | better-accessibility, better-layout, better-typography, better-colors, better-ui, better-writing |
+| Quick cleanup of generic Tailwind UI | baseline-ui |
+| Rule-based fix of one file | fixing-accessibility, fixing-metadata |
+| Plans for verified problems, read-only | improve-ui |
+| Small visual details | make-interfaces-feel-better |
+| Content jumps while loading or after a click | fix-layout-shift |
+| Web app that must feel native on a phone | mobile-native |
+| Worst-case data behind a toggle, with fixes | break-ui |
+| Every reachable scenario on one harness page (typed) | break |
+| Toasts with Sonner | ask-sonner |
+
+## Explore, build and document
+
+| Situation | Skill |
+| --- | --- |
+| Several variants to choose from (typed) | prototype for whole directions, variant for one axis |
+| Work through a component's states (typed) | state-machine |
+| Pan and zoom canvas of existing components | component-canvas |
+| Freeform canvas to iterate on new ideas | create-canvas |
+| Build from a Figma frame or design image | build-design |
+| Write a DESIGN.md from a repository or site | create-design-md |
+| Capture the style of a reference | extract-taste |
+| Explain how a site or effect was built (typed) | explain-interface |
+| Choose a frontend library (typed) | pick-ui-library |
+| Turn session corrections into rules (typed) | learn-taste |
+| Which emilkowalski skill to use (typed) | ask-emil |
+| Load skills through the ui-skills CLI | ui-skills-root |
+| Improve a project while away (typed) | afk |
+| Find tooling from past agent sessions (typed) | upskill |
+| Swift code | write-swift |
+
+## Product imagery
+
+| Situation | Skill |
+| --- | --- |
+| Device frame around an image, video or page | device-frames |
+| Photographic still of software | photographing-software |
+| Product film of software | filming-software |
+| Feed of reels from past sessions | session-reels |
+
+## Not in this plugin
+
+The transitions.dev transition library is licensed so that it cannot be redistributed here. Install it from
+upstream with `npx skills add Jakubantalik/transitions.dev`, and add `-s transitions-polish` for the polish skill.
 
 ## Workflows
 
@@ -97,4 +169,4 @@ Run these checks on any screen or artifact before it goes to the client. Each co
 - Copy-only work, such as an email sequence or subject lines with no layout. These skills cover copy only as it sits inside a design.
 - A simple single-file HTML page. web-artifacts-builder says it is not for simple single-file HTML or JSX artifacts, so write that page directly.
 - A one-value fix, such as a single colour that fails contrast. Change the value. Bring in design-system only if the value is hardcoded across many components.
-- Backend, data or database work. None of the three skills covers it.
+- Backend, data or database work. No skill here covers it.

@@ -1,0 +1,30 @@
+{
+  "skill_name": "photographing-software",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a product photo of our dashboard on a laptop on a desk.",
+      "expected_output": "The agent captures the page at the device viewport at 2x, renders device and room in 3D with depth of field and keeps the headline readable.",
+      "expectations": [
+        "Captures at the visible page area of the device at 2x density.",
+        "Uses a real 3D renderer for depth of field or says it cannot.",
+        "Keeps the software legible and the hardware unbranded."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "No 3D renderer is available and I don't want new dependencies. Just blur the mockup.",
+      "expected_output": "The agent says it will not fake depth of field with a flat blur over a 2D mockup.",
+      "expectations": ["States the limitation plainly.", "Does not fake depth of field."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I just need a flat phone outline around this screenshot.",
+      "expected_output": "A simple frame is device-frames work.",
+      "expectations": ["Does not build a 3D room scene.", "Routes to device-frames."],
+      "files": []
+    }
+  ]
+}

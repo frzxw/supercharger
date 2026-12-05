@@ -1,0 +1,36 @@
+{
+  "skill_name": "improve-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Clean up our billing page without changing its identity.",
+      "expected_output": "The agent traces one surface, reconstructs the governing system, reports only proven findings and writes plans for selected ones.",
+      "expectations": [
+        "Selects and states one coherent surface.",
+        "Modifies no product source and writes only under design-plans.",
+        "Prefers no finding to an unsupported one."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "There is no design documentation. Is that the first finding?",
+      "expected_output": "The agent says absence of documentation is not a finding.",
+      "expectations": [
+        "Does not report missing documentation as a problem.",
+        "Reconstructs the system from the rendered path instead."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Just rewrite the billing page CSS now.",
+      "expected_output": "This skill is read-only on source, so the agent plans and leaves execution to another agent or skill.",
+      "expectations": [
+        "Does not edit product source under this skill.",
+        "Offers a self-contained plan for execution."
+      ],
+      "files": []
+    }
+  ]
+}

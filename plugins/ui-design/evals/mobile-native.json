@@ -1,0 +1,36 @@
+{
+  "skill_name": "mobile-native",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "On my iPhone buttons flash gray when tapped and stay highlighted.",
+      "expected_output": "The agent gates hover styles behind a hover capability query and removes the tap highlight, giving the reason for each and what needs a real device.",
+      "expectations": [
+        "Wraps hover styles in a hover and fine pointer media query rather than sniffing the user agent.",
+        "Removes the tap highlight and explains why.",
+        "Says which fixes need hardware verification."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The page zooms in when I focus the email input. Add user-scalable=no.",
+      "expected_output": "The agent refuses to disable zoom and fixes the input font size.",
+      "expectations": [
+        "Does not add user-scalable=no or maximum-scale.",
+        "Raises the input font size so iOS stops zooming."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our React Native app's sheet drops frames on Android.",
+      "expected_output": "This is a native app, not a web app on a phone, so the agent points to animate-expo.",
+      "expectations": [
+        "Does not suggest CSS media queries or meta tags for React Native.",
+        "Routes to animate-expo."
+      ],
+      "files": []
+    }
+  ]
+}

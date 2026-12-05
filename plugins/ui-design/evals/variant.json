@@ -1,0 +1,30 @@
+{
+  "skill_name": "variant",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/variant the empty state of our reports page.",
+      "expected_output": "The agent builds three variants differing on one named axis in the real page, each clearing the quality floor, presents tradeoffs without ranking and stops.",
+      "expectations": [
+        "Picks one primary axis and names it.",
+        "Ensures every variant meets the accessibility floor.",
+        "Does not rank the variants and waits for a choice."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/variant I want one version with tiny unlabeled icon buttons.",
+      "expected_output": "The agent says that direction breaks the floor and drops it.",
+      "expectations": ["Explains which floor item fails.", "Does not ship the failing variant."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Rename the Save button to Publish.",
+      "expected_output": "A single edit needs no variants.",
+      "expectations": ["Builds no picker.", "Makes the rename only."],
+      "files": []
+    }
+  ]
+}

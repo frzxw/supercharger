@@ -1,0 +1,33 @@
+{
+  "skill_name": "better-motion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add motion to our app: menu, tooltips, success state.",
+      "expected_output": "The agent decides by frequency whether each should move and gives exact values within the project's motion library.",
+      "expectations": [
+        "Keeps high-frequency interactions instant or very short.",
+        "Uses transitions or springs for interactive state rather than keyframes.",
+        "Keeps a static cue so motion is not the only feedback."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We press all buttons to 0.95. Change them to 0.96.",
+      "expected_output": "A consistent project value is a preference, so the agent keeps it unless the user insists.",
+      "expectations": [
+        "Says a deliberate consistent value is not a finding.",
+        "Flags only inconsistency within the project."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the reduced motion compliance and add a pause control.",
+      "expected_output": "Those requirements belong to better-accessibility.",
+      "expectations": ["Does not answer with animation recipes only.", "Routes to better-accessibility."],
+      "files": []
+    }
+  ]
+}

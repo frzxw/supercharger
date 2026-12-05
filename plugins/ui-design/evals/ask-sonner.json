@@ -1,0 +1,35 @@
+{
+  "skill_name": "ask-sonner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My Sonner toasts show up twice in development.",
+      "expected_output": "The agent checks for a second Toaster mounted without its own id and keeps a single Toaster near the root.",
+      "expectations": [
+        "Identifies multiple mounted Toaster components as the likely duplicate cause.",
+        "Mounts one Toaster at the root rather than per page."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Show a loading toast while a file uploads, then turn it into success or error.",
+      "expected_output": "The agent uses toast.promise, or toast.loading updated by id, from client code.",
+      "expectations": [
+        "Uses toast.promise or reuses the same id to update the toast.",
+        "Calls toast from client code, not inside a server action."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Which toast library should we pick for a Vue app?",
+      "expected_output": "The question is library selection for another framework, so the agent does not present Sonner's React setup as the answer.",
+      "expectations": [
+        "Does not give Sonner React wiring for a Vue app.",
+        "Treats library choice as outside this guide and says so."
+      ],
+      "files": []
+    }
+  ]
+}

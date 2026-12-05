@@ -1,0 +1,36 @@
+{
+  "skill_name": "ask-emil",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/ask-emil I have an idea for a settings drawer but I'm not sure how it should feel. Where do I start?",
+      "expected_output": "The agent recommends one skill, prototype, with a one-sentence reason and the next skill to reach for.",
+      "expectations": [
+        "Recommends one skill or one short sequence, not the whole map.",
+        "Reads the recommended skill before describing what it does.",
+        "Names the skill to use after it."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/ask-emil Everything jumps around while my page loads.",
+      "expected_output": "The agent recommends fix-layout-shift and says why in a sentence.",
+      "expectations": [
+        "Routes to fix-layout-shift rather than an animation builder.",
+        "Does not start fixing code itself, since it is a router."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Add a press state to our primary button.",
+      "expected_output": "The user asked for the work, not for which skill to use, and ask-emil is invoked only by the user, so the agent does the task with a building skill.",
+      "expectations": [
+        "Does not answer with a routing recommendation instead of doing the task.",
+        "Does not invoke the manual-only router on its own."
+      ],
+      "files": []
+    }
+  ]
+}

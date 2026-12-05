@@ -1,0 +1,33 @@
+{
+  "skill_name": "fixing-metadata",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our link previews are wrong when shared. Fix the metadata.",
+      "expected_output": "The agent finds duplicate or conflicting tags first, makes title, description, canonical and og:url agree and keeps the diff to metadata.",
+      "expectations": [
+        "Checks for duplicate or competing metadata definitions.",
+        "Makes canonical and og:url agree.",
+        "Verifies cards against a real URL rather than localhost."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our staging site shows up in search results.",
+      "expected_output": "The agent sets noindex for staging and keeps production robots intent correct.",
+      "expectations": [
+        "Applies noindex to previews or staging.",
+        "Does not noindex public production pages."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The page transitions stutter. Fix it.",
+      "expected_output": "Stutter is motion performance, not metadata.",
+      "expectations": ["Changes no metadata.", "Routes to a motion performance skill."],
+      "files": []
+    }
+  ]
+}
