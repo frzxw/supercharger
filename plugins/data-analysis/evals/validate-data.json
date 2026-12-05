@@ -1,0 +1,42 @@
+{
+  "skill_name": "validate-data",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/validate-data Review this Q3 revenue analysis before I send it to the exec team. It joins orders to customers and sums revenue by region. Revenue is up 18 percent on Q2, and the report says the North region drove most of it. Here is the query and the output table: [pasted analysis]",
+      "expected_output": "A Validation Report in the skill's output format, with an overall assessment chosen from the three levels, methodology review, issues ranked by severity, calculation spot-checks, and a list of required caveats for stakeholders.",
+      "files": [],
+      "expectations": [
+        "Uses the Validation Report output format with the Overall Assessment set to one of Ready to share, Share with caveats or Needs revision.",
+        "Checks the orders-to-customers join for row explosion by comparing row counts before and after the join, and uses COUNT(DISTINCT) for entity counts.",
+        "Checks the Q3 versus Q2 comparison for incomplete period bias and confirms that both quarters are complete and of the same length.",
+        "Checks that the regional subtotals sum to the total revenue, and says where they do not and why.",
+        "Lists the Required Caveats for Stakeholders section, including the data as-of date, and rates the analysis with the three-level scale."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check this board deck before it goes out. Slide 3 is a bar chart of churn by plan with the y-axis starting at 40 percent. The churn rate this quarter counts only paid accounts, but last quarter's counted trial accounts too. The current quarter's revenue is compared against last year's full year.",
+      "expected_output": "A Validation Report that flags the truncated bar chart axis, the shifted churn denominator and the mismatched comparison period as issues, rates the analysis Needs revision, and gives the required changes in priority order.",
+      "files": [],
+      "expectations": [
+        "Flags the bar chart whose y-axis starts at 40 percent as a visualisation issue, since bar charts should start at zero in the Visualization Review.",
+        "Identifies the churn denominator change as denominator shifting, and says the rates are not comparable until both quarters use one definition of an account.",
+        "Identifies comparing the current quarter with a full prior year as an incomplete period comparison and asks for a same-length comparison.",
+        "Rates the analysis Needs revision on the three-level scale and lists the required changes in priority order.",
+        "Flags the missing comparison definitions as caveats to note, and does not declare the analysis ready to share."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the SQL to pull last quarter's revenue by region from our orders table in Postgres. I just need the query.",
+      "expected_output": "The agent writes the query with the sql-queries skill, and does not run the validation checklist, since no analysis or result exists yet to validate.",
+      "files": [],
+      "expectations": [
+        "Does not produce a Validation Report, Overall Assessment or stakeholder caveats, because no analysis has been written yet for validate-data to review.",
+        "Hands the query writing to sql-queries, which the skill names for writing SQL, and does not write the query itself under this skill.",
+        "Says that once the query runs and its results are shared, validate-data should check the join counts and period comparison before the numbers go out."
+      ]
+    }
+  ]
+}

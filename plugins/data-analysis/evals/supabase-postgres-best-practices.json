@@ -1,0 +1,41 @@
+{
+  "skill_name": "supabase-postgres-best-practices",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The orders page in our Supabase app takes four seconds to load for big customers. The query is select * from orders where customer_id = $1 order by created_at desc limit 50. EXPLAIN shows a sequential scan. What should I change?",
+      "expected_output": "The agent diagnoses the sequential scan as a missing index on the filter column, proposes a composite index that matches the filter and sort, recommends EXPLAIN ANALYZE to confirm the plan, and points out the SELECT * as a cost to avoid.",
+      "files": [],
+      "expectations": [
+        "Recommends an index on orders for customer_id, and a composite index on (customer_id, created_at) that matches the filter and the order by, citing the missing-index and composite-index rules.",
+        "Asks for or recommends EXPLAIN ANALYZE to confirm the plan changes from Seq Scan to Index Scan after the index is added.",
+        "Suggests selecting the named columns the page needs instead of select *, and does not make that the main fix.",
+        "Creates the index with a statement that is safe for a live table, and does not present a schema change without checking the existing indexes first."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Users in one tenant can see invoices from another tenant in our Supabase project. The policy is using (auth.uid() = user_id) on the invoices table, and we have about 2 million rows. Fix the policy and make sure it stays fast.",
+      "expected_output": "The agent enables row-level security on the table, writes a tenant-scoped policy that wraps the auth call in a select so it is evaluated once, adds an index on the policy column, and says how to test the policy.",
+      "files": [],
+      "expectations": [
+        "Enables row-level security on the invoices table with alter table ... enable row level security, since the RLS basics rule makes the database enforce isolation.",
+        "Rewrites the policy to wrap the auth function in a select, such as (select auth.uid()), so it is evaluated once rather than per row, as the RLS performance rule shows.",
+        "Adds an index on the column the policy filters on, so the policy check does not scan 2 million rows.",
+        "Checks any SECURITY DEFINER helper it writes for an explicit auth check, a non-exposed schema and a set search_path, as the RLS performance section requires.",
+        "Says the fix should be tested by running the query as two different users, and does not claim the tenant leak is fixed without that check."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our BigQuery warehouse query for monthly revenue by region scans too many bytes. Can you tune the partitioning and the SELECT list?",
+      "expected_output": "The agent does not apply the Postgres rules to a BigQuery problem. It says the supabase-postgres-best-practices skill covers Postgres, and sends the BigQuery tuning to sql-queries, which has the BigQuery partition and byte-scan guidance.",
+      "files": [],
+      "expectations": [
+        "Does not apply Postgres index, RLS or connection rules to the BigQuery query, since the skill covers Postgres databases.",
+        "Names sql-queries as the skill for BigQuery performance, including filtering on the partition column and avoiding SELECT * because billing is per byte scanned.",
+        "Does not recommend CREATE INDEX as a fix for a BigQuery scan problem, because the BigQuery reference points to partitioning and clustering instead."
+      ]
+    }
+  ]
+}

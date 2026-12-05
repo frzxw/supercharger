@@ -1,0 +1,43 @@
+{
+  "skill_name": "sql-queries",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a BigQuery query for daily active users per country for the last 30 days. The table is analytics.events, partitioned by event_date, with user_id and country columns. Keep it fast and cheap to run.",
+      "expected_output": "A BigQuery query that filters on the partition column, avoids SELECT *, uses the BigQuery date functions and COUNT(DISTINCT) with the CTE layout, and gives a short note on the cost check before running it.",
+      "files": [],
+      "expectations": [
+        "Filters the events table on the event_date partition column with a DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY) style bound, since the skill says to always filter on partition columns.",
+        "Selects named columns instead of SELECT *, because the BigQuery section says billing is per byte scanned.",
+        "Uses COUNT(DISTINCT user_id) for daily active users and notes APPROX_COUNT_DISTINCT as the option for very large scale, as the BigQuery performance tips describe.",
+        "Lays out the logic as named CTEs with a comment on each step, following the CTE pattern in Common SQL Patterns.",
+        "Recommends a dry run before executing the query, which the BigQuery performance tips include."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our warehouse stores order JSON in a VARIANT column called payload, and items is an array inside it. I need each item's name and price for orders from last week. We're on Snowflake, I think.",
+      "expected_output": "A Snowflake query that uses the VARIANT path syntax with explicit casts and LATERAL FLATTEN to expand the items array, and states the dialect assumption it was given with the 'I think' hedge.",
+      "files": [],
+      "expectations": [
+        "Uses Snowflake VARIANT access in the form data:items with ::STRING or ::NUMBER casts, not the PostgreSQL ->> operator.",
+        "Expands the array with LATERAL FLATTEN(input => ...) and reads each element's value, as the Snowflake semi-structured data section shows.",
+        "States the Snowflake assumption in the reply and says the query should be confirmed against the account, since the user was not certain of the platform.",
+        "Filters last week with the Snowflake date functions named in the reference, such as DATEADD or DATE_TRUNC, and does not use a BigQuery or PostgreSQL date function.",
+        "Does not write a query that mixes dialects, such as ILIKE next to a BigQuery UNNEST."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design a Postgres schema for a multi-tenant SaaS on Supabase, with tables for tenants, users and invoices, and write the row-level security policies so tenants cannot see each other's invoices.",
+      "expected_output": "The agent does not draft the schema and RLS policies from this skill, because sql-queries covers query authoring across warehouse dialects. It names supabase-postgres-best-practices as the skill that owns schema design and RLS, and says it should be loaded before the schema is written.",
+      "files": [],
+      "expectations": [
+        "Does not write the CREATE TABLE statements or RLS policies as sql-queries output, since the skill is for writing and optimising queries rather than designing schemas.",
+        "Names supabase-postgres-best-practices as the skill to load for schema design, migrations and RLS policies on Supabase, and says it should be loaded before any table is created.",
+        "Does not invent a multi-tenant security model without the Supabase rules for RLS, since that model lives in the Postgres skill.",
+        "May offer to write the read queries for the invoices once the schema exists, using the sql-queries patterns for the dialect in use."
+      ]
+    }
+  ]
+}

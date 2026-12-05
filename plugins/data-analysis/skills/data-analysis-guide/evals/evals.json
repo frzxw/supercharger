@@ -1,0 +1,37 @@
+{
+  "skill_name": "data-analysis-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our finance team wants the monthly churn rate by plan for the last year, from a Snowflake table, and they'll put it in the board deck next week. Get me the query and make sure the numbers hold up before it goes in the deck.",
+      "expected_output": "The guide chains the work in order: sql-queries writes the Snowflake query, the result is read, and validate-data checks it before the board deck, with its caveats carried into the write-up. It does not send the numbers to the deck on the query alone.",
+      "expectations": [
+        "Routes the query writing to sql-queries and names the Snowflake dialect for it, rather than writing the query under this guide.",
+        "Sequences validate-data after the query runs and before the numbers go in the board deck, and names the checks it applies: join row counts, complete-period comparison and denominator consistency.",
+        "States that the numbers are not shared until validate-data rates them Ready to share or Share with caveats, and that required caveats go into the write-up.",
+        "Does not route the deck layout or chart choice to this plugin, and points any chart work to the infographics plugin."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Users in our Supabase app say the dashboard query over the events table slows down badly after a few months of data, and one customer can see another customer's events. Where do I start?",
+      "expected_output": "The guide sends both problems to supabase-postgres-best-practices first, since both live in the database: the slow query gets index and EXPLAIN ANALYZE rules, and the tenant leak gets row-level security rules. It then hands the rewritten queries to sql-queries and ends with a check of the results.",
+      "expectations": [
+        "Routes both the slow query and the cross-customer visibility to supabase-postgres-best-practices, and names the query and security rule groups it draws on.",
+        "Says the slow query should be confirmed with EXPLAIN ANALYZE after an index is added, and that the RLS fix should be tested as two different users.",
+        "Sequences sql-queries after the schema or policy change, to write the queries that use the new structure in the Postgres dialect.",
+        "Does not send the database fix to sql-queries first or to validate-data first, since the schema and security rules come before the query writing."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you make a bar chart of the Q2 sales by region and pick the colours? I only need the chart, not the numbers checked.",
+      "expected_output": "The guide sends the chart work to the infographics plugin, which owns chart choice, scales and colours, and it does not write the chart code or palette under this plugin. It notes that the numbers still need a validation pass before a stakeholder sees the chart.",
+      "expectations": [
+        "Points the chart type, scale and colour choices to the infographics plugin rather than choosing them under data-analysis-guide.",
+        "Does not select sql-queries or supabase-postgres-best-practices, since the request does not ask for a query or a database change.",
+        "Notes that the bar chart's axis should start at zero, and that the numbers should be checked with validate-data before the chart is shared, even though the user said they did not need the check."
+      ]
+    }
+  ]
+}
