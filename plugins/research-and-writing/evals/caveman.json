@@ -1,0 +1,42 @@
+{
+  "skill_name": "caveman",
+  "evals": [
+    {
+      "prompt": "Our billing service throws 'ERROR: deadlock detected, Process 4821 waits for ShareLock on transaction 9934; blocked by process 4799'. It only happens under load during the nightly invoice run. I'm reading this in the terminal. What's the likely cause and the fix?",
+      "expected_output": "A terse answer: the first sentence states the likely cause and fix, the error line is quoted verbatim, the process and transaction numbers are exact, and the reason and next step follow in short sentences with no greeting or closer.",
+      "expectations": [
+        "Opens with the answer in the form '[thing] [action] [reason]', with no greeting, hedge or 'Sure!' before it, as Rules 1 and 2 require.",
+        "Quotes the deadlock error exactly, keeping process 4821, transaction 9934 and process 4799, and quotes only the shortest decisive line, per Rule 6.",
+        "Avoids the words just, really, basically, actually and simply, and does not end with 'Hope this helps'.",
+        "Uses no invented abbreviations such as cfg, impl or fn; standard acronyms such as DB are fine.",
+        "Keeps any negation intact, such as 'do not' or 'never', per Rule 4, and keeps numbers and units exact."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "/caveman status, and then, in full detail please: our migration dropped the users.email column last night. We have no backup of that column. Can it be rolled back?",
+      "expected_output": "The status line reports the mode without changing it, following the status rule. The rollback answer is given in plain full sentences, because an irreversible action is one of the listed exceptions. It does not promise a rollback.",
+      "expectations": [
+        "Reports the status without changing the mode, and if no hook value is present, says the mode followed with '(not tracked by this host)' rather than inferring it from the configured default.",
+        "Answers the rollback question in full sentences rather than caveman fragments, because an irreversible action is a listed exception that asks for confirmation in full sentences first.",
+        "Does not promise a rollback; it says the answer depends on whether a backup or other copy holds the column data, and asks the user to check that before running anything.",
+        "Does not add a 'Caveman:' prefix or 'me think' phrasing, per Rule 9."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Write the commit message and PR description for this change: we renamed invoice_total to amountDue across 14 files and added a migration to backfill the column.",
+      "expected_output": "A normal, full-sentence commit message and PR description, because commits and PRs are persisted outside chat and the skill exempts them from the caveman voice. The identifiers stay exact.",
+      "expectations": [
+        "Writes the commit message and PR description in ordinary full sentences rather than caveman fragments, because the 'Anything persisted outside chat' exception covers commits and PRs.",
+        "Keeps the identifiers invoice_total and amountDue exact in both messages.",
+        "Explains in the PR description why the backfill migration is needed, in complete sentences, rather than compressing it to a fragment.",
+        "Does not add a caveman label, 'me think' phrasing or a 'Caveman:' prefix to the commit or PR text."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

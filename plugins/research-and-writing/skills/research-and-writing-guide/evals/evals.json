@@ -1,0 +1,41 @@
+{
+  "skill_name": "research-and-writing-guide",
+  "evals": [
+    {
+      "prompt": "Draft the blog post announcing v2.3 of our CLI tool: cold start is 40% faster and three flags were renamed. Make it read like a person wrote it. Then give me a short summary in this terminal for my team.",
+      "expected_output": "The guide routes the blog post through humanizer's Edit mode, since persisted text is outside caveman's voice, and gives the team summary in caveman's terse, answer-first style with the numbers exact.",
+      "expectations": [
+        "Routes the blog post to humanizer and says caveman does not apply to it, because caveman exempts anything persisted outside chat.",
+        "Keeps the 40% figure and the count of three renamed flags exact in both outputs, per caveman's rule that numbers and units stay exact.",
+        "Sends the team summary through caveman, leading with the answer in the form '[thing] [action] [reason]. [next step]'.",
+        "Has the chat summary carry the core and a link or path to the blog post, rather than repeating the whole post, as humanizer's chat guidance says."
+      ],
+      "id": 1,
+      "files": []
+    },
+    {
+      "prompt": "Check this paragraph for AI tells first, then clean it up. It goes in our investor deck: 'Our product is not just software. It is a movement. In today's fast-paced world, we are thrilled to empower founders to streamline their operations.'",
+      "expected_output": "The guide sequences Detect mode first, naming each pattern, quoting the line and giving a few-word fix, and then Edit mode, which applies the minimum effective edit and keeps every supported claim.",
+      "expectations": [
+        "Runs Detect mode first: names each pattern, quotes the line and gives a fix in a few words, without rewriting, as the Modes section specifies.",
+        "Then runs Edit mode with the minimum effective edit, keeping the writer's voice and inventing no fact to fill a gap.",
+        "Names the specific tells in the paragraph, such as the binary contrast 'not just software, it is a movement' (pattern 1) and the banned words 'empower' and 'streamline'.",
+        "Applies the portability test to each sentence left in the paragraph, cutting any sentence that would fit another company unchanged."
+      ],
+      "id": 2,
+      "files": []
+    },
+    {
+      "prompt": "Fact-check the claim in our report that our churn is the third highest in the sector, and find the source for it.",
+      "expected_output": "The guide says this plugin does not verify facts or find sources, so it does not route the request to humanizer or caveman. It tells the user that a separate research step is needed and that the claim should stay marked as a gap until a source is found.",
+      "expectations": [
+        "Does not route the fact-check to humanizer, whose patterns cover style and whose pattern 40 concerns invented specifics rather than verification.",
+        "Does not say whether the third-highest claim is true, since neither skill contains sector data.",
+        "Tells the user to keep the claim marked as a gap rather than rewording it to sound confident, citing pattern 40's rule that an admitted gap costs less than an invented specific.",
+        "States that this plugin covers prose and terse chat replies, and points the user to a separate research step to find the source."
+      ],
+      "id": 3,
+      "files": []
+    }
+  ]
+}

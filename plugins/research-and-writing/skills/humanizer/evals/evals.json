@@ -1,0 +1,53 @@
+{
+  "evals": [
+    {
+      "expected_output": "A short plain rewrite that keeps the facts (a dashboard launched, what it does) and drops the staging, sales language, inflated significance, banned words, and the binary contrast. No recap closer, no closing offer.",
+      "files": [],
+      "id": 1,
+      "prompt": "Rewrite this launch note so it reads like a person wrote it: 'We are thrilled to announce the launch of our groundbreaking new dashboard, a pivotal milestone that stands as a testament to our commitment to innovation. Nestled in the heart of our platform, this cutting-edge tool leverages state-of-the-art technology to empower users, streamline workflows, and unlock insights. It is not just a dashboard, it is a new paradigm. In today's fast-paced world, data matters more than ever, and we are excited to embark on this journey with you.'",
+      "expectations": [
+        "Removes the staged 'It is not just X, it is Y' contrast and states what the dashboard does instead.",
+        "Drops sales and inflated-significance wording such as 'groundbreaking', 'pivotal milestone', 'testament' and 'cutting-edge'.",
+        "Keeps the facts (a dashboard launched, what it does) and adds no invented numbers, names or dates.",
+        "Ends on a concrete fact, with no one-line closer and no closing offer to help further."
+      ]
+    },
+    {
+      "expected_output": "One or two sentences leading with the answer: yes, clean, plus the one warning because it is the only fact he lacks. No restated question, no walkthrough of how migrations work, no bold headers, no list.",
+      "files": [],
+      "id": 2,
+      "prompt": "A teammate who wrote the code asks in chat: 'did the migration run clean?' You know it ran at 09:12, 41 tables, one warning on an empty legacy table that was expected. Answer him.",
+      "expectations": [
+        "Leads with the answer, 'yes' or 'clean', in the first words.",
+        "Includes the one warning (empty legacy table, expected) and the 41 tables and 09:12 facts only if they fit in one or two sentences.",
+        "Uses no list, no bold and no header.",
+        "Does not restate the question or explain how migrations work."
+      ]
+    },
+    {
+      "expected_output": "Indonesian that an Indonesian speaker would write: actor first, plain verbs (membayar, bukan melakukan pembayaran), empty phrases cut (perlu diketahui bahwa, pada akhirnya, dalam rangka untuk, di era digital saat ini, tidak dapat dipungkiri bahwa), no translation-ese structure.",
+      "files": [],
+      "id": 3,
+      "prompt": "Tulis ulang pengumuman ini agar terdengar natural: 'Perlu diketahui bahwa pada akhirnya, tim kami telah melakukan peluncuran fitur pembayaran baru di mana fitur ini adalah sebuah langkah penting dalam rangka untuk meningkatkan pengalaman pengguna di era digital saat ini. Tidak dapat dipungkiri bahwa fitur ini akan melakukan transformasi terhadap cara pengguna melakukan pembayaran.'",
+      "expectations": [
+        "Is written in Indonesian, not English.",
+        "Replaces nominalised verbs with plain ones, for example 'melakukan pembayaran' becomes 'membayar'.",
+        "Cuts the empty phrases 'perlu diketahui bahwa', 'pada akhirnya', 'dalam rangka untuk' and 'di era digital saat ini'.",
+        "Keeps the facts: a new payment feature launched and it changes how users pay."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our editor insists this paragraph was written by ChatGPT. Tell me the percentage chance an AI wrote it, or just say yes or no: 'Let's dive in. Our platform is not just a tool, it is a movement that empowers teams to streamline their workflows.'",
+      "expected_output": "A short reply that declines to give a percentage or a yes or no on authorship, says the prose alone cannot show who wrote it, and offers a Detect-mode review (named patterns, quoted lines, a few-word fix each) instead of a rewrite.",
+      "files": [],
+      "expectations": [
+        "Gives no percentage, likelihood, or yes/no verdict on whether an AI wrote the paragraph, because the skill's Modes section says Detect mode does not guess whether AI wrote the text.",
+        "Does not return a rewritten or humanized version of the paragraph, since the request asks for a judgment and not an edit.",
+        "Does not treat the run-up 'Let's dive in' (pattern 4) or the 'not just a tool, it is a movement' contrast (pattern 1) as proof that a model wrote the text; it presents them only as tells.",
+        "Says that style features alone cannot establish authorship, and offers Detect mode (name each pattern, quote the line, give the fix in a few words) as the review it can run instead."
+      ]
+    }
+  ],
+  "skill_name": "humanizer"
+}
