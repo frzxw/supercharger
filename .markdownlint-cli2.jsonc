@@ -29,6 +29,8 @@
     "plugins/*/skills/**",
     "plugins/*/LICENSES/**",
     "CODE_OF_CONDUCT.md",
+    // Written by release-please, which does not follow these rules.
+    "CHANGELOG.md",
     "LICENSE",
   ],
 }
