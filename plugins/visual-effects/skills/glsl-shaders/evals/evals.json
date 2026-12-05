@@ -1,0 +1,41 @@
+{
+  "skill_name": "glsl-shaders",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a ShaderToy-style fragment shader for a standalone WebGL2 page. It should raymarch a torus floating above a plane, with soft shadows and ambient occlusion, and it must stay within 128 ray steps so it runs on a weak laptop GPU. Give me the full HTML page.",
+      "expected_output": "The response produces a standalone WebGL2 HTML page whose shader uses the WebGL2 adaptation rules (version line, out fragColor, gl_FragCoord, a mainImage wrapper), uses the routed techniques for ray marching, SDF, shadows and AO, and keeps the loop under the stated budget.",
+      "files": [],
+      "expectations": [
+        "Starts the shader with #version 300 es, declares out vec4 fragColor, and wraps the ShaderToy mainImage in a void main() that calls mainImage(fragColor, gl_FragCoord.xy).",
+        "Caps the ray march loop at 128 steps and keeps shadow and AO inner loops within 32 steps, as the performance budget states.",
+        "Defines helper functions before the functions that call them, since GLSL requires declaration before use.",
+        "Uses the routed techniques for the scene: ray-marching with sdf-3d for the torus, shadow-techniques for soft shadows and ambient-occlusion for AO.",
+        "Takes the shader source from the script tag with .trim() so that #version is the first character."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My WebGL2 page shows a white screen. The shader has float fbm(vec3 p) but I call fbm(uv) where uv is a vec2. It also uses texture2D() and gl_FragColor. In the JavaScript, the render function uses let frameCount, but the declaration sits further down the script under the event bindings. There is also a variable called sample in the shader. Please fix it.",
+      "expected_output": "The response fixes each cause in turn: the signature mismatch, the WebGL2 renames, the temporal dead zone in the JavaScript, and the reserved word, and explains each change against the skill's pitfall list.",
+      "files": [],
+      "expectations": [
+        "Points out that the call fbm(uv) with a vec2 does not match float fbm(vec3 p) and fixes the call or the signature so the parameter count and types match.",
+        "Replaces texture2D() with texture() and gl_FragColor with fragColor, and declares out vec4 fragColor, as the WebGL2 rules require.",
+        "Moves the let frameCount declaration to the top of the script block, explaining the temporal dead zone that causes the ReferenceError and white screen.",
+        "Renames the variable sample, because sample is on the list of GLSL reserved words that must not be used as names.",
+        "Checks that unused uniforms are actually used in the shader, since the compiler can remove them and make gl.getUniformLocation return null."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I have a Three.js product shot. I need a MeshStandardMaterial with a roughness map on a bottle, and a directional light with a soft key from the left. Can you set the material and light up for me?",
+      "expected_output": "The response sets up the standard Three.js material and light using the library's own material and light APIs, and does not write any custom GLSL, ShaderMaterial or fragment code.",
+      "files": [],
+      "expectations": [
+        "Does not write a GLSL fragment or vertex shader, a ShaderMaterial, or any #version line, because the request is for standard Three.js material and light settings.",
+        "Says that this skill covers custom GLSL techniques and points to the Three.js material and lighting guidance for MeshStandardMaterial and directional lights instead."
+      ]
+    }
+  ]
+}

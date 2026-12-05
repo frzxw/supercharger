@@ -1,0 +1,13 @@
+{
+  "name": "visual-effects",
+  "version": "1.0.0",
+  "description": "Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.",
+  "author": {
+    "name": "frzxw",
+    "url": "https://github.com/frzxw"
+  },
+  "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/visual-effects",
+  "repository": "https://github.com/frzxw/supercharger",
+  "license": "SEE LICENSE IN THIRD_PARTY.md",
+  "keywords": ["vfx", "shaders", "particles", "threejs"]
+}

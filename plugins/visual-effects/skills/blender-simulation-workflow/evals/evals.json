@@ -1,0 +1,42 @@
+{
+  "skill_name": "blender-simulation-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a smoke plume rising out of a chimney for a product scene in Blender. The domain should be about 8 m tall, the scene is in metres, and I need the cache for 120 frames so I can hand it to the compositor. One frame of the sim already looks convincing in the viewport, so can I just render that frame and call it done?",
+      "expected_output": "The response refuses to treat one plausible frame as proof, sets out a contract (solver, timeline, scale in metres, domain bounds, onset and settle frames), bakes a short coarse preview before any final bake, and ends with a cache manifest and inspected evidence.",
+      "files": [],
+      "expectations": [
+        "States that a visually plausible single frame is not proof of stability, citing the skill's point that a simulation is a cache-producing build step.",
+        "Lists the simulation contract items to record, including the timeline, real-world scale in metres, domain bounds, and the frames that establish onset, peak interaction and settle.",
+        "Recommends a short, coarse preview cache to prove the causal setup and timing before any costly final bake.",
+        "Inspects the critical frames from at least two useful cameras before rendering, and keeps the cache in a project-local directory outside source control.",
+        "Lists the completion gate deliverables: the reproducible setup script or .blend, a cache manifest (type, location, frames, resolution or substeps, seed, Blender version), and the visually inspected evidence."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My liquid splash bake reports done and the modifier panel shows a fluid modifier on the domain, but the evaluated domain mesh is empty for most frames. A colleague also says we should overwrite the approved bake in /renders/cache_v2 with a higher resolution version to save disk space. The bake is on a 0.5 m scale cube but I never checked the units on the collider. What should I do?",
+      "expected_output": "The response explains that a fluid modifier is not a completed bake, checks the evaluated domain mesh as the target, refuses to overwrite the approved bake without a new output location or explicit approval, and fixes the unverified scale before rebaking.",
+      "files": [],
+      "expectations": [
+        "States that a fluid modifier, replay cache, or static proxy is not a completed bake, and that the evaluated domain mesh must show nonempty, changing surfaces.",
+        "Refuses to overwrite the approved bake in /renders/cache_v2 and proposes a new output location or explicit user approval instead.",
+        "Asks to verify object scale and record units first, noting that mis-scaled colliders and domains invalidate tuning conclusions.",
+        "Says to verify that every expected cache stage or file is present and that the timeline reads the baked data rather than recomputing an implicit state.",
+        "Suggests reopening the saved scene in a fresh Blender process and inspecting the same frames before claiming the bake is complete."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a Three.js script that spawns a burst of spark particles at a click point, with a simple fade-out after one second. It runs in the browser, no Blender involved.",
+      "expected_output": "The response does not run the Blender bake, cache, or manifest workflow, and points the user to a Three.js particle skill for the browser implementation.",
+      "files": [],
+      "expectations": [
+        "Does not propose a Blender cache, bake, preview cache, or cache manifest, because the request is a browser Three.js effect.",
+        "Routes the spark burst to the Three.js particles skill (threejs-particles-trails-and-effects) rather than to this simulation workflow.",
+        "Does not ask for simulation contract items such as domain bounds, solver choice, or cache location for a browser effect."
+      ]
+    }
+  ]
+}

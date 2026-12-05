@@ -1,0 +1,39 @@
+{
+  "skill_name": "visual-effects-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I am building a Three.js hero scene for a product page. A torch on a stand throws embers and a smoke plume, the glow should bloom around the flame, and the floor is flat. Where do I start, and in what order should I build it?",
+      "expected_output": "The response routes the flame, embers and smoke to fire-smoke-vfx, the glow to threejs-bloom, and gives an ordered build with the input and output of each step, including the bloom-off check and a note that the fire module has its own bloom.",
+      "files": [],
+      "expectations": [
+        "Routes the torch flame, embers and smoke to fire-smoke-vfx, and names its shared fire module with createFireFX as the starting point.",
+        "Explains that threejs-bloom applies only to a WebGPU/TSL scene, and that the fire module (WebGL2, Three.js r170) keeps its own bloom rather than a second pass.",
+        "Sequences the work so that the bloom-off image is checked for readability before glow is judged, citing the bloom skill's first step.",
+        "Gives the input each step needs (for example renderer, scene, camera and seed for createFireFX, or the beat list) and the output it hands on."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "For a product reveal I want a fluid smoke simulation baked in Blender, and later I want the same look running in the browser. I am not sure which skills to use for each part, and the baked smoke also has to be ready for the compositor by next week.",
+      "expected_output": "The response routes the Blender bake to blender-simulation-workflow and the browser version to fire-smoke-vfx or the particles skill, sets out the preview-then-final order, and notes that the compositor render belongs to a separate rendering skill that this plugin does not include.",
+      "files": [],
+      "expectations": [
+        "Routes the Blender fluid smoke bake to blender-simulation-workflow, and says the bake needs a contract, a short coarse preview and a cache manifest before the final bake.",
+        "Routes the browser version to fire-smoke-vfx for fire and smoke, and does not claim that the Blender cache can be played back directly in the browser.",
+        "Says that the compositor render is handed to a separate rendering skill, which is not part of this plugin, rather than inventing a render step in this plugin.",
+        "Asks for the simulation type, scale in metres, domain bounds and critical frames before recommending a bake, as the blender skill's contract requires."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need a 30-second product launch script with a voiceover, a clear hook in the first three seconds, and a call to action at the end. Please draft the script for me.",
+      "expected_output": "The response states that this is a scriptwriting task outside the visual-effects plugin, and points to the scriptwriting or sound-design plugins instead of producing VFX steps.",
+      "files": [],
+      "expectations": [
+        "Does not route the request to any of the six visual-effects skills, and does not propose shaders, bloom, particles, fire, physics or a Blender bake.",
+        "Says that this plugin does not cover scripts or voiceover, and points to the scriptwriting or sound-design plugins for that work."
+      ]
+    }
+  ]
+}

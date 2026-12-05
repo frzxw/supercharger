@@ -1,0 +1,40 @@
+{
+  "skill_name": "threejs-physics",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to add Rapier physics to my Three.js scene. There is a box floor, a ball dropped from 40 metres, and a pile of dynamic crates. Right now the ball sometimes passes through the floor when it is dropped from high up. The render loop uses requestAnimationFrame and I already have Three.js installed at a fixed version. Where do I start?",
+      "expected_output": "The response inspects the installed engine version, initialises the Rapier WASM runtime before creating the world, sets units and gravity, uses a fixed timestep with a bounded accumulator, and applies continuous collision detection to the fast ball after measuring its cost.",
+      "files": [],
+      "expectations": [
+        "Says to inspect the existing engine and its installed version and preserve it unless the requested behaviour requires a change.",
+        "Initialises the engine's WASM or runtime before creating the world, and establishes units, gravity direction and collider scale before any bodies are placed.",
+        "Advances the simulation with a fixed timestep and a bounded accumulator, caps substeps, and states whether excess elapsed time is discarded after a stall.",
+        "Uses continuous collision detection selectively for the fast ball, and says to measure its cost rather than enabling it everywhere.",
+        "Interpolates previous and current physics poses for rendering when needed, and avoids stepping the simulation from more than one loop."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I used the car's 40,000-triangle GLB as a dynamic trimesh collider. When the scene loads the car explodes, and the frame rate falls to about 12 fps, so the simulation runs in slow motion and sometimes catches up in bursts. How should I rebuild the colliders?",
+      "expected_output": "The response replaces the dynamic triangle mesh with primitive or compound colliders where they reproduce the interaction, checks engine restrictions on dynamic triangle meshes and convex hulls, and caps substeps and stall handling so the simulation does not spiral.",
+      "files": [],
+      "expectations": [
+        "Says that a visual mesh is not automatically a stable collider, and proposes primitive or compound colliders where they reproduce the interaction adequately.",
+        "Checks the engine's restrictions for dynamic triangle meshes, scaling and convex hulls before using the car mesh as a collider.",
+        "Caps the number of substeps and explicitly chooses whether to discard excess elapsed time after a stall, so the slow-motion catch-up stops.",
+        "Tests collisions at the highest expected velocity and at low frame rates, as the teardown and test guidance requires."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "When a button is clicked I want a crate to spin smoothly and settle into place with an ease-out. There are no collisions and nothing should bounce off anything. Can you add that to my Three.js scene?",
+      "expected_output": "The response does not create a physics world or colliders, and uses a plain animation or easing approach for the crate instead, since the request needs no physical simulation.",
+      "files": [],
+      "expectations": [
+        "Does not create a Rapier or other physics world, rigid bodies, colliders, or a fixed-timestep physics loop, because the request has no collisions or forces.",
+        "Suggests an animation or easing approach for the spin and settle rather than the physics integration guidance."
+      ]
+    }
+  ]
+}

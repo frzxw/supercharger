@@ -1,0 +1,39 @@
+{
+  "skill_name": "threejs-particles-trails-and-effects",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need about 5,000 spark particles bursting from an impact point in a Three.js WebGPU scene. Each spark has gravity and fades out after 1.2 seconds, and the sparks should glow so they feed a bloom pass. Everything has to stay on the GPU with no per-particle JavaScript updates. How do I structure it?",
+      "expected_output": "The response picks an analytic representation for the constant-acceleration sparks, evaluates them in vertex TSL from spawn data and time, renders them as camera-facing sprites with HDR emission, and proves zero readbacks and a bloom-off legible image.",
+      "files": [],
+      "expectations": [
+        "Chooses analytic evaluation in vertex TSL, because the sparks' pose is a pure function of spawn data and time, and says cold parameters are generated once.",
+        "Uses SpriteNodeMaterial for camera-facing sparks, and initialises the renderer with await renderer.init() from three/webgpu, checking renderer.backend.isWebGPUBackend.",
+        "Keeps the emission in scene-linear HDR through one tone-map and output conversion owner, and uses full-scene bloom rather than a selective emissive MRT unless an inclusion rule is needed.",
+        "Verifies that the bloom-off image stays readable and that the steady frame path performs zero required readbacks."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have 800 smoke-trail ribbons behind a drone. Particles are culled off screen and recycled into freed slots, and the trails jump to a new position when a particle is reused. Also, when the camera cuts to a new angle the trails streak across the frame. The trail ring wraps around too. How should I fix the identity and reset problems?",
+      "expected_output": "The response gives each particle a generation-bearing identity, resets prior trail history on slot reuse, treats the camera cut as a presentation-only reset that leaves simulation and valid world-space histories alone, and checks the ring wrap for chronological order and breaks.",
+      "files": [],
+      "expectations": [
+        "States that a reused slot must not inherit prior entity history, and that birth, death or slot reuse invalidates trails and motion vectors before presentation.",
+        "Says that a camera cut resets affected screen-space motion and temporal accumulation without restarting particle simulation, lifetimes, identities, or valid world-space trail histories.",
+        "Chooses between stable slots and dense compaction by occupancy behaviour, and names the stable-slot option with a generation and alive flag if holes cost less than the scan traffic.",
+        "Checks the trail ring wrap for chronological order, breaks and rejected zero-length segments, as the diagnostics section requires."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I want my Three.js scene to fade into a blue haze that thickens with distance, like the air over a lake at dawn. It is a sky and atmosphere effect, not particles. Can you add it?",
+      "expected_output": "The response recognises that depth haze, sky and atmosphere are outside this particles skill, and points to the sky, atmosphere and haze skill rather than building a particle system.",
+      "files": [],
+      "expectations": [
+        "Does not build a particle pool, sprites, trails or any GPU particle state for the haze.",
+        "Names the Three.js sky, atmosphere and haze skill (threejs-sky-atmosphere-and-haze) as the right route for depth-based haze and atmospheric tint."
+      ]
+    }
+  ]
+}

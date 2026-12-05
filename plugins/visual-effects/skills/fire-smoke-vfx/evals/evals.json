@@ -1,0 +1,41 @@
+{
+  "skill_name": "fire-smoke-vfx",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I am building a Three.js action game. A character throws a fireball: the flame is held at chest height first, then it flies forward and bursts on impact with embers and a smoke puff. It has to read well on a 390 by 844 phone screen. I already have THREE and a renderer and scene set up. How should I build it?",
+      "expected_output": "The response copies the shared fire module, uses its createFireFX entry point to build a held ball flame, a flash, sparks and an impact frame in beat order, and keeps the screen effects felt rather than thrown at the viewer.",
+      "files": [],
+      "expectations": [
+        "Says to copy assets/fire-fx.mjs and pass in the project's own THREE, with createFireFX(THREE, { renderer, scene, camera, seed }).",
+        "Builds the held flame with fx.flame in mode 'ball' and then cuts to a flash, a set of sparks and fx.impact, following the beat table for a held flame and a hit.",
+        "Calls fx.warmup() before the first hit and calls fx.setSize with drawing-buffer pixels again on resize.",
+        "Keeps screen effects gentle with fx.options.shake and fx.options.fisheye set below full strength, as the skill advises felt not thrown at the viewer.",
+        "Advances the effect with fx.update(realDt) and calls fx.render() each frame, rather than drawing the flame with separate render calls."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My wildfire front along a ridge looks like a comb: every tongue is the same height and spacing. The smoke comes out as round white puffs that look like floating rocks. Also my shader uses fract(sin(x) * 43758.5) for its random numbers and I plan to ship it on Metal. Can you fix the look and the randomness?",
+      "expected_output": "The response diagnoses the comb and rock-like puffs from the skill's wall-of-fire and smoke rules, changes the front to varied clumps with gaps and detached licks, switches the smoke to a thin streaked curtain, and replaces the sin hash with an arithmetic hash.",
+      "files": [],
+      "expectations": [
+        "Says the fract(sin(x) * 43758) hash is not reliable on Metal and replaces it with an arithmetic hash such as p = fract(p * 0.1031); p *= p + 33.33; p *= p + p, in the shader and on the CPU where they must agree.",
+        "Breaks the front into clumps with real gaps and tongues of very different heights, the tallest about 2 to 3 times the shortest, with outer tongues shorter and leaning out.",
+        "Changes the front's smoke to a thin streaked curtain (smoke type 3) joined to the tongue tips, not round billows, and keeps billows for a burst or column.",
+        "Notes that each feature should get its own random stream so that changing one does not reshuffle the layout, and says not to change a seed once a layout is approved."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I want a lightning bolt that arcs between two radio towers, then leaves a black afterimage smoke trail behind it and a bright air burst where it hits. Same Three.js project. Can you give me the shader and the timing?",
+      "expected_output": "The response recognises that lightning, an energy orb, black afterimage smoke and air bursts belong to the sibling skill lightning-energy-skill-vfx, names that skill, and does not build the lightning from this skill's flame march.",
+      "files": [],
+      "expectations": [
+        "Names lightning-energy-skill-vfx as the skill for lightning, black afterimage smoke and air bursts, as this skill's own routing section directs.",
+        "Does not use fx.flame, flameArc or the flame ray march to build the bolt.",
+        "Does not present the fire module's beat table as the timing for the lightning."
+      ]
+    }
+  ]
+}

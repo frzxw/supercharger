@@ -1,0 +1,41 @@
+{
+  "skill_name": "threejs-bloom",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My Three.js WebGPU scene has neon signs made with emissive materials and a bright sun. I want the glow on the signs only, not on the matte floor. I am using BloomNode now and turning it on makes the sky look hazy and grey. What should I change?",
+      "expected_output": "The response walks through the bloom skill's steps: validate the source in scene-linear HDR with bloom off, choose a selective emissive contribution because a full-scene threshold cannot separate the signs from the floor, name the threshold domain, and choose the alpha branch, with the bloom-off view checked first.",
+      "files": [],
+      "expectations": [
+        "Asks to capture scene-linear HDR and the bloom-off image first, and to repair the source if highlights were clamped.",
+        "Picks a selective emissive contribution path, and says that the selective emissive attachment should use the regular emissiveNode path in r185 rather than material-level mrtNode merging.",
+        "Names the threshold domain (scene-referred, exposed-linear or display-referred) and says it must be stated explicitly in the graph.",
+        "Chooses the final-output alpha branch before adding bloom RGB, using vec4(scene.rgb + bloom.rgb, 1) for an opaque output.",
+        "Checks the grey haze failure against the bloom-off view and the admission test, rather than tuning the threshold by eye alone."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My bloom works on a 1280 by 720 canvas but on a small preview panel 30 pixels high with bloomScale 0.5, the render goes black or fails. Also, my transparent glass halos disappear as soon as bloom is on, even though they glowed before. Canvas is set to transparent with premultiplied alpha. What is going on?",
+      "expected_output": "The response applies the minimum-mip gate to the 30 pixel preview (floor(bloomScale * min(width, height)) must be at least 16, which fails here), offers a fix or a bloom-off fallback, and explains the transparent halo loss through the coverage-clipped alpha branch.",
+      "files": [],
+      "expectations": [
+        "Checks the stock five-level chain gate floor(bloomScale * min(drawingBufferWidth, drawingBufferHeight)) >= 16 and shows that 0.5 times 30 gives 15, which fails it.",
+        "Recommends disabling bloom at that size, or changing the size or scale so the gate passes, and says the deepest mip must stay valid at every shipping extent.",
+        "Explains that a transparent output set to vec4(scene.rgb + bloom.rgb, scene.a) discards glare outside source coverage, and that preserving halos needs compositing over the known background before renderOutput() or a separate glare RGB with an explicit coverage contract.",
+        "Says that unchanged source alpha cannot claim preserved transparent halos, and asks for the transparent overlap to be checked in both insertion orders."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My 2D canvas game has sprites that look harsh. Can you make them glow softly by tuning the CSS filter drop-shadow on the canvas element? No Three.js is involved in this project.",
+      "expected_output": "The response does not run the BloomNode or scene-linear HDR pipeline, since this is a 2D canvas with no Three.js scene, and gives a CSS-level answer or points to a suitable 2D approach instead.",
+      "files": [],
+      "expectations": [
+        "Does not propose BloomNode, scene-linear HDR, MRT emissive output, or bloom thresholds, because the project has no Three.js scene.",
+        "Does not apply the bloom skill's threshold domain or minimum-mip gate to a CSS filter.",
+        "Says that this skill covers Three.js WebGPU/TSL bloom and that the 2D canvas request needs a different approach."
+      ]
+    }
+  ]
+}
