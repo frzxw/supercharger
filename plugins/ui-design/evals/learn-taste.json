@@ -1,0 +1,36 @@
+{
+  "skill_name": "learn-taste",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/learn-taste I kept telling you today to use semi-transparent shadows instead of borders. Save that.",
+      "expected_output": "The agent collects the correction, generalizes it with a reason, picks where it belongs, proposes it and waits for approval.",
+      "expectations": [
+        "Traces the rule to what the user actually said and marks any inferred reason as inferred.",
+        "Proposes the rule and writes nothing until approved.",
+        "Considers a lint rule or token restriction when code matching could enforce it."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/learn-taste Add some good accessibility rules to DESIGN.md too.",
+      "expected_output": "The agent only records taste the user expressed and does not invent best-practice rules.",
+      "expectations": [
+        "Adds no rule the user did not express.",
+        "Says that unexpressed practices are outside this skill."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the card shadows in this component.",
+      "expected_output": "This is a code change and learn-taste writes rules only when the user invokes it, so the agent just fixes the component.",
+      "expectations": [
+        "Changes the component rather than writing rules.",
+        "Does not invoke the manual-only skill unprompted."
+      ],
+      "files": []
+    }
+  ]
+}

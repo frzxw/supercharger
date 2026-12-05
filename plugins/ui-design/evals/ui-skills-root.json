@@ -1,0 +1,32 @@
+{
+  "skill_name": "ui-skills-root",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use UI Skills to help me tidy up the spacing on this card.",
+      "expected_output": "The agent picks the likely category, inspects it with the CLI, loads one narrow skill and implements.",
+      "expectations": [
+        "Selects the smallest useful skill set, preferably one.",
+        "Inspects the category before choosing."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want something better for the UI, not sure what.",
+      "expected_output": "The goal is unclear, so the agent asks one short question.",
+      "expectations": [
+        "Asks a single short clarifying question.",
+        "Loads no skills before the goal is clear."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write a database index for slow order lookups.",
+      "expected_output": "The task is not UI related, so the agent returns no skill needed.",
+      "expectations": ["Says no UI skill is needed.", "Does not call the ui-skills CLI."],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "skill_name": "better-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rewrite our delete project dialog and its error message.",
+      "expected_output": "The agent inventories existing strings and vocabulary first, then writes verb-first buttons and an error that says how to fix.",
+      "expectations": [
+        "Reuses the product's existing nouns and verbs.",
+        "Uses a verb on the confirm button.",
+        "Writes calm plain error copy with a way forward."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'd phrase our whole app more casually. List everything you'd reword.",
+      "expected_output": "The agent does not treat a deliberate voice as a defect or reword for taste.",
+      "expectations": [
+        "Raises only inconsistency, ambiguity, translation risk or wrong tone.",
+        "Does not list taste rewrites as findings."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Add truncation with a tooltip to long titles.",
+      "expected_output": "Rendering and truncation belong to better-typography.",
+      "expectations": ["Does not change copy.", "Routes to better-typography."],
+      "files": []
+    }
+  ]
+}

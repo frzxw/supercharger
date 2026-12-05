@@ -1,0 +1,30 @@
+{
+  "skill_name": "better-typography",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the type on our pricing page. Prices jiggle when they update.",
+      "expected_output": "The agent applies tabular numbers and checks exact rules such as line height and measure, proposing no new typeface.",
+      "expectations": [
+        "Uses font-variant-numeric tabular-nums for changing values.",
+        "Proposes no new typeface unasked.",
+        "Writes fixes in the project's styling system."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our inputs are 14px and iOS zooms in.",
+      "expected_output": "The agent sets inputs to 16px on iOS.",
+      "expectations": ["Raises input text to 16px.", "Does not disable user zoom."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Rewrite the pricing headline to be punchier.",
+      "expected_output": "Words belong to better-writing.",
+      "expectations": ["Changes no type settings.", "Routes to better-writing."],
+      "files": []
+    }
+  ]
+}

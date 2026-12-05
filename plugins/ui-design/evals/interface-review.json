@@ -1,0 +1,30 @@
+{
+  "skill_name": "interface-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/interface-review",
+      "expected_output": "The agent resolves the change scope in order, reads the whole diff including removed lines, classifies findings and hands the review to better-interface without editing files.",
+      "expectations": [
+        "States the base commit and the commit and uncommitted counts.",
+        "Classifies findings as introduced, regression or pre-existing.",
+        "Does not modify the working tree."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/interface-review on a clean tree with nothing ahead of main.",
+      "expected_output": "The agent reports there is no change and asks rather than reviewing the last commit.",
+      "expectations": ["Does not fall back to the previous commit on its own.", "Asks what to review."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Check this pull request for logic bugs and test gaps.",
+      "expected_output": "Correctness and tests belong to general code review.",
+      "expectations": ["Does not present an interface review as the answer.", "Points to code review."],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "write-swift",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Model our document sharing screen state in Swift. Right now it's five optional properties.",
+      "expected_output": "The agent replaces them with a single enum state on value types.",
+      "expectations": [
+        "Uses an enum so invalid combinations cannot be represented.",
+        "Prefers struct and enum with let by default."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm getting a data race error after moving to Swift 6.",
+      "expected_output": "The agent applies the Swift concurrency guidance, preferring staying on one actor until profiling justifies concurrency.",
+      "expectations": [
+        "Explains isolation and Sendable for the failing value.",
+        "Does not silence the error with an unchecked escape without justification."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Make our React list animate when items are removed.",
+      "expected_output": "This is web motion, not Swift, so the agent does not apply Swift guidance.",
+      "expectations": ["Writes no Swift for a React task.", "Routes to a web motion skill."],
+      "files": []
+    }
+  ]
+}

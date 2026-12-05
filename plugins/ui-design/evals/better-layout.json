@@ -1,0 +1,33 @@
+{
+  "skill_name": "better-layout",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our settings page feels cramped and falls apart in German and Arabic.",
+      "expected_output": "The agent fixes grouping with space, uses logical properties and stress tests resizing, translation and right to left.",
+      "expectations": [
+        "Makes the gap between groups at least twice the gap within one, or uses the project spacing scale.",
+        "Uses logical properties for mirrored layout.",
+        "Reports only failures it can show."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Your recipe says 16px but we use a 12px scale. Is that a finding?",
+      "expected_output": "The agent says a value differing from starting points is not a finding when the project has a scale.",
+      "expectations": [
+        "Defers to the project spacing scale.",
+        "Reports a finding only for a demonstrable failure."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Which easing should the drawer use?",
+      "expected_output": "Motion belongs to better-motion.",
+      "expectations": ["Gives no layout audit.", "Routes to better-motion."],
+      "files": []
+    }
+  ]
+}

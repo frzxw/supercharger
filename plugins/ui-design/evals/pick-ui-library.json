@@ -1,0 +1,35 @@
+{
+  "skill_name": "pick-ui-library",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/pick-ui-library We need a command menu. What should we use?",
+      "expected_output": "The agent checks package.json, then recommends cmdk in one sentence.",
+      "expectations": [
+        "Looks at installed dependencies before recommending.",
+        "Recommends one library rather than a menu of options."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/pick-ui-library We already use react-window and need a bigger virtualized list.",
+      "expected_output": "The agent flags the listed recommendation but does not swap the existing dependency without being asked.",
+      "expectations": [
+        "Mentions the curated choice while keeping the installed library.",
+        "Does not install or replace dependencies unasked."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "/pick-ui-library Which library should we use for server-side PDF signing?",
+      "expected_output": "The task is outside the curated list, so the agent says so and marks any recommendation as its own knowledge.",
+      "expectations": [
+        "States that the list does not cover the task.",
+        "Labels the recommendation as outside the curated list."
+      ],
+      "files": []
+    }
+  ]
+}

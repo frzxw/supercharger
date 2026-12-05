@@ -25,7 +25,7 @@ jobs:
     name: lychee link check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/cache@v6
         with:
           path: .lycheecache
@@ -37,6 +37,7 @@ jobs:
           # point at upstream layouts, so they are not checked.
           args: >-
             --no-progress --cache
+            --exclude '^https://github\.com/frzxw/supercharger/compare/'
             "*.md" "docs/**/*.md" "template/**/*.md" "catalog/**/*.md"
             "plugins/*/README.md" "plugins/*/THIRD_PARTY.md"
           fail: true

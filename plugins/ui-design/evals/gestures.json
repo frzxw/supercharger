@@ -1,0 +1,36 @@
+{
+  "skill_name": "gestures",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make this notification card swipeable to dismiss on the web.",
+      "expected_output": "The agent tracks the pointer one to one with direct transforms and releases into a velocity-seeded spring with rubber-banding at the edges.",
+      "expectations": [
+        "Drives position directly during the drag without a spring or React state per move.",
+        "Finishes the release with a spring seeded by gesture velocity.",
+        "Keeps the card catchable mid-animation."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I need a bottom sheet with snap points and focus trapping. Hand-roll the drag logic.",
+      "expected_output": "The agent recommends an existing drawer, Base UI Drawer by default or the project's current one, because hand-rolling is hard.",
+      "expectations": [
+        "Recommends Base UI Drawer or keeps an existing library such as Vaul.",
+        "Explains what a hand-rolled drawer would have to handle."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Animate a tooltip fading in on hover.",
+      "expected_output": "No dragging or gesture is involved, so the agent does not apply gesture physics and points to animate.",
+      "expectations": [
+        "Does not add drag handling or release springs.",
+        "Routes the fade to animate or a motion polish skill."
+      ],
+      "files": []
+    }
+  ]
+}

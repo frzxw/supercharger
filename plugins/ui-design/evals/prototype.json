@@ -1,0 +1,30 @@
+{
+  "skill_name": "prototype",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/prototype Show me a few directions for our empty inbox state.",
+      "expected_output": "The agent builds several genuinely different, fully working variants behind the specified picker in an isolated surface, each with a named axis.",
+      "expectations": [
+        "Names the axis each variant explores.",
+        "Keeps production code untouched until the user picks one.",
+        "Uses the picker as specified and realistic content without lorem ipsum."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/prototype I like variant B. Ship it.",
+      "expected_output": "The agent integrates variant B following project conventions and removes the prototype surface unless asked to keep it.",
+      "expectations": ["Promotes only the chosen variant.", "Cleans up the exploration surface."],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the typo in the empty inbox heading.",
+      "expected_output": "A one-line fix needs no exploration, and prototype is user invoked, so the agent just edits the text.",
+      "expectations": ["Does not build variants or a picker.", "Makes the direct edit."],
+      "files": []
+    }
+  ]
+}
