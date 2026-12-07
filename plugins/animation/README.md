@@ -4,6 +4,8 @@ Animation craft: principles, timing, easing, characters, kinetic text, titles an
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install animation@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (15)
 
 - `animation-guide`: Start-here router for the animation plugin. Picks the right animation skill for a

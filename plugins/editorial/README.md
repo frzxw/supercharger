@@ -4,6 +4,8 @@ Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install editorial@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (22)
 
 - `a-roll-b-roll`: A-roll versus B-roll: the narrative spine versus supporting cutaways, and how to use

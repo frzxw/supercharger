@@ -4,6 +4,8 @@ Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install visual-effects@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (7)
 
 - `blender-simulation-workflow`: Create, diagnose, bake, and validate deterministic Blender physics

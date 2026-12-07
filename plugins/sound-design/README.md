@@ -4,6 +4,8 @@ Sound for video: cue maps, SFX, music, mix, loudness and licensing.
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install sound-design@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (12)
 
 - `audio-hierarchy`: Audio priority and mix rules: voice over music, effects tied to picture, ducking,

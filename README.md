@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Validate](https://github.com/frzxw/supercharger/actions/workflows/validate.yml/badge.svg)](https://github.com/frzxw/supercharger/actions/workflows/validate.yml)
 
-Agent skills for designers, engineers and video makers, packaged as Claude Code plugins, one per field.
+Agent skills for designers, engineers and video makers. Each field is a plugin for ChatGPT, Codex and Claude.
 224 skills in 13 plugins. Every skill has evals and a recorded source and license.
 
 Skills follow the [Agent Skills](https://agentskills.io/specification) format, so any compatible agent
@@ -11,14 +11,38 @@ can use them. Install a whole field as a plugin, or a single skill.
 
 ## Install
 
-As a Claude Code plugin, one field at a time:
+### ChatGPT and Codex
+
+In an eligible ChatGPT workspace, an admin can open **Admin console > Plugins > Add > Import marketplace**.
+Enter `https://github.com/frzxw/supercharger` as the source, leave **Path** empty, and import.
+Members can then find the available plugins in their workspace directory.
+[OpenAI marketplace import guide](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github)
+
+In Codex CLI, add the marketplace and install a field:
+
+```bash
+codex plugin marketplace add frzxw/supercharger
+codex plugin add editorial@supercharger
+```
+
+With a local checkout, open its folder in ChatGPT desktop, restart the app, and select **Supercharger**
+in the Plugins Directory in Work or Codex. [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins)
+
+### Claude and Claude Code
+
+In Claude, open **Customize > Plugins > Add > Add marketplace > Add from a repository**, then enter
+`frzxw/supercharger`. [Anthropic plugin guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+
+In Claude Code, run:
 
 ```text
 /plugin marketplace add frzxw/supercharger
 /plugin install editorial@supercharger
 ```
 
-With the [skills CLI](https://skills.sh), all skills or just the ones you pick:
+### Individual skills
+
+With the [skills CLI](https://skills.sh), install all skills or just the ones you pick:
 
 ```bash
 npx skills add frzxw/supercharger --list
@@ -50,8 +74,9 @@ skills into a workflow.
 ## Layout
 
 ```text
-.claude-plugin/marketplace.json   the marketplace
-plugins/<field>/                  one plugin: manifest, README, THIRD_PARTY.md, skills/, evals/
+.agents/plugins/marketplace.json  ChatGPT and Codex marketplace
+.claude-plugin/marketplace.json   Claude marketplace
+plugins/<field>/                  one plugin: manifests, README, THIRD_PARTY.md, skills/, evals/
 catalog/                          what is in use and why, grouped by field, with overlap decisions
 docs/                             architecture, authoring guide, evals guide, GitHub setup
 template/                         starting point for a new skill and its evals

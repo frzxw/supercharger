@@ -4,6 +4,8 @@ Prose skills: remove AI-writing patterns and answer tersely.
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install research-and-writing@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (3)
 
 - `caveman`: Terse caveman voice: answer first, fluff gone, every technical fact kept.
