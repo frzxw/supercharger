@@ -3,6 +3,13 @@
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) per plugin.
 
+## [0.3.0](https://github.com/frzxw/supercharger/compare/v0.2.0...v0.3.0) (2026-12-07)
+
+
+### Features
+
+* **marketplace:** support ChatGPT and Codex ([#25](https://github.com/frzxw/supercharger/issues/25)) ([b9a4fa5](https://github.com/frzxw/supercharger/commit/b9a4fa5e3510e738074e9c4e05d5ac21fc7a671f))
+
 ## [0.2.0](https://github.com/frzxw/supercharger/compare/v0.1.0...v0.2.0) (2026-12-05)
 
 
