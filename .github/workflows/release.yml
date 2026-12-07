@@ -13,7 +13,7 @@ jobs:
     name: release-please
     runs-on: ubuntu-latest
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@v5
         with:
           # Pull requests opened with the default token do not start CI, so the required checks would never
           # report on the release PR. A fine-grained token in this secret fixes that; see docs/github-setup.md.
