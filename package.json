@@ -15,7 +15,7 @@
   "private": true,
   "scripts": {
     "prepare": "lefthook install || true",
-    "generate": "python3 -I tools/plugins.py build && python3 -I catalog/tools/catalog.py build && biome format --write .claude-plugin plugins catalog && markdownlint-cli2 --fix \"plugins/*/README.md\" \"plugins/*/THIRD_PARTY.md\" \"catalog/**/*.md\"",
+    "generate": "python3 -I tools/plugins.py build && python3 -I catalog/tools/catalog.py build && biome format --write .agents/plugins .claude-plugin plugins catalog && markdownlint-cli2 --fix \"plugins/*/README.md\" \"plugins/*/THIRD_PARTY.md\" \"catalog/**/*.md\"",
     "validate": "python3 -I tools/plugins.py validate",
     "validate:evals": "ajv validate --spec=draft7 -s schemas/evals.schema.json -d \"plugins/*/skills/*/evals/evals.json\" -d \"plugins/*/evals/*.json\"",
     "lint": "biome check . && markdownlint-cli2",

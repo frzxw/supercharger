@@ -5,6 +5,8 @@ and sky.
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install 3d-scenes@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (16)
 
 - `3d-scenes-guide`: Start here for any 3D scene work in Blender or Three.js.

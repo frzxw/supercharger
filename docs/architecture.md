@@ -1,14 +1,16 @@
 # Architecture
 
-How this repository is laid out, and why. The layout follows the Agent Skills format, the Claude Code
-plugin layout, and the conventions of `anthropics/skills`.
+The repository follows the Agent Skills format and packages each field for ChatGPT, Codex and Claude.
+Both marketplaces point to the same plugin folders.
 
 ```text
 .
-├── .claude-plugin/marketplace.json   one marketplace listing every plugin
+├── .agents/plugins/marketplace.json ChatGPT and Codex marketplace
+├── .claude-plugin/marketplace.json   Claude marketplace
 ├── .github/                          CI, issue and PR templates, Dependabot, code owners
 ├── plugins/<field>/                  one installable plugin per field
-│   ├── .claude-plugin/plugin.json    manifest
+│   ├── plugin.json                  Agent Plugins manifest for ChatGPT and Codex
+│   ├── .claude-plugin/plugin.json    Claude manifest
 │   ├── README.md                     what the plugin is for and which skills it holds
 │   ├── THIRD_PARTY.md                source, commit and license of every skill
 │   ├── LICENSES/                     upstream license texts
@@ -35,7 +37,7 @@ plugin layout, and the conventions of `anthropics/skills`.
 - Every skill has a provenance row. Original work says `original`; everything else names the upstream
   repository, the commit and the license.
 - Generated files (`plugin.json`, plugin READMEs, `THIRD_PARTY.md` for assembled plugins, the
-  marketplace, the catalog pages) come from `tools/plugins.py` and `catalog/tools/catalog.py`. Edit the
+  marketplaces, the catalog pages) come from `tools/plugins.py` and `catalog/tools/catalog.py`. Edit the
   generator, not the output.
 
 ## Vendored versus owned

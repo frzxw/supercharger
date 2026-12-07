@@ -5,6 +5,8 @@ practice.
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install data-analysis@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (4)
 
 - `data-analysis-guide`: Routes a data request to the right skill in the data-analysis plugin and chains

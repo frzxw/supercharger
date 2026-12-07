@@ -6,6 +6,8 @@ server building.
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install engineering-workflow@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (29)
 
 - `api-and-interface-design`: Guides stable API and interface design. Use when designing APIs, module

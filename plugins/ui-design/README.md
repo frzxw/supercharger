@@ -5,6 +5,8 @@ typography, colour, UI review and web artifacts.
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install ui-design@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (58)
 
 - `accessibility-engineering`: Audits existing interfaces for WCAG 2.2 AA conformance and remediates the
