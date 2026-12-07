@@ -4,6 +4,8 @@ Camera and light: movement, shot size, angle, lenses, composition, lighting, loo
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install cinematography@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (26)
 
 - `blender-camera`: Cinematic camera work in Blender including framing, lenses, composition, camera

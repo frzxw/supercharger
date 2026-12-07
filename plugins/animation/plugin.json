@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "animation",
+  "version": "1.0.0",
+  "description": "Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.",
+  "author": {
+    "name": "frzxw",
+    "url": "https://github.com/frzxw"
+  },
+  "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/animation",
+  "repository": "https://github.com/frzxw/supercharger",
+  "license": "SEE LICENSE IN THIRD_PARTY.md",
+  "keywords": ["animation", "easing", "motion"]
+}
