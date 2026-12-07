@@ -4,6 +4,8 @@ Scripting for short video: research, ideas, hooks, story structure, storyboards 
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install scriptwriting@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (23)
 
 - `cash-the-promise`: Checks that the payoff delivers what the hook sold, with no bait and switch, and

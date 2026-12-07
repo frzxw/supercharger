@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ui-design",
+  "version": "0.2.0",
+  "description": "UI design and interface motion: visual direction, design systems, accessibility, animation, layout, typography, colour, UI review and web artifacts.",
+  "author": {
+    "name": "frzxw",
+    "url": "https://github.com/frzxw"
+  },
+  "homepage": "https://github.com/frzxw/supercharger/tree/main/plugins/ui-design",
+  "repository": "https://github.com/frzxw/supercharger",
+  "license": "SEE LICENSE IN THIRD_PARTY.md",
+  "keywords": ["frontend", "design-system", "animation", "accessibility"]
+}

@@ -4,8 +4,8 @@
   python3 tools/plugins.py build      rewrite plugin.json, README.md, THIRD_PARTY.md, marketplace.json and skills.sh.json
   python3 tools/plugins.py validate   check structure, skill frontmatter and provenance; exit 1 on errors
 
-The rules come from two places: the plugin-structure guidance (manifest in .claude-plugin/, components at
-the plugin root, kebab-case names, semver) and skill-creator (name and description frontmatter, a
+The rules come from the Claude Code and Agent Plugins formats (components at the plugin root,
+kebab-case names, semver) and skill-creator (name and description frontmatter, a
 description that says when to use the skill, a lean SKILL.md, no stray docs inside a skill folder).
 Run `npm run generate` instead of `build` alone: it also formats the output.
 """
@@ -23,6 +23,8 @@ PLUGINS = ROOT / "plugins"
 OWNER = {"name": "frzxw", "url": "https://github.com/frzxw"}
 REPO = "https://github.com/frzxw/supercharger"
 MARKETPLACE = "supercharger"
+OPENAI_MARKETPLACE = Path(".agents/plugins/marketplace.json")
+AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 LICENSE_FIELD = "SEE LICENSE IN THIRD_PARTY.md"
 
 # name: (version, category, description, keywords)
@@ -514,6 +516,8 @@ def write_readme(name, plugin):
         "",
         f"Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install {name}@{MARKETPLACE}`.",
         "",
+        "For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).",
+        "",
         f"## Skills ({len(skills)})",
         "",
     ]
@@ -535,9 +539,9 @@ def write_readme(name, plugin):
     (plugin / "README.md").write_text("\n".join(out), encoding="utf-8")
 
 
-def write_manifest(name, plugin):
-    version, category, desc, keywords = META[name]
-    manifest = {
+def plugin_manifest(name):
+    version, _, desc, keywords = META[name]
+    return {
         "name": name,
         "version": version,
         "description": desc,
@@ -547,11 +551,27 @@ def write_manifest(name, plugin):
         "license": LICENSE_FIELD,
         "keywords": keywords,
     }
-    d = plugin / ".claude-plugin"
-    d.mkdir(exist_ok=True)
-    (d / "plugin.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def openai_marketplace():
+    return {
+        "name": MARKETPLACE,
+        "interface": {"displayName": "Supercharger"},
+        "plugins": [
+            {
+                "name": name,
+                "source": {"source": "local", "path": f"./plugins/{name}"},
+                "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+                "category": META[name][1].title(),
+            }
+            for name in sorted(META)
+        ],
+    }
 
 
 GROUP_TITLES = {
@@ -596,7 +616,9 @@ def cmd_build(_):
         plugin = PLUGINS / name
         if not plugin.is_dir():
             sys.exit(f"missing plugins/{name}")
-        write_manifest(name, plugin)
+        manifest = plugin_manifest(name)
+        write_json(plugin / ".claude-plugin/plugin.json", manifest)
+        write_json(plugin / "plugin.json", {"$schema": AGENT_PLUGIN_SCHEMA, **manifest})
         if name in SOURCES:
             write_third_party(name, plugin)
         write_readme(name, plugin)
@@ -624,11 +646,8 @@ def cmd_build(_):
             for n in sorted(META)
         ],
     }
-    out = ROOT / ".claude-plugin"
-    out.mkdir(exist_ok=True)
-    (out / "marketplace.json").write_text(
-        json.dumps(market, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    write_json(ROOT / ".claude-plugin/marketplace.json", market)
+    write_json(ROOT / OPENAI_MARKETPLACE, openai_marketplace())
     write_skills_sh(sorted(META))
     print(f"built {len(META)} plugins")
 
@@ -674,6 +693,16 @@ def cmd_validate(_):
     def warn(where, msg):
         warns.append(f"{where}: {msg}")
 
+    def check_generated(path, expected):
+        try:
+            data = json.loads((ROOT / path).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            err(path, str(exc))
+            return
+        if data != expected:
+            err(path, "out of date; run npm run generate")
+
+    check_generated(OPENAI_MARKETPLACE, openai_marketplace())
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     listed = {p["name"]: p for p in market["plugins"]}
     dirs = {p.name for p in PLUGINS.iterdir() if p.is_dir()}
@@ -686,6 +715,10 @@ def cmd_validate(_):
         if not plugin.is_dir():
             continue
         n = plugin.name
+        if n in META:
+            check_generated(
+                Path("plugins") / n / "plugin.json", {"$schema": AGENT_PLUGIN_SCHEMA, **plugin_manifest(n)}
+            )
         mf = plugin / ".claude-plugin" / "plugin.json"
         if not mf.exists():
             err(n, "missing .claude-plugin/plugin.json")

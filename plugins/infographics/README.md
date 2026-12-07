@@ -4,6 +4,8 @@ Data graphics: charts, infographics, maps and data motion with honest scales.
 
 Install: `/plugin marketplace add frzxw/supercharger`, then `/plugin install infographics@supercharger`.
 
+For ChatGPT and Codex, see the [marketplace setup](../../README.md#chatgpt-and-codex).
+
 ## Skills (8)
 
 - `chart-choice`: Picks the chart type by the message a chart must carry (trend, comparison, composition,
