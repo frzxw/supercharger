@@ -131,10 +131,10 @@ SUPERPOWERS = [
 # Upstream commit each vendored copy matches: the newest commit of the source folder whose content equals
 # the copy. Fused or merged skills list one commit per source, in the order of the repo column.
 COMMITS = {
-    "brainstorming": "2ce8aa1",
-    "executing-plans": "2ce8aa1",
-    "subagent-driven-development": "2ce8aa1",
-    "systematic-debugging": "bb92a77",
+    "brainstorming": "22f0b46",
+    "executing-plans": "22f0b46",
+    "subagent-driven-development": "22f0b46",
+    "systematic-debugging": "22f0b46",
     "diagnosing-superpowers": "b739a8a",
     "dispatching-parallel-agents": "6dbbbda",
     "finishing-a-development-branch": "b36e082",
@@ -146,7 +146,7 @@ COMMITS = {
     "verification-before-completion": "3be5aad",
     "writing-plans": "8ca22db",
     "ponytail": "df9e899",
-    "find-docs": "615e72b",
+    "find-docs": "32dccfd",
     "system-design": "4fa3cb9",
     "design-system": "2d6f7e2",
     "frontend-design": "41bbe19",
@@ -401,6 +401,17 @@ UI_COLLECTIONS = {
         "variant": "19ab1fa",
     },
 }
+# Skills re-synced with upstream after their first copy: skill -> date of the sync.
+RESYNCED = {
+    skill: "2026-12-11"
+    for skill in (
+        "brainstorming",
+        "executing-plans",
+        "find-docs",
+        "subagent-driven-development",
+        "systematic-debugging",
+    )
+}
 NOTES = {
     "engineering-workflow": [
         "Vendored skills are unedited copies; each keeps its upstream LICENSE in its own folder.",
@@ -499,6 +510,7 @@ def write_third_party(name, plugin):
     ]
     for skill in sorted(rows):
         repo, path, taken, lic, lfile = rows[skill]
+        taken = RESYNCED.get(skill, taken)
         lf = f"`skills/{skill}/{lfile}`" if lfile not in ("-",) else "-"
         commit = "-" if repo == "original" else COMMITS.get(skill, "unknown")
         out.append(f"| {skill} | {repo} | {path} | {commit} | {taken} | {lic} | {lf} |")
