@@ -131,10 +131,10 @@ SUPERPOWERS = [
 # Upstream commit each vendored copy matches: the newest commit of the source folder whose content equals
 # the copy. Fused or merged skills list one commit per source, in the order of the repo column.
 COMMITS = {
-    "brainstorming": "2ce8aa1",
-    "executing-plans": "2ce8aa1",
-    "subagent-driven-development": "2ce8aa1",
-    "systematic-debugging": "bb92a77",
+    "brainstorming": "22f0b46",
+    "executing-plans": "22f0b46",
+    "subagent-driven-development": "22f0b46",
+    "systematic-debugging": "22f0b46",
     "diagnosing-superpowers": "b739a8a",
     "dispatching-parallel-agents": "6dbbbda",
     "finishing-a-development-branch": "b36e082",
@@ -146,7 +146,7 @@ COMMITS = {
     "verification-before-completion": "3be5aad",
     "writing-plans": "8ca22db",
     "ponytail": "df9e899",
-    "find-docs": "615e72b",
+    "find-docs": "32dccfd",
     "system-design": "4fa3cb9",
     "design-system": "2d6f7e2",
     "frontend-design": "41bbe19",
@@ -341,27 +341,27 @@ SOURCES = {
 # UI skill collections, vendored unedited. repo: {skill: upstream commit of its folder}
 UI_COLLECTIONS = {
     "emilkowalski/skills": {
-        "animate": "0f2e23b",
-        "animate-expo": "0f2e23b",
-        "animation-performance": "0f2e23b",
-        "animation-vocabulary": "0f2e23b",
-        "apple-design": "0f2e23b",
-        "ask-emil": "cbf2854",
-        "ask-sonner": "0f2e23b",
-        "break-ui": "0f2e23b",
-        "choreograph": "0f2e23b",
-        "emil-design-eng": "0f2e23b",
-        "find-animation-opportunities": "0f2e23b",
-        "fix-layout-shift": "f2a50de",
+        "animate": "17a3441",
+        "animate-expo": "17a3441",
+        "animation-performance": "17a3441",
+        "animation-vocabulary": "5feb474",
+        "apple-design": "5feb474",
+        "ask-emil": "fba220c",
+        "ask-sonner": "5feb474",
+        "break-ui": "17a3441",
+        "choreograph": "5feb474",
+        "emil-design-eng": "17a3441",
+        "find-animation-opportunities": "17a3441",
+        "fix-layout-shift": "17a3441",
         "gestures": "3fea8f7",
-        "improve-animations": "0f2e23b",
-        "learn-taste": "0f2e23b",
-        "mobile-native": "0f2e23b",
-        "pick-ui-library": "3fea8f7",
-        "prototype": "0f2e23b",
-        "remove-animations": "0f2e23b",
-        "review-animations": "0f2e23b",
-        "write-swift": "0f2e23b",
+        "improve-animations": "17a3441",
+        "learn-taste": "17a3441",
+        "mobile-native": "17a3441",
+        "pick-ui-library": "5eb02f7",
+        "prototype": "5eb02f7",
+        "remove-animations": "17a3441",
+        "review-animations": "5eb02f7",
+        "write-swift": "5feb474",
     },
     "ibelick/skills": {
         "baseline-ui": "1018bb9",
@@ -369,7 +369,7 @@ UI_COLLECTIONS = {
         "create-canvas": "1018bb9",
         "create-design-md": "1018bb9",
         "device-frames": "1018bb9",
-        "extract-taste": "354dab8",
+        "extract-taste": "dfa72b2",
         "filming-software": "1018bb9",
         "fixing-accessibility": "1018bb9",
         "fixing-metadata": "1018bb9",
@@ -384,15 +384,15 @@ UI_COLLECTIONS = {
     },
     "jakubkrehel/skills": {
         "afk": "19ab1fa",
-        "better-accessibility": "8d4b209",
+        "better-accessibility": "29944a2",
         "better-colors": "19ab1fa",
         "better-interface": "8d4b209",
-        "better-layout": "8d4b209",
+        "better-layout": "ee62c73",
         "better-motion": "4e8a06c",
         "better-typography": "8d4b209",
         "better-ui": "8d4b209",
         "better-writing": "19ab1fa",
-        "break": "19ab1fa",
+        "break": "08aa943",
         "build-design": "4e8a06c",
         "explain-interface": "19ab1fa",
         "interface-review": "8d4b209",
@@ -400,6 +400,41 @@ UI_COLLECTIONS = {
         "upskill": "547d415",
         "variant": "19ab1fa",
     },
+}
+# Skills re-synced with upstream after their first copy: skill -> date of the sync.
+RESYNCED = {
+    skill: "2026-12-11"
+    for skill in (
+        "animate",
+        "animate-expo",
+        "animation-performance",
+        "animation-vocabulary",
+        "apple-design",
+        "ask-emil",
+        "ask-sonner",
+        "better-accessibility",
+        "better-layout",
+        "brainstorming",
+        "break",
+        "break-ui",
+        "choreograph",
+        "emil-design-eng",
+        "executing-plans",
+        "extract-taste",
+        "find-animation-opportunities",
+        "find-docs",
+        "fix-layout-shift",
+        "improve-animations",
+        "learn-taste",
+        "mobile-native",
+        "pick-ui-library",
+        "prototype",
+        "remove-animations",
+        "review-animations",
+        "subagent-driven-development",
+        "systematic-debugging",
+        "write-swift",
+    )
 }
 NOTES = {
     "engineering-workflow": [
@@ -499,6 +534,7 @@ def write_third_party(name, plugin):
     ]
     for skill in sorted(rows):
         repo, path, taken, lic, lfile = rows[skill]
+        taken = RESYNCED.get(skill, taken)
         lf = f"`skills/{skill}/{lfile}`" if lfile not in ("-",) else "-"
         commit = "-" if repo == "original" else COMMITS.get(skill, "unknown")
         out.append(f"| {skill} | {repo} | {path} | {commit} | {taken} | {lic} | {lf} |")
