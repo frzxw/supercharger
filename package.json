@@ -23,7 +23,7 @@
     "lint:py": "ruff check tools catalog/tools && ruff format --check tools catalog/tools",
     "format": "biome format --write . && ruff format tools catalog/tools",
     "commitlint": "commitlint --from origin/main --to HEAD",
-    "check": "npm run lint && npm run lint:py && npm run validate && npm run validate:evals"
+    "check": "npm run lint && npm run lint:py && npm run validate && npm run validate:evals && python3 -I catalog/tools/test_catalog.py"
   },
   "version": "0.1.0",
   "type": "module",
