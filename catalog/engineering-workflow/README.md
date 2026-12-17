@@ -1,134 +1,102 @@
 # Engineering workflow
 
-Feature development, code and PR review, testing strategy, incident response and other engineering routines.
+<a name="plugins"></a>
 
-Back to the [catalog](../README.md).
+Engineering process skills: TDD, debugging, planning and review, git conventions, browser and web-app
+testing, OWASP security review, API and OpenAPI design, CI/CD and deploy checklists, docs and ADRs, MCP
+server building.
 
-## Plugins
+[Catalog](../README.md) · [Plugin](../../plugins/engineering-workflow/README.md) · [Sources and licenses](../../plugins/engineering-workflow/THIRD_PARTY.md)
 
-| Plugin | Skills | Agents | Commands |
-| --- | --- | --- | --- |
-| [engineering](#engineering) | 7 | 0 | 0 |
-| [feature-dev](#feature-dev) | 0 | 3 | 1 |
-| [mattpocock-skills](#mattpocock-skills) | 19 | 0 | 0 |
-| [pr-review-toolkit](#pr-review-toolkit) | 0 | 6 | 1 |
+## Skills (29)
 
-### engineering
+- [`engineering-workflow:api-and-interface-design`](../../plugins/engineering-workflow/skills/api-and-interface-design/SKILL.md)
+  Guides stable API and interface design. Use when designing APIs, module boundaries, or any public
+  interface.
+- [`engineering-workflow:brainstorming`](../../plugins/engineering-workflow/skills/brainstorming/SKILL.md)
+  You MUST use this before any creative work - creating features, building components, adding functionality,
+  modifying behavior, or planning anything…
+- [`engineering-workflow:browser-testing-with-devtools`](../../plugins/engineering-workflow/skills/browser-testing-with-devtools/SKILL.md)
+  Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a
+  browser.
+- [`engineering-workflow:ci-cd-and-automation`](../../plugins/engineering-workflow/skills/ci-cd-and-automation/SKILL.md)
+  Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines.
+- [`engineering-workflow:deploy-checklist`](../../plugins/engineering-workflow/skills/deploy-checklist/SKILL.md)
+  Pre-deployment verification checklist. Use when about to ship a release, deploying a change with database
+  migrations or feature flags, verifying CI…
+- [`engineering-workflow:diagnosing-superpowers`](../../plugins/engineering-workflow/skills/diagnosing-superpowers/SKILL.md)
+  Use when a superpowers session went wrong and your human partner wants to know why — repeated work,
+  ignored plans, stumbles, poor results, a skill…
+- [`engineering-workflow:dispatching-parallel-agents`](../../plugins/engineering-workflow/skills/dispatching-parallel-agents/SKILL.md)
+  Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
+- [`engineering-workflow:documentation-and-adrs`](../../plugins/engineering-workflow/skills/documentation-and-adrs/SKILL.md)
+  Records decisions and documentation, and detects when documentation has drifted from the code it
+  describes.
+- [`engineering-workflow:engineering-workflow-guide`](../../plugins/engineering-workflow/skills/engineering-workflow-guide/SKILL.md)
+  Start here for engineering work. Routes a request to the right engineering-workflow skill and sequences
+  several skills into a workflow, from an…
+- [`engineering-workflow:executing-plans`](../../plugins/engineering-workflow/skills/executing-plans/SKILL.md)
+  Use when executing an implementation plan in the current session as the implementer yourself — your human
+  partner chose inline execution, or no…
+- [`engineering-workflow:find-docs`](../../plugins/engineering-workflow/skills/find-docs/SKILL.md)
+  Retrieves up-to-date documentation, API references, and code examples for any developer technology.
+- [`engineering-workflow:finishing-a-development-branch`](../../plugins/engineering-workflow/skills/finishing-a-development-branch/SKILL.md)
+  Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
+- [`engineering-workflow:git-conventions`](../../plugins/engineering-workflow/skills/git-conventions/SKILL.md)
+  Standardize how a repository records change: Conventional Commits messages, branch names, pull request
+  titles and descriptions, merge and squash…
+- [`engineering-workflow:mcp-builder`](../../plugins/engineering-workflow/skills/mcp-builder/SKILL.md)
+  Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with
+  external services through well-designed tools.
+- [`engineering-workflow:owasp-security`](../../plugins/engineering-workflow/skills/owasp-security/SKILL.md)
+  Reviews code for security vulnerabilities and guides secure implementation using OWASP Top 10:2025, ASVS
+  5.0, the OWASP Top 10 for LLM Applications…
+- [`engineering-workflow:playwright`](../../plugins/engineering-workflow/skills/playwright/SKILL.md)
+  Everything Playwright in one skill — writing and debugging Playwright tests with @playwright/test
+  (locators, assertions and auto-waiting, fixtures…
+- [`engineering-workflow:ponytail`](../../plugins/engineering-workflow/skills/ponytail/SKILL.md)
+  Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands
+  in one read.
+- [`engineering-workflow:receiving-code-review`](../../plugins/engineering-workflow/skills/receiving-code-review/SKILL.md)
+  Use when receiving code review feedback, before implementing suggestions, especially if feedback seems
+  unclear or technically questionable - requires…
+- [`engineering-workflow:requesting-code-review`](../../plugins/engineering-workflow/skills/requesting-code-review/SKILL.md)
+  Use when completing tasks, implementing major features, or before merging to verify work meets
+  requirements
+- [`engineering-workflow:subagent-driven-development`](../../plugins/engineering-workflow/skills/subagent-driven-development/SKILL.md)
+  Use when executing implementation plans with independent tasks in the current session
+- [`engineering-workflow:system-design`](../../plugins/engineering-workflow/skills/system-design/SKILL.md)
+  Design systems, services, and architectures. Trigger with "design a system for", "how should we
+  architect", "system design for", "what's the right…
+- [`engineering-workflow:systematic-debugging`](../../plugins/engineering-workflow/skills/systematic-debugging/SKILL.md)
+  Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+- [`engineering-workflow:test-driven-development`](../../plugins/engineering-workflow/skills/test-driven-development/SKILL.md)
+  Use when implementing any feature or bugfix, before writing implementation code
+- [`engineering-workflow:using-git-worktrees`](../../plugins/engineering-workflow/skills/using-git-worktrees/SKILL.md)
+  Use when starting feature work that needs isolation from current workspace or before executing
+  implementation plans - ensures an isolated workspace…
+- [`engineering-workflow:using-superpowers`](../../plugins/engineering-workflow/skills/using-superpowers/SKILL.md)
+  Use when starting any conversation - establishes how to find and use skills, requiring skill invocation
+  before ANY response including clarifying…
+- [`engineering-workflow:verification-before-completion`](../../plugins/engineering-workflow/skills/verification-before-completion/SKILL.md)
+  Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires
+  running verification commands and…
+- [`engineering-workflow:webapp-testing`](../../plugins/engineering-workflow/skills/webapp-testing/SKILL.md)
+  Toolkit for interacting with and testing local web applications using Playwright.
+- [`engineering-workflow:writing-openapi-specs`](../../plugins/engineering-workflow/skills/writing-openapi-specs/SKILL.md)
+  Reference guide for OpenAPI specification best practices, naming conventions, and expressing complex REST
+  API patterns like polymorphism, enums, file…
+- [`engineering-workflow:writing-plans`](../../plugins/engineering-workflow/skills/writing-plans/SKILL.md)
+  Use when you have a spec or requirements for a multi-step task, before touching code
 
-Streamline engineering workflows — standups, code review, architecture decisions, incident response, and
-technical documentation. Works with your existing tools or standalone.
+<a name="engineering"></a>
+<a name="feature-dev"></a>
+<a name="mattpocock-skills"></a>
+<a name="pr-review-toolkit"></a>
 
-v1.2.0 · Anthropic · installed from: Plugin directory
+## Earlier listings
 
-Skills (7):
+The previous catalog included plugins from local installations. The current catalog lists only
+skills shipped by Supercharger. See the [archived field page][archive] for the original entries.
 
-- `engineering:architecture`: Create or evaluate an architecture decision record (ADR). Use when choosing
-  between technologies (e.g., Kafka vs SQS), documenting a design decision with trade-offs and…
-- `engineering:deploy-checklist`: Pre-deployment verification checklist. Use when about to ship a release,
-  deploying a change with database migrations or feature flags, verifying CI status and approvals…
-- `engineering:documentation`: Write and maintain technical documentation. Trigger with "write docs for",
-  "document this", "create a README", "write a runbook", "onboarding guide", or when the user…
-- `engineering:incident-response`: Run an incident response workflow — triage, communicate, and write
-  postmortem.
-- `engineering:standup`: Generate a standup update from recent activity. Use when preparing for daily
-  standup, summarizing yesterday's commits and PRs and ticket moves, formatting work into…
-- `engineering:tech-debt`: Identify, categorize, and prioritize technical debt. Trigger with "tech debt",
-  "technical debt audit", "what should we refactor", "code health", or when the user asks…
-- `engineering:testing-strategy`: Design test strategies and test plans. Trigger with "how should we test",
-  "test strategy for", "write tests for", "test plan", "what tests do we need", or when the user…
-
-MCP servers: `asana`, `atlassian`, `datadog`, `github`, `gmail`, `google calendar`, `linear`, `notion`,
-`pagerduty`, `slack`
-
-### feature-dev
-
-Comprehensive feature development workflow with specialized agents for codebase exploration, architecture
-design, and quality review
-
-v1.0.1 · Anthropic · installed from: Plugin directory
-
-Agents (3):
-
-- `code-architect`: Designs feature architectures by analyzing existing codebase patterns and conventions,
-  then providing comprehensive implementation blueprints with specific files to…
-- `code-explorer`: Deeply analyzes existing codebase features by tracing execution paths, mapping
-  architecture layers, understanding patterns and abstractions, and documenting dependencies…
-- `code-reviewer`: Reviews code for bugs, logic errors, security vulnerabilities, code quality issues, and
-  adherence to project conventions, using confidence-based filtering to report only…
-
-Commands (1):
-
-- `/feature-dev`: Guided feature development with codebase understanding and architecture focus
-
-### mattpocock-skills
-
-Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, code review, domain
-modelling and more. Plug-and-play, not vibe coding.
-
-v1.2.3 · Matt Pocock · [source](https://github.com/mattpocock/skills) · MIT · installed from: Plugin
-directory
-
-Skills (19):
-
-- `mattpocock-skills:codebase-design`: Shared vocabulary for designing deep modules. Use when the user wants
-  to design or improve a module's interface, find deepening opportunities, decide where a seam goes…
-- `mattpocock-skills:domain-modeling`: Build and sharpen a project's domain model. Use when discussing
-  codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.
-- `mattpocock-skills:improve-codebase-architecture`: Scan a codebase for deepening opportunities, present
-  them as a visual HTML report, then grill through whichever one you pick.
-- `mattpocock-skills:prototype`: Build a throwaway prototype to answer a design question. Use when the user
-  wants to sanity-check whether a state model or logic feels right, or explore what a UI should…
-- `mattpocock-skills:research`: Investigate a question against high-trust primary sources and capture the
-  findings as a Markdown file in the repo.
-- `mattpocock-skills:resolving-merge-conflicts`: Use when you need to resolve an in-progress git
-  merge/rebase conflict.
-- `mattpocock-skills:to-spec`: Turn the current conversation into a spec and publish it to the project issue
-  tracker: no interview, just synthesis of what you've already discussed.
-- `mattpocock-skills:to-tickets`: Break a plan, spec, or the current conversation into a set of
-  tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as…
-- `mattpocock-skills:triage`: Move issues and external PRs through a state machine of triage roles,
-  categorise, verify, grill if needed, and write agent-ready briefs.
-- `mattpocock-skills:wayfinder`: Plan a huge chunk of work (more than one agent session can hold) as a
-  shared map of decision tickets on your issue tracker, and resolve them one at a time until the way…
-- `mattpocock-skills:wizard`: Generate an interactive bash wizard that walks a human through steps only they
-  can perform.
-- `mattpocock-skills:claude-handoff`: Hand the current conversation off to a fresh background agent that
-  picks up the work immediately.
-- `mattpocock-skills:retro`: Conduct a retrospective on a coding session.
-- `mattpocock-skills:git-guardrails-claude-code`: Set up Claude Code hooks to block dangerous git commands
-  (push, reset --hard, clean, branch -D, etc.) before they execute.
-- `mattpocock-skills:setup-pre-commit`: Set up Husky pre-commit hooks with lint-staged (Prettier), type
-  checking, and tests in the current repo.
-- `mattpocock-skills:grilling`: Grill the user relentlessly about a plan, decision, or idea. Use when the
-  user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
-- `mattpocock-skills:handoff`: Compact the current conversation into a handoff document for another agent to
-  pick up.
-- `mattpocock-skills:to-questionnaire`: Turn a decision you can't fully answer into a questionnaire for
-  someone else to fill in.
-- `mattpocock-skills:writing-for-agents`: Writing documents for agents. Use when creating or editing skills,
-  or modifying AGENTS.md or CLAUDE.md.
-
-### pr-review-toolkit
-
-Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality,
-and code simplification
-
-v1.0.1 · Anthropic · installed from: Plugin directory
-
-Agents (6):
-
-- `code-reviewer`: Use this agent when you need to review code for adherence to project guidelines, style
-  guides, and best practices.
-- `code-simplifier`: Use this agent when code has been written or modified and needs to be simplified for
-  clarity, consistency, and maintainability while preserving all functionality.
-- `comment-analyzer`: Use this agent when you need to analyze code comments for accuracy, completeness, and
-  long-term maintainability.
-- `pr-test-analyzer`: Use this agent when you need to review a pull request for test coverage quality and
-  completeness.
-- `silent-failure-hunter`: Use this agent when reviewing code changes in a pull request to identify silent
-  failures, inadequate error handling, and inappropriate fallback behavior.
-- `type-design-analyzer`: Use this agent when you need expert analysis of type design in your codebase.
-
-Commands (1):
-
-- `/review-pr`: Comprehensive PR review using specialized agents
+[archive]: https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog/engineering-workflow/README.md

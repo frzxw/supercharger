@@ -77,7 +77,7 @@ skills into a workflow.
 .agents/plugins/marketplace.json  ChatGPT and Codex marketplace
 .claude-plugin/marketplace.json   Claude marketplace
 plugins/<field>/                  one plugin: manifests, README, THIRD_PARTY.md, skills/, evals/
-catalog/                          what is in use and why, grouped by field, with overlap decisions
+catalog/                          shipped skills by plugin and a link to past overlap decisions
 docs/                             architecture, authoring guide, evals guide, GitHub setup
 template/                         starting point for a new skill and its evals
 tools/plugins.py                  builds manifests and validates structure, frontmatter, evals, provenance

@@ -1,522 +1,289 @@
 #!/usr/bin/env python3
-"""Export and render the skills and plugins catalog.
-
-  python3 catalog/tools/catalog.py export <plugins-dir>   refresh catalog/inventory.json
-  python3 catalog/tools/catalog.py build                  regenerate the Markdown pages
-
-`export` reads a Claude plugins directory (one folder per plugin, each with
-.claude-plugin/plugin.json) and keeps only public facts: names, versions,
-authors, descriptions, and the skills, agents, commands, MCP servers and hook
-events each plugin ships. `build` turns inventory.json and builtin.json into
-catalog/README.md and one page per domain. Run `npm run format` afterwards so
-the output matches the repo's Prettier style.
-"""
+"""Build the Supercharger catalog from the repository with npm run generate."""
 
 import argparse
-import glob
-import html
 import json
-import os
-import re
-import shutil
 import sys
-import textwrap
 from pathlib import Path
 
 CATALOG = Path(__file__).resolve().parent.parent
+ROOT = CATALOG.parent
+# npm runs both generators with Python's isolated mode (-I).
+sys.path.insert(0, str(ROOT / "tools"))
+from plugins import GROUP_TITLES, PLUGINS, frontmatter, short, skill_description, skills_of, wrap  # noqa: E402
 
-# slug, title, one-line scope
-DOMAINS = [
-    (
-        "scriptwriting",
-        "Scriptwriting",
-        "Research, ideas, hooks, story structure, storyboards and previs for short video.",
-    ),
-    ("editorial", "Editorial", "Cuts, continuity, pacing, beat sync, transitions, B-roll and shot recipes."),
-    (
-        "cinematography",
-        "Cinematography",
-        "Camera movement, shot size, lenses, composition, lighting, lookdev and exposure.",
-    ),
-    ("sound-design", "Sound design", "Cue maps, SFX, music, mix, loudness and licensing."),
-    ("visual-effects", "Visual effects", "Fire, smoke, particles, shaders, bloom, physics and simulation."),
-    (
-        "3d-scenes",
-        "3D scenes",
-        "Blender and Three.js scene work: blockout, set dressing, environments, cities, vegetation, creatures, sky.",
-    ),
-    (
-        "animation",
-        "Animation",
-        "Animation principles, timing, easing, characters, kinetic type, SVG, GSAP and reel-style animation kits.",
-    ),
-    (
-        "infographics",
-        "Infographics and data viz",
-        "Charts, infographics, maps and data motion, with honest scales and clear headlines.",
-    ),
-    (
-        "video-tooling",
-        "Video tooling",
-        "HTML-to-video and React-to-video renderers: HyperFrames and Remotion.",
-    ),
-    (
-        "ui-design",
-        "UI and UX design",
-        "Anti-slop frontend design, UX writing, accessibility, design handoff and research, and motion for interfaces.",
-    ),
-    (
-        "engineering-workflow",
-        "Engineering workflow",
-        "Feature development, code and PR review, testing strategy, incident response and other engineering routines.",
-    ),
-    (
-        "security",
-        "Security",
-        "Vulnerability scanning, threat modelling, patch review and secure-coding hooks.",
-    ),
-    (
-        "platforms-and-infra",
-        "Platforms and infrastructure",
-        "Deploy, database, payments, edge and observability platforms with their MCP servers.",
-    ),
-    (
-        "data-analytics",
-        "Data and analytics",
-        "SQL, exploration, statistics, validation, visualisation and dashboards.",
-    ),
-    (
-        "documents-office",
-        "Documents and office files",
-        "Word, Excel, PowerPoint and PDF files, and co-authoring documents.",
-    ),
-    (
-        "browser-automation",
-        "Browser and computer use",
-        "Driving Chrome, the built-in browser and the desktop.",
-    ),
-    (
-        "research-and-writing",
-        "Research and writing",
-        "Deep research across many sources, and learning new topics.",
-    ),
-    (
-        "skill-authoring",
-        "Skill and plugin authoring",
-        "Building plugins, agents, hooks and commands for Claude Code, and recommending automations.",
-    ),
-]
-
-PLUGIN_DOMAIN = {
-    "scriptwriting": "scriptwriting",
-    "editorial": "editorial",
-    "cinematography": "cinematography",
-    "sound-design": "sound-design",
-    "visual-effects": "visual-effects",
-    "3d-scenes": "3d-scenes",
-    "animation": "animation",
-    "svg-animation": "animation",
-    "gsap-skills": "animation",
-    "anidoodle": "animation",
-    "papercraft": "animation",
-    "rossark-motion-skill": "animation",
-    "claude-animation-skills": "animation",
-    "claude-animated-shorts": "animation",
-    "flat-vector-explainer": "animation",
-    "infographics": "infographics",
-    "hyperframes": "video-tooling",
-    "remotion": "video-tooling",
-    "remotion-agent-skills": "video-tooling",
-    "ux-system-principles": "ui-design",
-    "design-taste-frontend": "ui-design",
-    "ui-ux-pro-max": "ui-design",
-    "ui-taste": "ui-design",
-    "web-design-guidelines": "ui-design",
-    "impeccable": "ui-design",
-    "unslop": "ui-design",
-    "frontend-design": "ui-design",
-    "design-engineering": "ui-design",
-    "design": "ui-design",
-    "figma": "ui-design",
-    "superpowers": "engineering-workflow",
-    "mattpocock-skills": "engineering-workflow",
-    "engineering": "engineering-workflow",
-    "feature-dev": "engineering-workflow",
-    "pr-review-toolkit": "engineering-workflow",
-    "coderabbit": "engineering-workflow",
-    "gopls-lsp": "engineering-workflow",
-    "pyright-lsp": "engineering-workflow",
-    "typescript-lsp": "engineering-workflow",
-    "rust-analyzer-lsp": "engineering-workflow",
-    "claude-security": "security",
-    "security-guidance": "security",
-    "vercel": "platforms-and-infra",
-    "cloudflare": "platforms-and-infra",
-    "render": "platforms-and-infra",
-    "expo": "platforms-and-infra",
-    "neon": "platforms-and-infra",
-    "supabase": "platforms-and-infra",
-    "upstash": "platforms-and-infra",
-    "stripe": "platforms-and-infra",
-    "sentry": "platforms-and-infra",
-    "grafana-cloud-mcp": "platforms-and-infra",
-    "data": "data-analytics",
-    "pdf-viewer": "documents-office",
-    "humanizer": "research-and-writing",
-    "postiz": "research-and-writing",
-    "plugin-dev": "skill-authoring",
-    "skill-creator": "skill-authoring",
-    "cowork-plugin-management": "skill-authoring",
-    "claude-code-setup": "skill-authoring",
-}
-
-BUILTIN_DOMAIN = {
-    "video-making": "video-tooling",
-    "docs": "documents-office",
-    "doc-coauthoring": "documents-office",
-    "xlsx": "documents-office",
-    "pptx": "documents-office",
-    "pdf": "documents-office",
-    "docx": "documents-office",
-    "pdf-reading": "documents-office",
-    "file-reading": "documents-office",
-    "google-workspace": "documents-office",
-    "computer-use": "browser-automation",
-    "chrome-browser": "browser-automation",
-    "built-in-browser": "browser-automation",
-    "deep-research": "research-and-writing",
-    "learn": "research-and-writing",
-    "morning": "research-and-writing",
-    "web-artifacts-builder": "ui-design",
-    "frontend-design": "ui-design",
-    "dataviz": "infographics",
-    "import-memory": "skill-authoring",
-    "skill-creator": "skill-authoring",
-    "product-self-knowledge": "skill-authoring",
-    "explain-usage": "skill-authoring",
-    "setup-claude": "skill-authoring",
-    "cowork-plugin": "skill-authoring",
-    "plugin-authoring": "skill-authoring",
-}
-
-INSTALLED_FROM = {
-    "My Uploads": "Local upload",
-    "anthropic-plugin-directory": "Plugin directory",
-    "knowledge-work-plugins": "Anthropic knowledge-work-plugins",
+# Preserve old field URLs without publishing duplicate skills.
+LEGACY_FIELDS = {
+    "claude-tooling": ("Claude tooling", "skill-authoring"),
+    "data-analytics": ("Data and analytics", "data-analysis"),
+    "documents-office": ("Documents and office files", None),
+    "video-tooling": ("Video tooling", None),
 }
 
 
-def frontmatter(path):
-    try:
-        text = Path(path).read_text(encoding="utf-8")
-    except OSError:
-        return {}
-    m = re.match(r"---\s*\n(.*?)\n---", text, re.S)
-    if not m:
-        return {}
-    out, cur = {}, None
-    for line in m.group(1).split("\n"):
-        kv = re.match(r"^([A-Za-z_-]+):\s*(.*)$", line)
-        if kv:
-            cur = kv.group(1)
-            val = kv.group(2).strip()
-            out[cur] = "" if val in (">", "|", ">-", "|-") else val.strip("\"'")
-        elif cur and line.startswith((" ", "\t")):
-            out[cur] = (out[cur] + " " + line.strip()).strip()
-    return out
+# Bookmarks from the installation-based catalog point to these retired sections.
+LEGACY_ANCHORS = {
+    "documents-office": ["built-in-skills"],
+    "infographics": ["built-in-skills"],
+    "research-and-writing": ["built-in-skills"],
+    "animation": ["anidoodle", "claude-animation-skills", "gsap-skills", "svg-animation"],
+    "claude-tooling": ["claude-code-setup", "plugin-dev"],
+    "skill-authoring": ["claude-code-setup", "plugin-dev"],
+    "data-analytics": ["data"],
+    "engineering-workflow": ["engineering", "feature-dev", "mattpocock-skills", "pr-review-toolkit"],
+    "ui-design": [
+        "design",
+        "design-engineering",
+        "impeccable",
+        "ui-ux-pro-max",
+        "ux-system-principles",
+        "web-design-guidelines",
+    ],
+    "video-tooling": ["hyperframes", "remotion", "remotion-agent-skills", "built-in-skills"],
+}
+ARCHIVE = "https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog"
 
 
 def read_json(path):
-    try:
-        return json.load(open(path, encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def export_plugin(folder, meta):
-    manifest = read_json(os.path.join(folder, ".claude-plugin", "plugin.json"))
-    if not manifest.get("name"):
-        return None
-    skill_files = glob.glob(os.path.join(folder, "skills", "*", "SKILL.md"))
-    skill_files += glob.glob(os.path.join(folder, "skills", "*", "*", "SKILL.md"))
-    skill_files += glob.glob(os.path.join(folder, "SKILL.md"))
-    skills = []
-    for sf in sorted(skill_files):
-        fm = frontmatter(sf)
-        name = fm.get("name") or os.path.basename(os.path.dirname(sf))
-        skills.append({"name": name, "description": fm.get("description", "")})
-    agents = []
-    for af in sorted(glob.glob(os.path.join(folder, "agents", "*.md"))):
-        fm = frontmatter(af)
-        agents.append({"name": fm.get("name") or Path(af).stem, "description": fm.get("description", "")})
-    commands = []
-    for cf in sorted(glob.glob(os.path.join(folder, "commands", "*.md"))):
-        commands.append({"name": Path(cf).stem, "description": frontmatter(cf).get("description", "")})
-    mcp_json = read_json(os.path.join(folder, ".mcp.json"))
-    mcp = sorted(mcp_json.get("mcpServers", mcp_json).keys()) if isinstance(mcp_json, dict) else []
-    hooks_json = read_json(os.path.join(folder, "hooks", "hooks.json"))
-    hooks = sorted(hooks_json.get("hooks", hooks_json).keys()) if isinstance(hooks_json, dict) else []
-    author = manifest.get("author")
-    if isinstance(author, dict):
-        author = author.get("name")
+def plugin_entry(manifest, skills):
+    author = manifest.get("author", "")
     return {
         "name": manifest["name"],
-        "version": manifest.get("version") or "",
-        "author": author or "",
-        "description": manifest.get("description") or "",
-        "repository": manifest.get("repository") if isinstance(manifest.get("repository"), str) else "",
-        "homepage": manifest.get("homepage") or "",
-        "license": manifest.get("license") or "",
-        "installed_from": INSTALLED_FROM.get(meta.get("marketplace_name"), ""),
+        "version": manifest.get("version", ""),
+        "author": author.get("name", "") if isinstance(author, dict) else author,
+        "description": manifest.get("description", ""),
+        "repository": manifest.get("repository", ""),
+        "homepage": manifest.get("homepage", ""),
+        "license": manifest.get("license", ""),
+        "installed_from": "",
         "skills": skills,
-        "agents": agents,
-        "commands": commands,
-        "mcp_servers": mcp,
-        "hook_events": hooks,
+        "agents": [],
+        "commands": [],
+        "mcp_servers": [],
+        "hook_events": [],
     }
 
 
-def cmd_export(args):
-    root = Path(args.plugins_dir)
+def installed_plugins(root):
+    """Merge copies by manifest name without consulting the repository inventory."""
     plugins = {}
-    for folder in sorted(p for p in root.iterdir() if p.is_dir()):
-        entry = export_plugin(str(folder), read_json(str(root / (folder.name + ".meta.json"))))
-        if not entry:
+    for path in sorted(root.glob("*/.claude-plugin/plugin.json")):
+        try:
+            manifest = read_json(path)
+        except (OSError, ValueError) as exc:
+            print(f"Skipping {path}: {exc}", file=sys.stderr)
             continue
-        prev = plugins.get(entry["name"])
-        if prev:  # same plugin installed twice: keep one, union the skills
-            known = {s["name"] for s in prev["skills"]}
-            prev["skills"] += [s for s in entry["skills"] if s["name"] not in known]
+        name = manifest.get("name") if isinstance(manifest, dict) else None
+        if not isinstance(name, str) or not name.strip():
+            print(f"Skipping {path}: invalid plugin name", file=sys.stderr)
             continue
-        plugins[entry["name"]] = entry
-    data = sorted(plugins.values(), key=lambda p: p["name"])
-    (CATALOG / "inventory.json").write_text(
-        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    print(f"{len(data)} plugins, {sum(len(p['skills']) for p in data)} skills")
+        if name not in plugins:
+            plugins[name] = plugin_entry(manifest, [])
+        skills = plugins[name]["skills"]
+        known = {s["name"] for s in skills}
+        for directory in skills_of(path.parents[1]):
+            fm, _ = frontmatter(directory / "SKILL.md")
+            key = fm.get("name") if isinstance(fm, dict) else None
+            if not isinstance(key, str) or not key.strip():
+                key = directory.name
+            if key not in known:
+                skills.append({"name": key, "description": skill_description(fm)})
+                known.add(key)
+    return [plugins[name] for name in sorted(plugins)]
 
 
-def short(text, limit=170):
-    text = html.unescape(text or "")
-    text = re.sub(r"</?[A-Za-z][^>]*>", "", text)
-    text = re.sub(r"https?://\S+", "", text)
-    text = re.sub(r"\s+", " ", text).strip().strip("\"'")
-    if len(text) <= limit:
-        return text
-    cut = text[:limit]
-    stop = max(cut.rfind(". "), cut.rfind("; "))
-    if stop > 60:
-        return cut[: stop + 1].rstrip(";,")
-    return cut[: cut.rfind(" ")].rstrip(",;:") + "…"
+def inventory():
+    entries = read_json(ROOT / ".claude-plugin/marketplace.json")["plugins"]
+    names = [p["name"] for p in entries]
+    if sorted(names) != sorted(p.name for p in PLUGINS.iterdir() if p.is_dir()):
+        sys.exit("Marketplace names must match plugin folders exactly once")
+    agents = read_json(ROOT / ".agents/plugins/marketplace.json")["plugins"]
+    if sorted(names) != sorted(p["name"] for p in agents):
+        sys.exit("Marketplace plugin lists disagree")
+    plugins = []
+    for name in sorted(names):
+        folder = PLUGINS / name
+        manifest = read_json(folder / ".claude-plugin/plugin.json")
+        agent = read_json(folder / "plugin.json")
+        agent.pop("$schema", None)
+        if manifest != agent or manifest["name"] != name:
+            sys.exit(f"Inconsistent manifests for {name}")
+        skills = []
+        for directory in skills_of(folder):
+            fm, _ = frontmatter(directory / "SKILL.md")
+            description = skill_description(fm)
+            if not description or fm.get("name") != directory.name:
+                sys.exit(f"Invalid skill frontmatter in {directory}")
+            skills.append({"name": directory.name, "description": description})
+        plugins.append(plugin_entry(manifest, skills))
+    return plugins
 
 
-def wrap(text, first="", rest=""):
-    return textwrap.fill(
-        text,
-        width=108,
-        initial_indent=first,
-        subsequent_indent=rest,
-        break_long_words=False,
-        break_on_hyphens=False,
-    )
+# Old section headings that now point to the shipped skills or the field redirect.
+SECTION_ALIASES = {
+    "3d-scenes": "plugins 3d-scenes-1",
+    "animation": "plugins animation-1",
+    "cinematography": "plugins cinematography-1",
+    "claude-tooling": "plugins",
+    "data-analytics": "plugins",
+    "editorial": "plugins editorial-1",
+    "engineering-workflow": "plugins",
+    "infographics": "plugins infographics-and-data-viz",
+    "scriptwriting": "plugins scriptwriting-1",
+    "skill-authoring": "plugins skill-and-plugin-authoring",
+    "sound-design": "plugins sound-design-1",
+    "ui-design": "plugins ui-and-ux-design",
+    "video-tooling": "plugins",
+    "visual-effects": "plugins visual-effects-1",
+}
 
 
-def link(label, url):
-    return f"[{label}]({url})" if url else label
+def write_page(slug, lines):
+    if slug in SECTION_ALIASES:
+        lines[2:2] = [f'<a name="{anchor}"></a>' for anchor in SECTION_ALIASES[slug].split()] + [""]
+    if slug in LEGACY_ANCHORS:
+        lines.append("")
+        lines.extend(f'<a name="{anchor}"></a>' for anchor in LEGACY_ANCHORS[slug])
+        lines += [
+            "",
+            "## Earlier listings",
+            "",
+            "The previous catalog included plugins from local installations. The current catalog lists only",
+            "skills shipped by Supercharger. See the [archived field page][archive] for the original entries.",
+            "",
+            f"[archive]: {ARCHIVE}/{slug}/README.md",
+        ]
+    folder = CATALOG / slug
+    folder.mkdir(exist_ok=True)
+    (folder / "README.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
-def skill_lines(items, prefix=""):
-    lines = []
-    for i in items:
-        desc = short(i["description"])
-        text = f"`{prefix}{i['name']}`: {desc}" if desc else f"`{prefix}{i['name']}`"
-        lines.append(wrap(text, "- ", "  "))
-    return lines
-
-
-def plugin_section(p):
-    out = [f"### {p['name']}", ""]
-    meta = [f"v{p['version']}" if p["version"] else "", p["author"]]
-    meta += [link("source", p["repository"] or p["homepage"])] if (p["repository"] or p["homepage"]) else []
-    meta += [p["license"]] if p["license"] else []
-    meta += [f"installed from: {p['installed_from']}"] if p["installed_from"] else []
-    out += [wrap(short(p["description"], 260)), "", wrap(" · ".join(m for m in meta if m)), ""]
-    if p["skills"]:
-        out += [f"Skills ({len(p['skills'])}):", ""] + skill_lines(p["skills"], f"{p['name']}:") + [""]
-    if p["agents"]:
-        out += [f"Agents ({len(p['agents'])}):", ""] + skill_lines(p["agents"]) + [""]
-    if p["commands"]:
-        out += [f"Commands ({len(p['commands'])}):", ""] + skill_lines(p["commands"], "/") + [""]
-    if p["mcp_servers"]:
-        out += [wrap("MCP servers: " + ", ".join(f"`{m}`" for m in p["mcp_servers"])), ""]
-    if p["hook_events"]:
-        out += [wrap("Hook events: " + ", ".join(f"`{h}`" for h in p["hook_events"])), ""]
-    return out
-
-
-def dropped_sets(cur):
-    """Return (plugin names, plugin:skill refs, built-in names) that curation leaves out."""
-    plugins = set(cur["platform"]["plugins"]) | set(cur["vendored"]["plugins"])
-    skills = set(cur["vendored"]["skills"]) | set(cur["narrow"]["skills"])
-    builtin = set(cur["builtin_platform"]["refs"]) | set(cur["vendored"]["builtin"])
-    for o in cur["overlaps"]:
-        for ref in o["dropped"]:
-            (skills if ":" in ref else plugins).add(ref)  # a bare name is a whole plugin
-    return plugins, skills, builtin
-
-
-def curate(plugins, builtin, cur):
-    d_plugins, d_skills, d_builtin = dropped_sets(cur)
-    kept = []
-    for p in plugins:
-        if p["name"] in d_plugins:
-            continue
-        p = dict(p)
-        p["skills"] = [s for s in p["skills"] if f"{p['name']}:{s['name']}" not in d_skills]
-        p["commands"] = [c for c in p["commands"] if f"{p['name']}:{c['name']}" not in d_skills]
-        if p["skills"] or p["agents"] or p["commands"] or p["mcp_servers"]:
-            kept.append(p)
-    return kept, [b for b in builtin if b["name"] not in d_builtin]
-
-
-def overlaps_page(cur, total_plugins, total_skills):
-    out = [
-        "# Left out and why",
-        "",
-        wrap(
-            "The inventory holds every plugin and skill that was considered. The catalog lists only the ones worth keeping: "
-            "where skills overlap, one wins and the rest are dropped. This page records each call."
-        ),
-        "",
-        f"Inventory: {total_plugins} plugins, {total_skills} plugin skills.",
-        "",
-        "Back to the [catalog](README.md).",
-        "",
-        "## Overlaps",
-        "",
-    ]
-    out += ["| Topic | Winner | Dropped | Why |", "| --- | --- | --- | --- |"]
-    for o in cur["overlaps"]:
-        dropped = ", ".join(f"`{d}`" for d in o["dropped"])
-        out.append(f"| {o['topic']} | `{o['winner']}` | {dropped} | {o['why']} |")
-    out += ["", "## Left out by rule", ""]
-    for key, label, field in (
-        ("platform", "Platform and vendor plugins", "plugins"),
-        ("builtin_platform", "Built-in skills for Claude's own app", "refs"),
-        ("vendored", "Already vendored in this repo", "plugins"),
-        ("narrow", "Narrow or author-specific skills", "skills"),
-    ):
-        names = cur[key][field]
-        if key == "vendored":
-            names = names + cur[key]["skills"] + ["builtin " + b for b in cur[key]["builtin"]]
-        out += [f"### {label}", "", wrap(cur[key]["why"]), "", wrap(", ".join(f"`{n}`" for n in names)), ""]
-    return "\n".join(out).rstrip() + "\n"
-
-
-def cmd_build(_args):
-    all_plugins = json.loads((CATALOG / "inventory.json").read_text(encoding="utf-8"))
-    all_builtin = json.loads((CATALOG / "builtin.json").read_text(encoding="utf-8"))
-    cur = json.loads((CATALOG / "curation.json").read_text(encoding="utf-8"))
-    plugins, builtin = curate(all_plugins, all_builtin, cur)
-    slugs = {d[0] for d in DOMAINS}
-    missing = [p["name"] for p in plugins if p["name"] not in PLUGIN_DOMAIN]
-    missing += [b["name"] for b in builtin if b["name"] not in BUILTIN_DOMAIN]
-    if missing:
-        sys.exit(f"no domain mapped for: {', '.join(missing)}")
-    stale = [v for v in list(PLUGIN_DOMAIN.values()) + list(BUILTIN_DOMAIN.values()) if v not in slugs]
+def build(plugins):
+    total = sum(len(p["skills"]) for p in plugins)
+    names = {p["name"] for p in plugins}
+    stale = {p.parent.name for p in CATALOG.glob("*/README.md")} - names - LEGACY_FIELDS.keys()
     if stale:
-        sys.exit(f"unknown domain: {stale[0]}")
-
-    rows = []
-    for slug, title, scope in DOMAINS:
-        ps = [p for p in plugins if PLUGIN_DOMAIN[p["name"]] == slug]
-        bs = [b for b in builtin if BUILTIN_DOMAIN[b["name"]] == slug]
-        if not ps and not bs:
-            shutil.rmtree(CATALOG / slug, ignore_errors=True)  # field emptied by curation
-            continue
-        rows.append((slug, title, scope, ps, bs))
-        page = [f"# {title}", "", wrap(scope), ""]
-        page += ["Back to the [catalog](../README.md).", ""]
-        if ps:
-            page += ["## Plugins", ""]
-            page += ["| Plugin | Skills | Agents | Commands |", "| --- | --- | --- | --- |"]
-            page += [
-                f"| [{p['name']}](#{p['name'].lower()}) | {len(p['skills'])} | {len(p['agents'])} | {len(p['commands'])} |"
-                for p in ps
-            ]
-            page += [""]
-            for p in ps:
-                page += plugin_section(p)
-        if bs:
-            page += ["## Built-in skills", "", "Skills that ship with Claude itself, not with a plugin.", ""]
-            page += skill_lines(bs) + [""]
-        (CATALOG / slug).mkdir(exist_ok=True)
-        (CATALOG / slug / "README.md").write_text("\n".join(page).rstrip() + "\n", encoding="utf-8")
-
-    total_s = sum(len(p["skills"]) for p in plugins)
-    idx = [
+        sys.exit(f"Unmapped catalog pages: {sorted(stale)}")
+    index = [
         "# Catalog",
         "",
-        "The plugins and skills this repository keeps, grouped by field. Each field page lists its plugins with their",
-        "skills, agents and commands, plus the built-in skills that belong to that field.",
+        f"Supercharger ships {total} skills in {len(plugins)} plugins. Each field lists skills by `plugin:skill`.",
+        "Follow a skill name to read its instructions. See [installation](../README.md#install) to get started.",
         "",
-        f"{len(plugins)} plugins, {total_s} plugin skills, {len(builtin)} built-in skills, {len(rows)} fields.",
-        f"Out of an inventory of {len(all_plugins)} plugins and {sum(len(p['skills']) for p in all_plugins)} skills:",
-        "[what was left out and why](overlaps.md).",
+        '<a id="fields"></a>',
         "",
-        "The pages record what exists and who made it. They do not copy the skill files; skills vendored",
-        "into this repo have their own folders.",
+        "## Plugin index",
         "",
-        "## Fields",
-        "",
-        "| Field | Plugins | Skills | Built-in | Scope |",
-        "| --- | --- | --- | --- | --- |",
+        "| Field | Plugin | Version | Skills | Scope |",
+        "| --- | --- | --- | ---: | --- |",
     ]
-    for slug, title, scope, ps, bs in rows:
-        idx.append(
-            f"| [{title}]({slug}/README.md) | {len(ps)} | {sum(len(p['skills']) for p in ps)} | {len(bs)} | {scope} |"
+    for plugin in plugins:
+        name = plugin["name"]
+        title = GROUP_TITLES[name]
+        count = len(plugin["skills"])
+        base = f"../../plugins/{name}"
+        index.append(
+            f"| [{title}]({name}/README.md) | `{name}` | {plugin['version']} | {count} | {plugin['description']} |"
         )
-    idx += ["", "## Plugin index", "", "| Plugin | Field | Version | Author |", "| --- | --- | --- | --- |"]
-    by_slug = {d[0]: d[1] for d in DOMAINS}
-    (CATALOG / "overlaps.md").write_text(
-        overlaps_page(cur, len(all_plugins), sum(len(p["skills"]) for p in all_plugins)), encoding="utf-8"
-    )
-    for p in plugins:
-        d = PLUGIN_DOMAIN[p["name"]]
-        idx.append(
-            f"| {p['name']} | [{by_slug[d]}]({d}/README.md#{p['name'].lower()}) | {p['version']} | {p['author']} |"
-        )
-    idx += [
+        page = [
+            f"# {title}",
+            "",
+            wrap(plugin["description"]),
+            "",
+            f"[Catalog](../README.md) · [Plugin]({base}/README.md) · [Sources and licenses]({base}/THIRD_PARTY.md)",
+            "",
+            f"## Skills ({count})",
+            "",
+        ]
+        for skill in plugin["skills"]:
+            key = skill["name"]
+            page.append(f"- [`{name}:{key}`]({base}/skills/{key}/SKILL.md)")
+            page.append(wrap(short(skill["description"]), "  ", "  "))
+        write_page(name, page)
+
+    index += [
         "",
         "## Refreshing",
         "",
+        "Run `npm run generate` from the repository root, then `npm run check`.",
+        "The [generator](tools/catalog.py) reads the marketplace, both manifests for each plugin and the",
+        "frontmatter in `plugins/<plugin>/skills/<skill>/SKILL.md`. It rebuilds [inventory.json](inventory.json)",
+        "and the field pages. Local installations and built-in skills do not affect the catalog.",
+        "",
+        "The old [builtin.json][builtins] listed skills bundled with Claude. The old [curation.json][rules]",
+        "filtered a local installation. Both files are archived. Use `inventory.json` for shipped skills and",
+        "see [overlap decisions](overlaps.md) for the selection history.",
+        "",
+        f"[builtins]: {ARCHIVE}/builtin.json",
+        f"[rules]: {ARCHIVE}/curation.json",
+        "",
+        "## Inspect a local installation",
+        "",
+        "Install PyYAML in your Python environment with `python3 -m pip install PyYAML`.",
+        "Pass the directory containing the plugin folders. Each folder needs a Claude manifest at",
+        "`.claude-plugin/plugin.json` and skills under `skills/<skill>/SKILL.md`.",
+        "",
         "```bash",
-        "python3 catalog/tools/catalog.py export <path-to-claude-plugins-dir>",
-        "python3 catalog/tools/catalog.py build",
-        "npm run format",
+        "python3 catalog/tools/catalog.py export /path/to/plugins",
         "```",
         "",
-        "`export` rewrites `inventory.json`. `builtin.json` and `curation.json` are edited by hand: built-in",
-        "skills are not on disk, and curation holds the keep-or-drop decisions. To add a plugin or built-in",
-        "skill, give it a field in `catalog/tools/catalog.py`; `build` stops with a list of anything unmapped.",
+        "Replace `/path/to/plugins` with your directory. The command prints a JSON list to stdout and leaves",
+        "the catalog unchanged. It lists skills on disk. Your current session may enable only some of them.",
+        "If you save the output, keep it outside the repository.",
+    ]
+    write_page("", index)
+    decisions = [
+        "# Overlap decisions",
+        "",
+        '<a name="left-out-and-why"></a>',
+        '<a name="overlaps"></a>',
+        '<a name="left-out-by-rule"></a>',
+        '<a name="platform-and-vendor-plugins"></a>',
+        '<a name="built-in-skills-for-claudes-own-app"></a>',
+        '<a name="already-vendored-in-this-repo"></a>',
+        '<a name="narrow-or-author-specific-skills"></a>',
+        "",
+        "The [catalog](README.md) lists every skill shipped by Supercharger once under its plugin.",
+        "The [original comparison][history] explains which alternatives were considered and why.",
+        "It includes external plugins and built-in skills that Supercharger does not ship.",
+        "",
+        f"[history]: {ARCHIVE}/overlaps.md",
         "",
     ]
-    (CATALOG / "README.md").write_text("\n".join(idx), encoding="utf-8")
-    print(
-        f"built {len(rows)} field pages: {len(plugins)} plugins, {sum(len(p['skills']) for p in plugins)} skills, {len(builtin)} built-in"
-    )
+    (CATALOG / "overlaps.md").write_text("\n".join(decisions), encoding="utf-8")
+    for slug, (title, target) in LEGACY_FIELDS.items():
+        if slug in names:
+            continue
+        message = (
+            f"See [{GROUP_TITLES[target]}](../{target}/README.md)."
+            if target
+            else "Supercharger ships no plugin for this field."
+        )
+        write_page(slug, [f"# {title}", "", message, "", "Back to the [catalog](../README.md)."])
+    print(f"Built {len(plugins)} plugins, {total} skills")
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    e = sub.add_parser("export")
-    e.add_argument("plugins_dir")
-    e.set_defaults(fn=cmd_export)
-    b = sub.add_parser("build")
-    b.set_defaults(fn=cmd_build)
-    a = ap.parse_args()
-    a.fn(a)
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("build")
+    export = commands.add_parser("export", help="Print installed plugins and skills as JSON to stdout")
+    export.add_argument("plugins_dir", type=Path, nargs="?", default=PLUGINS)
+    args = parser.parse_args()
+    if args.command == "export":
+        root = args.plugins_dir.expanduser()
+        if not root.is_dir():
+            parser.error("Expected a plugin directory")
+        print(json.dumps(installed_plugins(root), indent=2, ensure_ascii=False))
+        return
+    plugins = inventory()
+    (CATALOG / "inventory.json").write_text(
+        json.dumps(plugins, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    build(plugins)
 
 
 if __name__ == "__main__":

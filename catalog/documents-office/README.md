@@ -1,18 +1,14 @@
 # Documents and office files
 
-Word, Excel, PowerPoint and PDF files, and co-authoring documents.
+Supercharger ships no plugin for this field.
 
 Back to the [catalog](../README.md).
 
-## Built-in skills
+<a name="built-in-skills"></a>
 
-Skills that ship with Claude itself, not with a plugin.
+## Earlier listings
 
-- `doc-coauthoring`: Guide users through a structured workflow for co-authoring documentation.
-- `docx`: Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx)
-  or Word templates (.dotx).
-- `pdf`: Use this skill whenever the user wants to do anything with PDF files.
-- `pdf-reading`: Read, inspect and extract content from PDF files: text, page images, tables, forms and
-  embedded attachments.
-- `pptx`: Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both.
-- `xlsx`: Use this skill any time a spreadsheet file is the primary input or output.
+The previous catalog included plugins from local installations. The current catalog lists only
+skills shipped by Supercharger. See the [archived field page][archive] for the original entries.
+
+[archive]: https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog/documents-office/README.md
