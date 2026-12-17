@@ -30,4 +30,22 @@ The [generator](tools/catalog.py) reads the marketplace, both manifests for each
 frontmatter in `plugins/<plugin>/skills/<skill>/SKILL.md`. It rebuilds [inventory.json](inventory.json)
 and the field pages. Local installations and built-in skills do not affect the catalog.
 
-See [overlap decisions](overlaps.md) for the earlier selection process.
+The old [builtin.json][builtins] listed skills bundled with Claude. The old [curation.json][rules]
+filtered a local installation. Both files are archived. Use `inventory.json` for shipped skills and
+see [overlap decisions](overlaps.md) for the selection history.
+
+[builtins]: https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog/builtin.json
+[rules]: https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog/curation.json
+
+## Inspect a local installation
+
+Pass the directory containing the plugin folders. Each folder needs a Claude manifest at
+`.claude-plugin/plugin.json` and skills under `skills/<skill>/SKILL.md`.
+
+```bash
+python3 catalog/tools/catalog.py export /path/to/plugins
+```
+
+Replace `/path/to/plugins` with your directory. The command prints a JSON list to stdout and leaves
+the catalog unchanged. It lists skills on disk. Your current session may enable only some of them.
+If you save the output, keep it outside the repository.
