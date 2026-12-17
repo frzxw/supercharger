@@ -3,6 +3,13 @@
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) per plugin.
 
+## [0.3.1](https://github.com/frzxw/supercharger/compare/v0.3.0...v0.3.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **catalog:** list shipped skills from both marketplaces ([#31](https://github.com/frzxw/supercharger/issues/31)) ([61e4349](https://github.com/frzxw/supercharger/commit/61e43495d354cc0acf57a48d7f29a776077e45b2))
+
 ## [0.3.0](https://github.com/frzxw/supercharger/compare/v0.2.0...v0.3.0) (2026-12-07)
 
 
