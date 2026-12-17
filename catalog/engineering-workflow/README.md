@@ -1,5 +1,7 @@
 # Engineering workflow
 
+<a name="plugins"></a>
+
 Engineering process skills: TDD, debugging, planning and review, git conventions, browser and web-app
 testing, OWASP security review, API and OpenAPI design, CI/CD and deploy checklists, docs and ADRs, MCP
 server building.

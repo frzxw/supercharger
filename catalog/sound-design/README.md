@@ -1,5 +1,8 @@
 # Sound design
 
+<a name="plugins"></a>
+<a name="sound-design-1"></a>
+
 Sound for video: cue maps, SFX, music, mix, loudness and licensing.
 
 [Catalog](../README.md) · [Plugin](../../plugins/sound-design/README.md) · [Sources and licenses](../../plugins/sound-design/THIRD_PARTY.md)

@@ -10,7 +10,7 @@ CATALOG = Path(__file__).resolve().parent.parent
 ROOT = CATALOG.parent
 # npm runs both generators with Python's isolated mode (-I).
 sys.path.insert(0, str(ROOT / "tools"))
-from plugins import GROUP_TITLES, PLUGINS, frontmatter, short, skills_of, wrap  # noqa: E402
+from plugins import GROUP_TITLES, PLUGINS, frontmatter, short, skill_description, skills_of, wrap  # noqa: E402
 
 # Preserve old field URLs without publishing duplicate skills.
 LEGACY_FIELDS = {
@@ -23,6 +23,9 @@ LEGACY_FIELDS = {
 
 # Bookmarks from the installation-based catalog point to these retired sections.
 LEGACY_ANCHORS = {
+    "documents-office": ["built-in-skills"],
+    "infographics": ["built-in-skills"],
+    "research-and-writing": ["built-in-skills"],
     "animation": ["anidoodle", "claude-animation-skills", "gsap-skills", "svg-animation"],
     "claude-tooling": ["claude-code-setup", "plugin-dev"],
     "skill-authoring": ["claude-code-setup", "plugin-dev"],
@@ -36,7 +39,7 @@ LEGACY_ANCHORS = {
         "ux-system-principles",
         "web-design-guidelines",
     ],
-    "video-tooling": ["hyperframes", "remotion", "remotion-agent-skills"],
+    "video-tooling": ["hyperframes", "remotion", "remotion-agent-skills", "built-in-skills"],
 }
 ARCHIVE = "https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog"
 
@@ -68,17 +71,26 @@ def installed_plugins(root):
     """Merge copies by manifest name without consulting the repository inventory."""
     plugins = {}
     for path in sorted(root.glob("*/.claude-plugin/plugin.json")):
-        manifest = read_json(path)
-        name = manifest["name"]
+        try:
+            manifest = read_json(path)
+        except (OSError, ValueError) as exc:
+            print(f"Skipping {path}: {exc}", file=sys.stderr)
+            continue
+        name = manifest.get("name") if isinstance(manifest, dict) else None
+        if not isinstance(name, str) or not name.strip():
+            print(f"Skipping {path}: invalid plugin name", file=sys.stderr)
+            continue
         if name not in plugins:
             plugins[name] = plugin_entry(manifest, [])
         skills = plugins[name]["skills"]
         known = {s["name"] for s in skills}
         for directory in skills_of(path.parents[1]):
             fm, _ = frontmatter(directory / "SKILL.md")
-            key = (fm or {}).get("name") or directory.name
+            key = fm.get("name") if isinstance(fm, dict) else None
+            if not isinstance(key, str) or not key.strip():
+                key = directory.name
             if key not in known:
-                skills.append({"name": key, "description": (fm or {}).get("description", "").strip()})
+                skills.append({"name": key, "description": skill_description(fm)})
                 known.add(key)
     return [plugins[name] for name in sorted(plugins)]
 
@@ -102,14 +114,36 @@ def inventory():
         skills = []
         for directory in skills_of(folder):
             fm, _ = frontmatter(directory / "SKILL.md")
-            if not fm or fm.get("name") != directory.name or not fm.get("description"):
+            description = skill_description(fm)
+            if not description or fm.get("name") != directory.name:
                 sys.exit(f"Invalid skill frontmatter in {directory}")
-            skills.append({"name": directory.name, "description": fm["description"].strip()})
+            skills.append({"name": directory.name, "description": description})
         plugins.append(plugin_entry(manifest, skills))
     return plugins
 
 
+# Old section headings that now point to the shipped skills or the field redirect.
+SECTION_ALIASES = {
+    "3d-scenes": "plugins 3d-scenes-1",
+    "animation": "plugins animation-1",
+    "cinematography": "plugins cinematography-1",
+    "claude-tooling": "plugins",
+    "data-analytics": "plugins",
+    "editorial": "plugins editorial-1",
+    "engineering-workflow": "plugins",
+    "infographics": "plugins infographics-and-data-viz",
+    "scriptwriting": "plugins scriptwriting-1",
+    "skill-authoring": "plugins skill-and-plugin-authoring",
+    "sound-design": "plugins sound-design-1",
+    "ui-design": "plugins ui-and-ux-design",
+    "video-tooling": "plugins",
+    "visual-effects": "plugins visual-effects-1",
+}
+
+
 def write_page(slug, lines):
+    if slug in SECTION_ALIASES:
+        lines[2:2] = [f'<a name="{anchor}"></a>' for anchor in SECTION_ALIASES[slug].split()] + [""]
     if slug in LEGACY_ANCHORS:
         lines.append("")
         lines.extend(f'<a name="{anchor}"></a>' for anchor in LEGACY_ANCHORS[slug])
@@ -188,6 +222,7 @@ def build(plugins):
         "",
         "## Inspect a local installation",
         "",
+        "Install PyYAML in your Python environment with `python3 -m pip install PyYAML`.",
         "Pass the directory containing the plugin folders. Each folder needs a Claude manifest at",
         "`.claude-plugin/plugin.json` and skills under `skills/<skill>/SKILL.md`.",
         "",
@@ -202,6 +237,14 @@ def build(plugins):
     write_page("", index)
     decisions = [
         "# Overlap decisions",
+        "",
+        '<a name="left-out-and-why"></a>',
+        '<a name="overlaps"></a>',
+        '<a name="left-out-by-rule"></a>',
+        '<a name="platform-and-vendor-plugins"></a>',
+        '<a name="built-in-skills-for-claudes-own-app"></a>',
+        '<a name="already-vendored-in-this-repo"></a>',
+        '<a name="narrow-or-author-specific-skills"></a>',
         "",
         "The [catalog](README.md) lists every skill shipped by Supercharger once under its plugin.",
         "The [original comparison][history] explains which alternatives were considered and why.",

@@ -13,3 +13,12 @@ Prose skills: remove AI-writing patterns and answer tersely.
 - [`research-and-writing:research-and-writing-guide`](../../plugins/research-and-writing/skills/research-and-writing-guide/SKILL.md)
   Routes a writing request to the caveman or humanizer skill and sequences them into a workflow for
   drafting, reviewing and publishing prose, including…
+
+<a name="built-in-skills"></a>
+
+## Earlier listings
+
+The previous catalog included plugins from local installations. The current catalog lists only
+skills shipped by Supercharger. See the [archived field page][archive] for the original entries.
+
+[archive]: https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog/research-and-writing/README.md

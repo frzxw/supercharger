@@ -1,5 +1,8 @@
 # Cinematography
 
+<a name="plugins"></a>
+<a name="cinematography-1"></a>
+
 Camera and light: movement, shot size, angle, lenses, composition, lighting, lookdev and exposure.
 
 [Catalog](../README.md) · [Plugin](../../plugins/cinematography/README.md) · [Sources and licenses](../../plugins/cinematography/THIRD_PARTY.md)

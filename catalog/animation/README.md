@@ -1,5 +1,8 @@
 # Animation
 
+<a name="plugins"></a>
+<a name="animation-1"></a>
+
 Animation craft: principles, timing, easing, characters, kinetic text, titles and procedural motion.
 
 [Catalog](../README.md) · [Plugin](../../plugins/animation/README.md) · [Sources and licenses](../../plugins/animation/THIRD_PARTY.md)

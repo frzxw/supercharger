@@ -1,5 +1,7 @@
 # Video tooling
 
+<a name="plugins"></a>
+
 Supercharger ships no plugin for this field.
 
 Back to the [catalog](../README.md).
@@ -7,6 +9,7 @@ Back to the [catalog](../README.md).
 <a name="hyperframes"></a>
 <a name="remotion"></a>
 <a name="remotion-agent-skills"></a>
+<a name="built-in-skills"></a>
 
 ## Earlier listings
 

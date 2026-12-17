@@ -1,5 +1,8 @@
 # Scriptwriting
 
+<a name="plugins"></a>
+<a name="scriptwriting-1"></a>
+
 Scripting for short video: research, ideas, hooks, story structure, storyboards and previs.
 
 [Catalog](../README.md) · [Plugin](../../plugins/scriptwriting/README.md) · [Sources and licenses](../../plugins/scriptwriting/THIRD_PARTY.md)

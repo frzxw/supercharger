@@ -1,5 +1,8 @@
 # Editorial
 
+<a name="plugins"></a>
+<a name="editorial-1"></a>
+
 Editing craft: continuity, cuts, pacing, beat sync, transitions, B-roll and shot recipes.
 
 [Catalog](../README.md) · [Plugin](../../plugins/editorial/README.md) · [Sources and licenses](../../plugins/editorial/THIRD_PARTY.md)

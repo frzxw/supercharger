@@ -456,6 +456,11 @@ def frontmatter(path):
         return None, text
 
 
+def skill_description(fm):
+    value = fm.get("description") if isinstance(fm, dict) else None
+    return value.strip() if isinstance(value, str) else ""
+
+
 def skills_of(plugin):
     return sorted(p.parent for p in (plugin / "skills").glob("*/SKILL.md"))
 
@@ -757,9 +762,9 @@ def cmd_validate(_):
                 warn(where, f"frontmatter name {fm.get('name')!r} differs from folder")
             if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", d.name) or len(d.name) > 64:
                 err(where, "folder name must be kebab-case, 64 characters at most")
-            desc = str(fm.get("description") or "")
+            desc = skill_description(fm)
             if not desc:
-                err(where, "no description")
+                err(where, "description must be a nonblank string")
             elif len(desc) > 1024:
                 warn(where, f"description is {len(desc)} characters; the limit is 1024")
             elif not re.search(r"\b(use|when|trigger|should be used|for)\b", desc, re.I):

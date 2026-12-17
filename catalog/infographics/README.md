@@ -1,5 +1,8 @@
 # Infographics
 
+<a name="plugins"></a>
+<a name="infographics-and-data-viz"></a>
+
 Data graphics: charts, infographics, maps and data motion with honest scales.
 
 [Catalog](../README.md) · [Plugin](../../plugins/infographics/README.md) · [Sources and licenses](../../plugins/infographics/THIRD_PARTY.md)
@@ -27,3 +30,12 @@ Data graphics: charts, infographics, maps and data motion with honest scales.
 - [`infographics:maps-and-data-motion`](../../plugins/infographics/skills/maps-and-data-motion/SKILL.md)
   Eight map and data animations with exact presets: globe-to-country dive, satellite flyover between two
   places, vector route map, watercolor travel…
+
+<a name="built-in-skills"></a>
+
+## Earlier listings
+
+The previous catalog included plugins from local installations. The current catalog lists only
+skills shipped by Supercharger. See the [archived field page][archive] for the original entries.
+
+[archive]: https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog/infographics/README.md

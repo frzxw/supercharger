@@ -1,5 +1,8 @@
 # Visual effects
 
+<a name="plugins"></a>
+<a name="visual-effects-1"></a>
+
 Visual effects: fire, smoke, particles, shaders, bloom, physics and simulation.
 
 [Catalog](../README.md) · [Plugin](../../plugins/visual-effects/README.md) · [Sources and licenses](../../plugins/visual-effects/THIRD_PARTY.md)

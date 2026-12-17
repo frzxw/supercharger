@@ -1,5 +1,8 @@
 # 3D scenes
 
+<a name="plugins"></a>
+<a name="3d-scenes-1"></a>
+
 3D scene work in Blender and Three.js: blockout, set dressing, environments, cities, vegetation, creatures
 and sky.
 

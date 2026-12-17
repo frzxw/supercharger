@@ -39,6 +39,7 @@ see [overlap decisions](overlaps.md) for the selection history.
 
 ## Inspect a local installation
 
+Install PyYAML in your Python environment with `python3 -m pip install PyYAML`.
 Pass the directory containing the plugin folders. Each folder needs a Claude manifest at
 `.claude-plugin/plugin.json` and skills under `skills/<skill>/SKILL.md`.
 

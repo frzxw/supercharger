@@ -1,5 +1,8 @@
 # Skill authoring
 
+<a name="plugins"></a>
+<a name="skill-and-plugin-authoring"></a>
+
 Skills for building skills: create, improve and evaluate Claude skills.
 
 [Catalog](../README.md) · [Plugin](../../plugins/skill-authoring/README.md) · [Sources and licenses](../../plugins/skill-authoring/THIRD_PARTY.md)

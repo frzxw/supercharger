@@ -12,6 +12,12 @@ import yaml
 
 CATALOG = Path(__file__).resolve().parents[1]
 ROOT = CATALOG.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from plugins import skill_description  # noqa: E402
+
+SKILL_LINK = re.compile(
+    r"^- \[`([\w-]+):([\w-]+)`\]\(\.\./\.\./plugins/\1/skills/\2/SKILL\.md\)$", re.MULTILINE
+)
 
 
 def read(path):
@@ -49,11 +55,45 @@ class CatalogTests(unittest.TestCase):
         pages = []
         for path in CATALOG.glob("*/README.md"):
             text = path.read_text(encoding="utf-8")
-            for plugin, skill in re.findall(r"`([\w-]+):([\w-]+)`", text):
+            for plugin, skill in SKILL_LINK.findall(text):
                 self.assertEqual(path.parent.name, plugin)
-                self.assertIn(f"[`{plugin}:{skill}`](../../plugins/{plugin}/skills/{skill}/SKILL.md)", text)
                 pages.append((plugin, skill))
         self.assertCountEqual(pages, source)
+
+    def test_skill_links_ignore_description_code(self):
+        text = "- [`demo:sample`](../../plugins/demo/skills/sample/SKILL.md)\n  Use `git:status`."
+        self.assertEqual(SKILL_LINK.findall(text), [("demo", "sample")])
+        self.assertFalse(SKILL_LINK.findall(text.replace("/sample/", "/other/")))
+
+    def test_description_requires_nonblank_text(self):
+        for value in (None, 5, "  ", [], True):
+            self.assertEqual(skill_description({"description": value}), "")
+        self.assertEqual(skill_description({"description": " First\nsecond "}), "First\nsecond")
+
+    def test_section_bookmarks(self):
+        sections = {
+            "3d-scenes": "plugins 3d-scenes-1",
+            "animation": "plugins animation-1",
+            "cinematography": "plugins cinematography-1",
+            "claude-tooling": "plugins",
+            "data-analytics": "plugins",
+            "documents-office": "built-in-skills",
+            "editorial": "plugins editorial-1",
+            "engineering-workflow": "plugins",
+            "infographics": "plugins infographics-and-data-viz built-in-skills",
+            "research-and-writing": "built-in-skills",
+            "scriptwriting": "plugins scriptwriting-1",
+            "skill-authoring": "plugins skill-and-plugin-authoring",
+            "sound-design": "plugins sound-design-1",
+            "ui-design": "plugins ui-and-ux-design",
+            "video-tooling": "plugins built-in-skills",
+            "visual-effects": "plugins visual-effects-1",
+        }
+        for field, anchors in sections.items():
+            page = (CATALOG / field / "README.md").read_text(encoding="utf-8")
+            for anchor in anchors.split():
+                self.assertEqual(page.count(f'<a name="{anchor}"></a>'), 1, (field, anchor))
+        self.assertIn('name="left-out-by-rule"', (CATALOG / "overlaps.md").read_text(encoding="utf-8"))
 
     def test_retired_bookmarks(self):
         # The old index and field tables linked to these sections at 04dab60.
@@ -89,6 +129,17 @@ class CatalogTests(unittest.TestCase):
             result = subprocess.run([*cmd, tmp], cwd=tmp, capture_output=True, text=True, check=True)
             self.assertEqual(pairs(json.loads(result.stdout)), [("demo", "sample")])
             self.assertNotIn(tmp, result.stdout)
+            for label, content in [("broken", "{"), ("missing-name", "{}"), ("blank", '{"name":" "}')]:
+                manifest = Path(tmp) / label / ".claude-plugin/plugin.json"
+                manifest.parent.mkdir(parents=True)
+                manifest.write_text(content, encoding="utf-8")
+            (skill / "SKILL.md").write_text("---\nname: sample\ndescription: null\n---\n", encoding="utf-8")
+            result = subprocess.run([*cmd, tmp], cwd=tmp, capture_output=True, text=True, check=True)
+            exported = json.loads(result.stdout)
+            self.assertEqual(pairs(exported), [("demo", "sample")])
+            self.assertEqual(exported[0]["skills"][0]["description"], "")
+            for label in ("broken", "missing-name", "blank"):
+                self.assertIn(label, result.stderr)
             bad = subprocess.run([*cmd, str(folder / "missing")], cwd=tmp, capture_output=True)
             self.assertNotEqual(bad.returncode, 0)
             self.assertFalse(bad.stdout)
