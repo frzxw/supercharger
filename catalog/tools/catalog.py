@@ -21,8 +21,66 @@ LEGACY_FIELDS = {
 }
 
 
+# Bookmarks from the installation-based catalog point to these retired sections.
+LEGACY_ANCHORS = {
+    "animation": ["anidoodle", "claude-animation-skills", "gsap-skills", "svg-animation"],
+    "claude-tooling": ["claude-code-setup", "plugin-dev"],
+    "skill-authoring": ["claude-code-setup", "plugin-dev"],
+    "data-analytics": ["data"],
+    "engineering-workflow": ["engineering", "feature-dev", "mattpocock-skills", "pr-review-toolkit"],
+    "ui-design": [
+        "design",
+        "design-engineering",
+        "impeccable",
+        "ui-ux-pro-max",
+        "ux-system-principles",
+        "web-design-guidelines",
+    ],
+    "video-tooling": ["hyperframes", "remotion", "remotion-agent-skills"],
+}
+ARCHIVE = "https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog"
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def plugin_entry(manifest, skills):
+    author = manifest.get("author", "")
+    return {
+        "name": manifest["name"],
+        "version": manifest.get("version", ""),
+        "author": author.get("name", "") if isinstance(author, dict) else author,
+        "description": manifest.get("description", ""),
+        "repository": manifest.get("repository", ""),
+        "homepage": manifest.get("homepage", ""),
+        "license": manifest.get("license", ""),
+        "installed_from": "",
+        "skills": skills,
+        "agents": [],
+        "commands": [],
+        "mcp_servers": [],
+        "hook_events": [],
+    }
+
+
+def installed_plugins(root):
+    """Merge copies by manifest name without consulting the repository inventory."""
+    plugins = {}
+    for path in sorted(root.glob("*/.claude-plugin/plugin.json")):
+        manifest = read_json(path)
+        name = manifest["name"]
+        if name not in plugins:
+            plugins[name] = plugin_entry(manifest, [])
+        skills = plugins[name]["skills"]
+        known = {s["name"] for s in skills}
+        for directory in skills_of(path.parents[1]):
+            fm, _ = frontmatter(directory / "SKILL.md")
+            key = (fm or {}).get("name") or directory.name
+            if key not in known:
+                skills.append({"name": key, "description": (fm or {}).get("description", "").strip()})
+                known.add(key)
+    return [plugins[name] for name in sorted(plugins)]
 
 
 def inventory():
@@ -47,28 +105,23 @@ def inventory():
             if not fm or fm.get("name") != directory.name or not fm.get("description"):
                 sys.exit(f"Invalid skill frontmatter in {directory}")
             skills.append({"name": directory.name, "description": fm["description"].strip()})
-        # Keep the inventory shape for readers of the former installation export.
-        plugins.append(
-            {
-                "name": name,
-                "version": manifest["version"],
-                "author": manifest["author"]["name"],
-                "description": manifest["description"],
-                "repository": manifest["repository"],
-                "homepage": manifest["homepage"],
-                "license": manifest["license"],
-                "installed_from": "",
-                "skills": skills,
-                "agents": [],
-                "commands": [],
-                "mcp_servers": [],
-                "hook_events": [],
-            }
-        )
+        plugins.append(plugin_entry(manifest, skills))
     return plugins
 
 
 def write_page(slug, lines):
+    if slug in LEGACY_ANCHORS:
+        lines.append("")
+        lines.extend(f'<a name="{anchor}"></a>' for anchor in LEGACY_ANCHORS[slug])
+        lines += [
+            "",
+            "## Earlier listings",
+            "",
+            "The previous catalog included plugins from local installations. The current catalog lists only",
+            "skills shipped by Supercharger. See the [archived field page][archive] for the original entries.",
+            "",
+            f"[archive]: {ARCHIVE}/{slug}/README.md",
+        ]
     folder = CATALOG / slug
     folder.mkdir(exist_ok=True)
     (folder / "README.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
@@ -126,10 +179,27 @@ def build(plugins):
         "frontmatter in `plugins/<plugin>/skills/<skill>/SKILL.md`. It rebuilds [inventory.json](inventory.json)",
         "and the field pages. Local installations and built-in skills do not affect the catalog.",
         "",
-        "See [overlap decisions](overlaps.md) for the earlier selection process.",
+        "The old [builtin.json][builtins] listed skills bundled with Claude. The old [curation.json][rules]",
+        "filtered a local installation. Both files are archived. Use `inventory.json` for shipped skills and",
+        "see [overlap decisions](overlaps.md) for the selection history.",
+        "",
+        f"[builtins]: {ARCHIVE}/builtin.json",
+        f"[rules]: {ARCHIVE}/curation.json",
+        "",
+        "## Inspect a local installation",
+        "",
+        "Pass the directory containing the plugin folders. Each folder needs a Claude manifest at",
+        "`.claude-plugin/plugin.json` and skills under `skills/<skill>/SKILL.md`.",
+        "",
+        "```bash",
+        "python3 catalog/tools/catalog.py export /path/to/plugins",
+        "```",
+        "",
+        "Replace `/path/to/plugins` with your directory. The command prints a JSON list to stdout and leaves",
+        "the catalog unchanged. It lists skills on disk. Your current session may enable only some of them.",
+        "If you save the output, keep it outside the repository.",
     ]
     write_page("", index)
-    history = "https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog/overlaps.md"
     decisions = [
         "# Overlap decisions",
         "",
@@ -137,7 +207,7 @@ def build(plugins):
         "The [original comparison][history] explains which alternatives were considered and why.",
         "It includes external plugins and built-in skills that Supercharger does not ship.",
         "",
-        f"[history]: {history}",
+        f"[history]: {ARCHIVE}/overlaps.md",
         "",
     ]
     (CATALOG / "overlaps.md").write_text("\n".join(decisions), encoding="utf-8")
@@ -157,17 +227,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build")
-    export = commands.add_parser("export")
+    export = commands.add_parser("export", help="Print installed plugins and skills as JSON to stdout")
     export.add_argument("plugins_dir", type=Path, nargs="?", default=PLUGINS)
     args = parser.parse_args()
-    if args.command == "export" and args.plugins_dir.resolve() != PLUGINS:
-        parser.error("Only this repository's plugins/ directory can populate the catalog")
+    if args.command == "export":
+        root = args.plugins_dir.expanduser()
+        if not root.is_dir():
+            parser.error("Expected a plugin directory")
+        print(json.dumps(installed_plugins(root), indent=2, ensure_ascii=False))
+        return
     plugins = inventory()
     (CATALOG / "inventory.json").write_text(
         json.dumps(plugins, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    if args.command == "build":
-        build(plugins)
+    build(plugins)
 
 
 if __name__ == "__main__":

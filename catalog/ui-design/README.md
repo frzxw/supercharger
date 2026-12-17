@@ -168,3 +168,17 @@ typography, colour, UI review and web artifacts.
 - [`ui-design:write-swift`](../../plugins/ui-design/skills/write-swift/SKILL.md)
   How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable
   concurrency (@concurrent…
+
+<a name="design"></a>
+<a name="design-engineering"></a>
+<a name="impeccable"></a>
+<a name="ui-ux-pro-max"></a>
+<a name="ux-system-principles"></a>
+<a name="web-design-guidelines"></a>
+
+## Earlier listings
+
+The previous catalog included plugins from local installations. The current catalog lists only
+skills shipped by Supercharger. See the [archived field page][archive] for the original entries.
+
+[archive]: https://github.com/frzxw/supercharger/blob/04dab60c214fdb90ce2b67eb9733a61328dede21/catalog/ui-design/README.md

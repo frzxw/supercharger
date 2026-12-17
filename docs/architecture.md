@@ -19,7 +19,7 @@ Both marketplaces point to the same plugin folders.
 │       ├── SKILL.md                  frontmatter plus instructions
 │       ├── evals/evals.json          evals for skills owned here
 │       └── references/ scripts/ assets/
-├── catalog/                          what is in use and why, grouped by field, with overlap decisions
+├── catalog/                          shipped skills by plugin and a link to past overlap decisions
 ├── docs/                             this file, the authoring guide, the evals guide
 ├── template/                         starting point for a new skill and its evals
 ├── tools/plugins.py                  builds manifests and READMEs, validates everything
